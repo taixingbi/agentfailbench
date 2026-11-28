@@ -1,0 +1,21 @@
+name: gsm8k
+title: "GSM8K (Grade School Math 8K)"
+role: controlled
+official_source: https://github.com/openai/grade-school-math
+paper: "Cobbe et al., 2021, arXiv:2110.14168"
+license: MIT
+license_evidence: "LICENSE file in repo (MIT, Copyright 2021 OpenAI); HF openai/gsm8k tag license:mit"
+revision: {kind: git_commit, value: 3101c7d5072418e28b9008a6636bde82a006892c}
+revision_note: "Repo HEAD (archived repo). test.jsonl last changed in commit b0bb162abedc65e1fdd8e93ed090fd7598ee68bc."
+files:
+  - url: https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl
+    path: test.jsonl
+    sha256: 3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14
+    size: 749738
+available_splits: {train: 7473, test: 1319}
+evaluation_split: test
+original_count: 1319
+downloaded_at: "2026-11-28T02:24:12Z"
+limitations:
+  - "Likely present in pre-training data of current open models (contamination risk; ceiling effects)."
+  - "No native per-problem IDs; task IDs are derived from 0-based line index in the pinned test.jsonl."

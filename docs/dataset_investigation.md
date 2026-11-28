@@ -1,68 +1,26 @@
-# Dataset Investigation — P0
+# Dataset Investigation (P0 → updated in P2)
 
-Licenses and revisions were checked on 2026-11-27 with the GitHub API and the Hugging Face API. Nothing has been downloaded into the repo yet. The HF revision SHAs below are the current `main` heads and are **candidates for pinning in P2**. They are not frozen yet.
+P0 recorded candidate revisions from the HF API. In P2 every item below was **verified against downloaded, checksummed files**. Exact provenance is in `configs/datasets/*.yaml`; the summary is in `docs/dataset_card.md`.
 
-## Summary
+| Dataset | Official source | Revision (pinned) | License | Splits (records) | Used split | Raw sha256 | Evaluation |
+|---|---|---|---|---|---|---|---|
+| GSM8K | github.com/openai/grade-school-math | git `3101c7d5…892c` | MIT (LICENSE file) | train 7,473 / test 1,319 | test (1,319 verified) | `3730d312…` | numeric exact match on the value after `####` |
+| HumanEval | github.com/openai/human-eval | git `b9453e8f…cbcf` | MIT | test 164 | test (164 verified) | `b796127e…` | execute `prompt+completion+test+check(entry_point)`; pass@1 |
+| HotpotQA | hotpotqa.github.io (host down) → HF `hotpotqa/hotpot_qa` | HF `1908d6af…09bc` | CC BY-SA 4.0 | train 90,447 / validation 7,405 | validation (7,405 verified) | `c20b638c…` | official answer EM / token F1 |
+| MAST-Data | github.com/multi-agent-systems-failure-taxonomy/MAST; HF `mcemri/MAST-Data` | HF `95118ac9…c41b` | CC-BY-4.0 (HF tag) | full 1,642 / human-labelled 19 | observational | see config | n/a |
+| MARBLE | github.com/ulab-uiuc/MARBLE | not pinned (deferred) | MIT | — | later validation | — | — |
 
-| Dataset | Size / splits | License | Candidate source + revision | Evaluation | Use |
-|---|---|---|---|---|---|
-| GSM8K | 8.5K problems, 7,473 train / 1,319 test | MIT (repo LICENSE verified; HF tag `license:mit`) | GitHub `openai/grade-school-math` (**archived**); HF `openai/gsm8k` @ `740312add88f781978c0658806c59bc2815b9866` | Numeric exact match on the final answer after `####` | Core (controlled) |
-| HumanEval | 164 problems, single `test` split | MIT (repo + HF tag) | GitHub `openai/human-eval`; HF `openai/openai_humaneval` @ `7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544` | pass@1 by executing hidden `test` + `check(entry_point)` in a sandbox | Core (controlled), sandbox-gated |
-| HotpotQA (distractor) | 90,447 train / 7,405 validation (HF); test labels not public | **CC BY-SA 4.0** (data); Apache-2.0 (code) | HF `hotpotqa/hotpot_qa` @ `1908d6afbbead072334abe2965f91bd2709910ab`, config `distractor`; or `hotpot_dev_distractor_v1.json` | Answer EM / token F1 (official script); supporting-fact EM/F1 available | Core (controlled), supplied-context |
-| MAST-Data | >1,600 annotated traces, 7 frameworks (v3, per search) | CC-BY-4.0 (HF `mcemri/MAST-Data`); GitHub repo has **no LICENSE file** | HF `mcemri/MAST-Data`; GitHub `multi-agent-systems-failure-taxonomy/MAST` | Human / LLM-judge failure-mode labels | **Observational only.** Taxonomy mapping and realism checks; never mixed with controlled samples |
-| MARBLE / MultiAgentBench | Multiple scenarios (research, coding, games, …) [ABS] | MIT | GitHub `ulab-uiuc/MARBLE` | Milestone KPIs, task scores | Later external validation (post-P8) |
+## Corrections and additions relative to P0
+- **GSM8K:** the P0 candidate was the HF parquet. P2 uses the **official GitHub file** pinned by commit. The GitHub repo is archived, and its LICENSE was confirmed as MIT.
+- **HotpotQA:** the official download host was unreachable (HTTP 000) on 2026-11-28. The HF mirror maintained by the HotpotQA organization is used instead, and the file sha256 matches the LFS oid that Hugging Face publishes. Every validation record carries `level = hard`.
+- **HotpotQA paragraph counts:** 7,345 records have 10 supplied paragraphs, 60 have fewer (2 to 9), and 20 exceed the 12,000-character input cap and are excluded.
+- **MAST:**
+  - The full file has 1,642 traces, each with 14 binary mode labels; 56 label values are `null`.
+  - The human-labelled file (19 traces, 3 annotators) covers **taxonomy-development rounds**, whose mode names differ from the final 14.
+  - The file does not mark whether each full-dataset label came from a human or the LLM judge.
+- **Task-level structure** relevant to injection was measured on the 120 sampled tasks per dataset. See `docs/failure_applicability_matrix.md`.
 
-## Per-dataset notes
-
-### GSM8K
-- **Format:** JSONL with `question` and `answer`. The answer has a rationale with `<<calc>>` annotations, ending in `#### <number>`.
-- **Evaluation split:** `test` (1,319). Sampling 20 pilot + 100 main is feasible, with disjoint sets drawn by seed 42.
-- **Injection suitability: high.**
-  - Numeric facts are easy to locate and replace deterministically (F2).
-  - Given quantities can be dropped (F1).
-  - The reference answer lets us check that a corrupted quantity is genuinely inconsistent: recompute from the problem text and confirm the value changed.
-- **Propagation measurement: high.** A fault signature exists: the corrupted value v′, or a quantity derived from it, appearing in the executor's work.
-- **Risk:** contamination. GSM8K is likely in the Qwen2.5 and Mistral training data. The clean ceiling may be high, which squeezes injected-vs-clean deltas. Check in the pilot.
-
-### HumanEval
-- **Format:**
-  - Agent-visible: `task_id`, `prompt` (signature + docstring), `entry_point`.
-  - Hidden: `canonical_solution`, `test`.
-- **Evaluation:** run the completion plus `test` plus `check(entry_point)` with a timeout. Uses the official `human-eval` harness, whose `exec` is commented out by default for safety.
-- **Injection suitability: medium.**
-  - F2 can change docstring example values or constraints inside the *plan message*. The plan is agent-generated text, not the task.
-  - F1 can drop an edge-case requirement from the plan.
-  - Semantic validity requires that the dropped or changed item is actually tested by the hidden tests. This is checkable against the tests, offline, by the validator only.
-- **Propagation:** medium. The signature is the generated code implementing the corrupted constraint. It is detectable by running a fault-specific probe test alongside the hidden tests.
-- **Gate:** execution only inside a Docker sandbox: `--network none`, read-only root, tmpfs workdir, non-root user, CPU/memory/pids limits, timeout, no GPU, no host mounts. Docker Desktop 29.3.0 is available on this host. The sandbox must pass its own escape and limit tests in P2, otherwise HumanEval stays blocked.
-- **Size:** only 164 tasks, so 20 pilot + 100 main uses 73% of the set. Note this in the limitations.
-
-### HotpotQA (supplied-context)
-- **Format:** `question`, `answer`, `type` (bridge/comparison), `level`, `supporting_facts` (title, sentence id), `context` (10 paragraphs: 2 gold + 8 distractors).
-- **Protocol:**
-  - Use the validation split, which has public labels.
-  - Supply the fixed 10-paragraph context in the original order. Pin the order and the formatting.
-  - No retrieval. Report the setting as supplied-context QA (plan §7.3).
-- **Injection suitability: high.**
-  - `supporting_facts` gives ground-truth evidence units.
-  - F1 = drop a gold-evidence sentence from the planner's `facts`.
-  - F2 = substitute the bridge entity.
-  - Semantic validity is checked against the supporting-facts annotation.
-- **Propagation:** high. The signature is the substituted entity, or the absence of the dropped bridge, in downstream reasoning or the answer.
-- **Caveats:**
-  - The executor also receives the original task and context, so it can re-derive the facts. This is a designed visibility variable (plan §8.3) and **must** be reported.
-  - CC BY-SA 4.0 is share-alike. Do not redistribute normalized HotpotQA text inside a released artifact without the same license. Release manifests, IDs and checksums instead.
-
-### MAST
-- Use for: (1) mapping our operators to observed failure modes, and (2) checking whether natural failure frequencies resemble our injected categories.
-- **Do not** treat MAST traces as experimental units.
-
-### MARBLE
-- Native multi-agent tasks, useful for external validity after Chain/Star/Graph are validated.
-- Not used in P1–P7.
-
-## Task-difficulty characteristics we can measure without inventing labels
-- **All:** input length in tokenizer tokens (tokenizer revision recorded) and clean success frequency (from E0).
-- **GSM8K:** number of `<<…>>` calculator annotations in the reference rationale. This is a proxy for step count; it lives in the hidden reference and is used only for analysis.
-- **HumanEval:** number of hidden test assertions, cyclomatic complexity of `canonical_solution` (hidden, analysis only), and prompt length.
-- **HotpotQA:** `type`, `level` (both official annotations), and number of supporting facts.
+## Suitability (unchanged conclusions, now quantified)
+- **GSM8K:** high for F1/F2. Median of 3 distinct numbers per question, and in 106 of 120 tasks at least 2 question numbers are reused in the reference rationale. 2 of 120 tasks state their quantities only in words.
+- **HotpotQA:** high for F1/F2. There are ≥2 gold supporting facts per question (median 2). 94 of 120 are bridge and 26 comparison questions; 7 have yes/no answers.
+- **HumanEval:** medium. 11 of 120 prompts have no docstring examples, and semantic validation of corrupted constraints must rely on hidden tests (see the matrix).

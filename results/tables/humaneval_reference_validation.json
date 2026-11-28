@@ -1,0 +1,1004 @@
+{
+  "canonical": {
+    "passed": 164,
+    "statuses": {
+      "passed": 164
+    }
+  },
+  "image": "python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c",
+  "n_tasks": 164,
+  "negative_stub": {
+    "passed": 0,
+    "statuses": {
+      "failed": 159,
+      "runtime_error": 5
+    },
+    "stub_passes": []
+  },
+  "per_task": [
+    {
+      "canonical": "passed",
+      "canonical_ms": 319.8,
+      "reference_id": "ref_humaneval_test_000000",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 316.6,
+      "reference_id": "ref_humaneval_test_000001",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 298.6,
+      "reference_id": "ref_humaneval_test_000002",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 307.7,
+      "reference_id": "ref_humaneval_test_000003",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 262.0,
+      "reference_id": "ref_humaneval_test_000004",
+      "stub": "runtime_error"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 257.3,
+      "reference_id": "ref_humaneval_test_000005",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 234.4,
+      "reference_id": "ref_humaneval_test_000006",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 266.4,
+      "reference_id": "ref_humaneval_test_000007",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 313.1,
+      "reference_id": "ref_humaneval_test_000008",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 294.1,
+      "reference_id": "ref_humaneval_test_000009",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 310.1,
+      "reference_id": "ref_humaneval_test_000010",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 333.7,
+      "reference_id": "ref_humaneval_test_000011",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 276.9,
+      "reference_id": "ref_humaneval_test_000012",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 240.4,
+      "reference_id": "ref_humaneval_test_000013",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 261.9,
+      "reference_id": "ref_humaneval_test_000014",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 219.5,
+      "reference_id": "ref_humaneval_test_000015",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 224.0,
+      "reference_id": "ref_humaneval_test_000016",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 252.9,
+      "reference_id": "ref_humaneval_test_000017",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 240.6,
+      "reference_id": "ref_humaneval_test_000018",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 260.4,
+      "reference_id": "ref_humaneval_test_000019",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 289.0,
+      "reference_id": "ref_humaneval_test_000020",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 272.5,
+      "reference_id": "ref_humaneval_test_000021",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 256.1,
+      "reference_id": "ref_humaneval_test_000022",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 256.7,
+      "reference_id": "ref_humaneval_test_000023",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 264.3,
+      "reference_id": "ref_humaneval_test_000024",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 251.9,
+      "reference_id": "ref_humaneval_test_000025",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 247.8,
+      "reference_id": "ref_humaneval_test_000026",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 229.9,
+      "reference_id": "ref_humaneval_test_000027",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 286.4,
+      "reference_id": "ref_humaneval_test_000028",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 290.2,
+      "reference_id": "ref_humaneval_test_000029",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 256.9,
+      "reference_id": "ref_humaneval_test_000030",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 256.4,
+      "reference_id": "ref_humaneval_test_000031",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 275.4,
+      "reference_id": "ref_humaneval_test_000032",
+      "stub": "runtime_error"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 223.8,
+      "reference_id": "ref_humaneval_test_000033",
+      "stub": "runtime_error"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 233.0,
+      "reference_id": "ref_humaneval_test_000034",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.2,
+      "reference_id": "ref_humaneval_test_000035",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 260.8,
+      "reference_id": "ref_humaneval_test_000036",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 259.8,
+      "reference_id": "ref_humaneval_test_000037",
+      "stub": "runtime_error"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 263.7,
+      "reference_id": "ref_humaneval_test_000038",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 234.8,
+      "reference_id": "ref_humaneval_test_000039",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 252.3,
+      "reference_id": "ref_humaneval_test_000040",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 247.3,
+      "reference_id": "ref_humaneval_test_000041",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.8,
+      "reference_id": "ref_humaneval_test_000042",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 262.2,
+      "reference_id": "ref_humaneval_test_000043",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 266.1,
+      "reference_id": "ref_humaneval_test_000044",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 260.0,
+      "reference_id": "ref_humaneval_test_000045",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 246.2,
+      "reference_id": "ref_humaneval_test_000046",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 222.6,
+      "reference_id": "ref_humaneval_test_000047",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 287.0,
+      "reference_id": "ref_humaneval_test_000048",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 272.9,
+      "reference_id": "ref_humaneval_test_000049",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 250.6,
+      "reference_id": "ref_humaneval_test_000050",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 231.7,
+      "reference_id": "ref_humaneval_test_000051",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 268.6,
+      "reference_id": "ref_humaneval_test_000052",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 248.1,
+      "reference_id": "ref_humaneval_test_000053",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.0,
+      "reference_id": "ref_humaneval_test_000054",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 234.9,
+      "reference_id": "ref_humaneval_test_000055",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 260.0,
+      "reference_id": "ref_humaneval_test_000056",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 232.9,
+      "reference_id": "ref_humaneval_test_000057",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 256.5,
+      "reference_id": "ref_humaneval_test_000058",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.2,
+      "reference_id": "ref_humaneval_test_000059",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.8,
+      "reference_id": "ref_humaneval_test_000060",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 251.9,
+      "reference_id": "ref_humaneval_test_000061",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 231.1,
+      "reference_id": "ref_humaneval_test_000062",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 227.8,
+      "reference_id": "ref_humaneval_test_000063",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 249.0,
+      "reference_id": "ref_humaneval_test_000064",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 249.6,
+      "reference_id": "ref_humaneval_test_000065",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 241.9,
+      "reference_id": "ref_humaneval_test_000066",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 220.3,
+      "reference_id": "ref_humaneval_test_000067",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 263.4,
+      "reference_id": "ref_humaneval_test_000068",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 272.7,
+      "reference_id": "ref_humaneval_test_000069",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 260.0,
+      "reference_id": "ref_humaneval_test_000070",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 258.2,
+      "reference_id": "ref_humaneval_test_000071",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.5,
+      "reference_id": "ref_humaneval_test_000072",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 260.5,
+      "reference_id": "ref_humaneval_test_000073",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 246.8,
+      "reference_id": "ref_humaneval_test_000074",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 326.1,
+      "reference_id": "ref_humaneval_test_000075",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 247.2,
+      "reference_id": "ref_humaneval_test_000076",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 250.5,
+      "reference_id": "ref_humaneval_test_000077",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 251.5,
+      "reference_id": "ref_humaneval_test_000078",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 318.6,
+      "reference_id": "ref_humaneval_test_000079",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.8,
+      "reference_id": "ref_humaneval_test_000080",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 235.2,
+      "reference_id": "ref_humaneval_test_000081",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 241.5,
+      "reference_id": "ref_humaneval_test_000082",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 255.5,
+      "reference_id": "ref_humaneval_test_000083",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 254.3,
+      "reference_id": "ref_humaneval_test_000084",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 271.9,
+      "reference_id": "ref_humaneval_test_000085",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 251.9,
+      "reference_id": "ref_humaneval_test_000086",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 265.2,
+      "reference_id": "ref_humaneval_test_000087",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.1,
+      "reference_id": "ref_humaneval_test_000088",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 234.0,
+      "reference_id": "ref_humaneval_test_000089",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 244.7,
+      "reference_id": "ref_humaneval_test_000090",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 265.9,
+      "reference_id": "ref_humaneval_test_000091",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 248.8,
+      "reference_id": "ref_humaneval_test_000092",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 272.8,
+      "reference_id": "ref_humaneval_test_000093",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 267.6,
+      "reference_id": "ref_humaneval_test_000094",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 202.8,
+      "reference_id": "ref_humaneval_test_000095",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 249.6,
+      "reference_id": "ref_humaneval_test_000096",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 225.9,
+      "reference_id": "ref_humaneval_test_000097",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 220.7,
+      "reference_id": "ref_humaneval_test_000098",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 280.2,
+      "reference_id": "ref_humaneval_test_000099",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 282.3,
+      "reference_id": "ref_humaneval_test_000100",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.2,
+      "reference_id": "ref_humaneval_test_000101",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.3,
+      "reference_id": "ref_humaneval_test_000102",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 234.5,
+      "reference_id": "ref_humaneval_test_000103",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 246.2,
+      "reference_id": "ref_humaneval_test_000104",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.5,
+      "reference_id": "ref_humaneval_test_000105",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 229.5,
+      "reference_id": "ref_humaneval_test_000106",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 270.6,
+      "reference_id": "ref_humaneval_test_000107",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 293.7,
+      "reference_id": "ref_humaneval_test_000108",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 258.3,
+      "reference_id": "ref_humaneval_test_000109",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 276.7,
+      "reference_id": "ref_humaneval_test_000110",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 251.0,
+      "reference_id": "ref_humaneval_test_000111",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 267.3,
+      "reference_id": "ref_humaneval_test_000112",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 254.5,
+      "reference_id": "ref_humaneval_test_000113",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 244.9,
+      "reference_id": "ref_humaneval_test_000114",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 223.0,
+      "reference_id": "ref_humaneval_test_000115",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 247.9,
+      "reference_id": "ref_humaneval_test_000116",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 248.9,
+      "reference_id": "ref_humaneval_test_000117",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.3,
+      "reference_id": "ref_humaneval_test_000118",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 257.9,
+      "reference_id": "ref_humaneval_test_000119",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 306.6,
+      "reference_id": "ref_humaneval_test_000120",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 285.6,
+      "reference_id": "ref_humaneval_test_000121",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 197.2,
+      "reference_id": "ref_humaneval_test_000122",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 249.8,
+      "reference_id": "ref_humaneval_test_000123",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 227.2,
+      "reference_id": "ref_humaneval_test_000124",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 257.0,
+      "reference_id": "ref_humaneval_test_000125",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 229.1,
+      "reference_id": "ref_humaneval_test_000126",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 275.9,
+      "reference_id": "ref_humaneval_test_000127",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 263.5,
+      "reference_id": "ref_humaneval_test_000128",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 261.7,
+      "reference_id": "ref_humaneval_test_000129",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 286.7,
+      "reference_id": "ref_humaneval_test_000130",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 264.4,
+      "reference_id": "ref_humaneval_test_000131",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 271.9,
+      "reference_id": "ref_humaneval_test_000132",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 270.5,
+      "reference_id": "ref_humaneval_test_000133",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 258.8,
+      "reference_id": "ref_humaneval_test_000134",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 218.5,
+      "reference_id": "ref_humaneval_test_000135",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 262.0,
+      "reference_id": "ref_humaneval_test_000136",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 246.9,
+      "reference_id": "ref_humaneval_test_000137",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 258.0,
+      "reference_id": "ref_humaneval_test_000138",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 284.6,
+      "reference_id": "ref_humaneval_test_000139",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 255.2,
+      "reference_id": "ref_humaneval_test_000140",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 296.9,
+      "reference_id": "ref_humaneval_test_000141",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 273.0,
+      "reference_id": "ref_humaneval_test_000142",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 313.9,
+      "reference_id": "ref_humaneval_test_000143",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 267.6,
+      "reference_id": "ref_humaneval_test_000144",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 255.8,
+      "reference_id": "ref_humaneval_test_000145",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 265.8,
+      "reference_id": "ref_humaneval_test_000146",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 278.3,
+      "reference_id": "ref_humaneval_test_000147",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 288.0,
+      "reference_id": "ref_humaneval_test_000148",
+      "stub": "runtime_error"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 276.8,
+      "reference_id": "ref_humaneval_test_000149",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 261.6,
+      "reference_id": "ref_humaneval_test_000150",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 219.7,
+      "reference_id": "ref_humaneval_test_000151",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 255.0,
+      "reference_id": "ref_humaneval_test_000152",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 251.7,
+      "reference_id": "ref_humaneval_test_000153",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 241.5,
+      "reference_id": "ref_humaneval_test_000154",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 253.6,
+      "reference_id": "ref_humaneval_test_000155",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 258.1,
+      "reference_id": "ref_humaneval_test_000156",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 238.8,
+      "reference_id": "ref_humaneval_test_000157",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 244.2,
+      "reference_id": "ref_humaneval_test_000158",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 254.8,
+      "reference_id": "ref_humaneval_test_000159",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 235.6,
+      "reference_id": "ref_humaneval_test_000160",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 234.9,
+      "reference_id": "ref_humaneval_test_000161",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 246.6,
+      "reference_id": "ref_humaneval_test_000162",
+      "stub": "failed"
+    },
+    {
+      "canonical": "passed",
+      "canonical_ms": 255.1,
+      "reference_id": "ref_humaneval_test_000163",
+      "stub": "failed"
+    }
+  ]
+}

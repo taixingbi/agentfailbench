@@ -38,7 +38,8 @@ class TraceRecorder:
         seq = len(self.events)
         if parents is None:
             parents = (self.last_event_id,) if self.last_event_id else ()
-        event = TraceEvent(
+        by_id = {e.event_id: e.event_hash for e in self.events}
+        provisional = TraceEvent(
             run_id=self.run_id,
             task_id=self.task_id,
             event_id=f"{self.run_id}.e{seq:04d}",
@@ -50,7 +51,10 @@ class TraceRecorder:
             monotonic_ns=time.monotonic_ns(),
             payload=to_jsonable(payload or {}),
             config_hash=self.config_hash,
+            prev_event_hash=self.events[-1].event_hash if self.events else None,
+            parent_event_hashes=tuple(by_id[p] for p in parents),
         )
+        event = provisional.model_copy(update={"event_hash": provisional.compute_hash()})
         self.events.append(event)
         return event
 

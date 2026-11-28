@@ -1,0 +1,133 @@
+{
+  "datasets": {
+    "gsm8k": {
+      "adapter_version": "1.0.0",
+      "eligible_count": 1319,
+      "excluded": {},
+      "license": "MIT",
+      "n_selected": 20,
+      "normalized_references_sha256": "sha256:c5a0b2c0fff42ea6f17781eb3937fabf5682fd063aed98444046b16d3259472a",
+      "normalized_tasks_sha256": "sha256:37f62b9affc2d86b4782c6d6250df553f41ae6fba6fe50512cf36c799a5ca275",
+      "raw_sha256": {
+        "test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+      },
+      "revision": {
+        "kind": "git_commit",
+        "value": "3101c7d5072418e28b9008a6636bde82a006892c"
+      },
+      "source": "https://github.com/openai/grade-school-math",
+      "task_ids": [
+        "gsm8k_test_000008",
+        "gsm8k_test_000032",
+        "gsm8k_test_000079",
+        "gsm8k_test_000352",
+        "gsm8k_test_000426",
+        "gsm8k_test_000453",
+        "gsm8k_test_000601",
+        "gsm8k_test_000667",
+        "gsm8k_test_000842",
+        "gsm8k_test_000892",
+        "gsm8k_test_000896",
+        "gsm8k_test_000907",
+        "gsm8k_test_000971",
+        "gsm8k_test_000995",
+        "gsm8k_test_001007",
+        "gsm8k_test_001042",
+        "gsm8k_test_001074",
+        "gsm8k_test_001118",
+        "gsm8k_test_001149",
+        "gsm8k_test_001230"
+      ]
+    },
+    "hotpotqa": {
+      "adapter_version": "1.0.0",
+      "eligible_count": 7385,
+      "excluded": {
+        "input_chars>12000": 20
+      },
+      "license": "CC-BY-SA-4.0",
+      "n_selected": 20,
+      "normalized_references_sha256": "sha256:281be7652fc2f375e2be6edab980c403eed815899d22046e9089f930b0c3d229",
+      "normalized_tasks_sha256": "sha256:040b23f35345531d6029c07ff51c640d33ba0891a81286ef65dffa84870da5a1",
+      "raw_sha256": {
+        "validation-00000-of-00001.parquet": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+      },
+      "revision": {
+        "kind": "hf_revision",
+        "value": "1908d6afbbead072334abe2965f91bd2709910ab"
+      },
+      "source": "https://hotpotqa.github.io/",
+      "task_ids": [
+        "hotpotqa_validation_5a72a9ab5542992359bc315a",
+        "hotpotqa_validation_5a7f296f55429934daa2fd10",
+        "hotpotqa_validation_5a8230af554299676cceb227",
+        "hotpotqa_validation_5a846c005542990548d0b2b3",
+        "hotpotqa_validation_5a85fc995542996432c5715f",
+        "hotpotqa_validation_5a87868c5542996e4f308828",
+        "hotpotqa_validation_5a8ad8ed5542992d82986fa3",
+        "hotpotqa_validation_5a8d9f35554299441c6ba018",
+        "hotpotqa_validation_5a90843c5542995651fb517e",
+        "hotpotqa_validation_5ab29842554299194fa93420",
+        "hotpotqa_validation_5ab2f50a55429929539468cd",
+        "hotpotqa_validation_5ab9587d55429970cfb8ea7e",
+        "hotpotqa_validation_5ab9d13455429939ce03dc31",
+        "hotpotqa_validation_5abbcfaf5542993f40c73ba9",
+        "hotpotqa_validation_5abd245555429924427fcf0f",
+        "hotpotqa_validation_5ac3adc35542995ef918c1e2",
+        "hotpotqa_validation_5ac46bb05542991943173983",
+        "hotpotqa_validation_5adc3d7455429944faac248a",
+        "hotpotqa_validation_5adc7b855542994650320d1e",
+        "hotpotqa_validation_5adf39295542992d7e9f92df"
+      ]
+    },
+    "humaneval": {
+      "adapter_version": "1.0.0",
+      "eligible_count": 164,
+      "excluded": {},
+      "license": "MIT",
+      "n_selected": 20,
+      "normalized_references_sha256": "sha256:1785f296dfd679c55e359dee2c5a0b00eee4c9621213522ee4fb2665971bc544",
+      "normalized_tasks_sha256": "sha256:e128f108aee6022cf745cd315d6d24780bf2889085335b0123b8e42f2f628e49",
+      "raw_sha256": {
+        "HumanEval.jsonl.gz": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef"
+      },
+      "revision": {
+        "kind": "git_commit",
+        "value": "b9453e8f1865df0a0057a1383767caa400acfbcf"
+      },
+      "source": "https://github.com/openai/human-eval",
+      "task_ids": [
+        "humaneval_test_000009",
+        "humaneval_test_000016",
+        "humaneval_test_000028",
+        "humaneval_test_000037",
+        "humaneval_test_000045",
+        "humaneval_test_000062",
+        "humaneval_test_000065",
+        "humaneval_test_000066",
+        "humaneval_test_000074",
+        "humaneval_test_000088",
+        "humaneval_test_000089",
+        "humaneval_test_000108",
+        "humaneval_test_000113",
+        "humaneval_test_000115",
+        "humaneval_test_000121",
+        "humaneval_test_000131",
+        "humaneval_test_000139",
+        "humaneval_test_000146",
+        "humaneval_test_000157",
+        "humaneval_test_000160"
+      ]
+    }
+  },
+  "manifest_version": "1",
+  "sampling": {
+    "outcome_independent": true,
+    "procedure": "per dataset: sort eligible task_ids; rng = random.Random(derive_seed(seed, dataset, procedure_version)); order = rng.sample(ids, 120); pilot = order[:20]; main_candidate = order[20:120]",
+    "procedure_version": "p2-sampling-v1",
+    "seed": 42
+  },
+  "split": "pilot",
+  "status": "development (pilot)",
+  "total": 60
+}

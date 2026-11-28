@@ -207,3 +207,119 @@ Research-validity tests that already pass, ahead of G3/G4:
    `data/raw` (git-ignored); normalization; deterministic sampling (pilot 60 /
    main 300, seed 42); domain evaluators; HumanEval Docker sandbox and its
    validation tests.
+
+---
+
+## P1 → commit
+
+```text
+Commit: da7c294 "feat: establish AgentFailBench research infrastructure and offline validation"
+Tag:    p1-g1-pass (annotated, local). Not pushed.
+Pre-commit review:
+  - diff of 73 files reviewed; secrets/endpoint scan clean; largest file uv.lock (48 KB)
+  - 73/73 tests passed; lint clean; smoke audit ok (18/18)
+  - git identity was unset: a repo-local identity was set with the account email
+    (amend with `git commit --amend --reset-author` if a different author is wanted)
+  - PLAN.md does not exist in the repo, so there was nothing to check for consistency (open item)
+```
+
+## P2 — Dataset preparation and independent evaluation
+
+```text
+Phase: P2
+Status: PASS (Gate G2)
+
+Objective:
+  Pinned dataset acquisition, normalization, deterministic pilot/main-candidate
+  sampling, domain evaluators, HumanEval sandbox, MAST observational analysis,
+  failure-applicability study, trace-integrity upgrade.
+
+Completed work:
+  - Acquisition: 4 datasets pinned by commit/HF revision with sha256
+    (configs/datasets/*.yaml); `datasets fetch` refuses checksum mismatches.
+    The official HotpotQA host was down, so the HotpotQA-org HF mirror was used;
+    its sha256 equals the published LFS oid (D-013).
+  - Normalization adapters (GSM8K, HumanEval, HotpotQA) -> Task + hidden Reference;
+    byte-identical across reruns.
+  - Sampling: seed 42, outcome-independent, 60 pilot / 300 main candidate,
+    zero overlap; manifests committed and byte-reproducible.
+  - Evaluators:
+    - numeric_exact_match (GSM8K)
+    - hotpot_answer_em_f1 (official script ported verbatim)
+    - humaneval_exec (Docker sandbox)
+  - Sandbox: no mounts, no network, non-root, read-only, cap-drop ALL,
+    pids / mem / cpu / fsize limits, pinned image; validated (14 tests).
+  - MAST: observational summary (1,642 traces) + operator mapping.
+  - Applicability: domain x fault matrix grounded in measured task structure.
+  - Trace integrity: schema 0.2.0 hash chain + run checksums + audit
+    checksums.sha256; v0.1.0 traces still readable.
+
+Files created or modified:
+  configs/datasets/*.yaml; data/manifests/{pilot,main_candidate}_manifest.json;
+  src/agentfailbench/datasets/{sources,base,adapters,prepare}.py;
+  src/agentfailbench/evaluators/{math,qa,code,sandbox,validation,registry}.py;
+  src/agentfailbench/observational/mast.py; schemas/{trace,result}.py;
+  tracing/{writer,reader}.py; experiments/{runner,audit}.py; cli.py;
+  tests: unit/{test_math_eval,test_qa_eval,test_datasets}.py,
+         integration/{test_sandbox,test_trace_integrity}.py,
+         research/test_dataset_pipeline.py (+ isolation test extended);
+  results/tables/{mast_summary,humaneval_reference_validation}.json;
+  docs/{dataset_card,dataset_investigation,evaluator_protocol,sandbox_security,
+        failure_applicability_matrix,mast_analysis,p3_design}.md;
+  docs/{decisions,progress}.md; README.md; CLAUDE.md; Makefile; pyproject.toml (+pyarrow)
+
+Commands executed:
+  gh api / HF API (revision and file resolution); curl downloads of the pinned
+  files into data/raw (git-ignored); docker pull python:3.11-slim (CPU image);
+  agentfailbench datasets verify|normalize|sample|build-split|fetch|mast-summary;
+  agentfailbench evaluators validate-humaneval; pytest; ruff
+
+Tests passed: 152 / 152 (130 pure-offline + 22 Docker / real-data; none skipped)
+Tests failed: 0
+Lint: ruff check + format clean
+
+Evidence:
+  - Counts: GSM8K 1,319/1,319 eligible; HumanEval 164/164; HotpotQA 7,385/7,405
+    (20 excluded: input > 12,000 chars).
+  - Splits: pilot 60 (20/20/20), main candidate 300 (100/100/100), overlap 0.
+  - HumanEval references: canonical 164/164 pass; `pass` stub 0/164 pass.
+  - GSM8K references: 1,319/1,319 parse and self-evaluate correct.
+  - HotpotQA: 2,000/2,000 references self-evaluate EM = 1 (tested subset).
+  - P1 smoke namespace (trace v0.1.0) still audits ok.
+
+Git commit: P2 work is NOT committed (no instruction to commit P2).
+Resource usage: CPU only. Downloads: ~230 MB datasets (mostly MAST, 200 MB)
+  + ~46 MB Docker image. No GPU, no model weights, no cloud.
+```
+
+### Gate G2
+
+| Criterion | Status | Evidence |
+|---|---|---|
+| Dataset provenance complete | ✅ | `configs/datasets/*.yaml`, `docs/dataset_card.md`; `test_every_source_has_complete_provenance` |
+| Revisions and checksums recorded | ✅ | 40-hex revisions; raw + normalized + split sha256 |
+| Pilot / main manifests reproducible | ✅ | byte-identical reruns; `test_normalization_and_manifests_are_reproducible` |
+| No pilot/main overlap | ✅ | 0 overlap per dataset; tested |
+| Hidden references isolated | ✅ | separate files; AST import test; no reference content in agent contexts (tested on real data) |
+| Domain evaluators validated | ✅ | 36 numeric, 8 QA, 14 sandbox tests; reference self-evaluation; HumanEval +/− controls |
+| HumanEval sandbox validated or blocked | ✅ VALIDATED | `docs/sandbox_security.md` |
+| All offline tests pass | ✅ | 152/152 |
+| Lint clean | ✅ | ruff |
+| No GPU / paid cloud | ✅ | no NVIDIA GPU on this host; no cloud calls |
+
+### Research risks
+1. **Ceiling effects.** GSM8K/HumanEval contamination may push clean TSR near 100% for a 7B model, shrinking injected deltas and recovery headroom.
+2. **Re-derivation bypass.** Executors see the full task; in 116/120 HotpotQA tasks the answer appears in the context. Fault effects may be small. The pre-registered lever is the restricted-context variant, decided from pilot data only.
+3. **HumanEval semantic validation is weaker** than for GSM8K/HotpotQA (matrix). F2 should be restricted to validated docstring-example corruption.
+4. **HumanEval size.** 73% of HumanEval is consumed by pilot + main.
+5. **MAST realism gap.** F1 targets a mode that is rare in MAST (2.4: 1.5%). State this as a limitation.
+6. **Novelty drift.** Re-run the literature search before P6.
+
+### Remaining blockers
+- **P3 needs a vLLM endpoint** (`AFB_QWEN_BASE_URL`) and the GPU host's serving record. Not available from this Mac.
+- **`PLAN.md`** (master plan) is not in the repo.
+- **Paper title** still provisional.
+
+### Next action (awaiting approval)
+- Commit P2 (and optionally tag `p2-g2-pass`).
+- Provide GPU endpoint details. Then P3 per `docs/p3_design.md`: research prompts, B0–B3 including the matched-budget B1, the E0 pilot (720 runs) after a 24-run smoke.

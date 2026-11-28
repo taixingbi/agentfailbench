@@ -59,3 +59,43 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 ### D-011 · 2026-11-27 · Trace integrity scope — ACCEPTED (P1)
 - Message content is hash-protected and re-verified on every trace read.
 - Other event payloads (e.g., raw model text) are not individually hashed. Per-namespace `checksums.sha256` (plan §19) will cover whole files from P3 onward.
+
+### D-012 · 2026-11-28 · HotpotQA supplied-context protocol frozen (adapter v1.0.0) — ACCEPTED (P2)
+- All supplied paragraphs in original order, rendered `[k] title\nsentences`. No supporting-fact markers. No truncation. No retrieval.
+- Records whose rendered input exceeds 12,000 characters are excluded before sampling (20 of 7,405).
+- The cap was set in code before the length distribution was inspected, and is based on the 8k-token context budget.
+- **Impact:** reported as supplied-context QA. Any change means a new adapter version, new checksums and new manifests.
+
+### D-013 · 2026-11-28 · HotpotQA from the HF mirror — ACCEPTED (P2)
+- **Context:** the official host was unreachable (HTTP 000).
+- **Alternatives:** wait for the host; use an unofficial copy.
+- **Decision:** use `hotpotqa/hotpot_qa`, maintained by the HotpotQA organization, pinned by commit. The file sha256 equals the published LFS oid.
+- **Impact:** provenance is documented. If the official host returns, the official file's checksum can be compared against this one.
+
+### D-014 · 2026-11-28 · GSM8K numeric evaluation rules — ACCEPTED (P2)
+- Evaluate the answer field only. Only the segment after the last explicit marker counts. Exactly one distinct value is required, compared exactly as a Fraction.
+- Ambiguous, number-word and unsupported answers are parse failures, reported separately from incorrect answers.
+- Numbers are never extracted from reasoning text.
+
+### D-015 · 2026-11-28 · HumanEval program assembly — ACCEPTED (P2)
+- Program = official `check_program` order, plus first-fenced-code-block extraction.
+- Body and full-definition completions are both accepted.
+- `SystemExit` counts as `runtime_error`, never as pass.
+
+### D-016 · 2026-11-28 · Sandbox design and result-channel limits — ACCEPTED (P2)
+- No mounts at all; the program arrives on stdin. The image is pinned by digest. Controls are listed in `docs/sandbox_security.md`.
+- The nonce-protected result line defends against accidental forgery, not against adversarial code.
+- A missing image or daemon raises `SandboxUnavailable`, which is never scored.
+
+### D-017 · 2026-11-28 · Trace schema 0.2.0: hash chain — ACCEPTED (P2, supersedes the D-011 limitation)
+- Each event carries `event_hash` (canonical, excluding itself), `prev_event_hash` and `parent_event_hashes`.
+- `RunResult` records `trace_sha256` and `trace_head_hash` at commit. The audit verifies chains and file checksums, writes `checksums.sha256`, and on later audits checks that recorded files are unchanged.
+- 0.1.0 traces remain readable, with message-hash integrity only. Mixed versions within one trace are rejected.
+- **Guarantee:** detects accidental corruption, edits, deletions, and single-event re-hashing (the chain breaks). Replacing a trace with a fully re-hashed forgery is detected only against the separately recorded `trace_sha256` / `trace_head_hash` / `checksums.sha256`.
+- **Not authenticity:** anyone with write access to *all* of these files can forge consistently. Signing or HMAC with an out-of-band key would be required for that, and was not done.
+
+### D-018 · 2026-11-28 · Evaluation runs in a worker thread — ACCEPTED (P2)
+- The runner calls `evaluate` through `asyncio.to_thread`, so sandbox execution does not block model calls.
+
+### D-019 · 2026-11-28 · HotpotQA success = answer EM; F1 secondary — ACCEPTED (P2)
+- A binary success is needed for TSR, McNemar and the other paired analyses. EM matches the official primary metric. F1 is reported for every run.

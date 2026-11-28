@@ -21,6 +21,10 @@ manifest_app = typer.Typer(no_args_is_help=True, help="Experiment manifests")
 experiment_app = typer.Typer(no_args_is_help=True, help="Run experiments")
 app.add_typer(manifest_app, name="manifest")
 app.add_typer(experiment_app, name="experiment")
+datasets_app = typer.Typer(no_args_is_help=True, help="Dataset acquisition and preparation")
+evaluators_app = typer.Typer(no_args_is_help=True, help="Evaluator validation")
+app.add_typer(datasets_app, name="datasets")
+app.add_typer(evaluators_app, name="evaluators")
 
 ConfigOpt = Annotated[Path, typer.Option("--config", "-c", help="Experiment YAML")]
 BackendOpt = Annotated[
@@ -121,6 +125,119 @@ def audit(config: ConfigOpt, backend: BackendOpt = None) -> None:
     report = audit_namespace(exp)
     _echo(report)
     if not report["ok"]:
+        raise typer.Exit(1)
+
+
+DatasetOpt = Annotated[str | None, typer.Option("--dataset", "-d", help="One dataset only")]
+
+
+def _names(dataset: str | None, controlled_only: bool = False) -> list[str]:
+    from agentfailbench.datasets.sources import list_sources
+
+    names = [s.name for s in list_sources() if not controlled_only or s.role == "controlled"]
+    if dataset is not None:
+        if dataset not in names:
+            raise typer.BadParameter(f"unknown dataset {dataset!r}; known: {names}")
+        return [dataset]
+    return names
+
+
+@datasets_app.command("fetch")
+def datasets_fetch(dataset: DatasetOpt = None) -> None:
+    """Download pinned raw files into data/raw/ and verify sha256 (network)."""
+    from agentfailbench.datasets.sources import fetch, load_source
+
+    _echo({n: fetch(load_source(n)) for n in _names(dataset)})
+
+
+@datasets_app.command("verify")
+def datasets_verify(dataset: DatasetOpt = None) -> None:
+    """Verify raw files against pinned checksums (offline)."""
+    from agentfailbench.datasets.sources import load_source, verify_raw
+
+    _echo({n: verify_raw(load_source(n)) for n in _names(dataset)})
+
+
+@datasets_app.command("inspect")
+def datasets_inspect(dataset: Annotated[str, typer.Option("--dataset", "-d")]) -> None:
+    """Show provenance and, if normalized, the normalization report."""
+    from agentfailbench.datasets.prepare import NORMALIZED_ROOT
+    from agentfailbench.datasets.sources import load_source
+
+    out: dict = {"source": load_source(dataset).model_dump(mode="json")}
+    rp = NORMALIZED_ROOT / dataset / "report.json"
+    if rp.exists():
+        report = json.loads(rp.read_text())
+        report.pop("excluded_task_ids", None)
+        out["normalization"] = report
+    _echo(out)
+
+
+@datasets_app.command("normalize")
+def datasets_normalize(dataset: DatasetOpt = None) -> None:
+    """Normalize raw records into Task / Reference files (data/normalized/)."""
+    from agentfailbench.datasets.prepare import normalize
+
+    reports = {n: normalize(n) for n in _names(dataset, controlled_only=True)}
+    for r in reports.values():
+        r.pop("excluded_task_ids", None)
+    _echo(reports)
+
+
+@datasets_app.command("sample")
+def datasets_sample(seed: Annotated[int, typer.Option(help="Sampling seed")] = 42) -> None:
+    """Deterministic pilot / main-candidate selection; writes data/manifests/*.json."""
+    from agentfailbench.datasets.prepare import sample
+
+    m = sample(seed=seed)
+    _echo(
+        {
+            k: {
+                "total": v["total"],
+                "per_dataset": {d: e["n_selected"] for d, e in v["datasets"].items()},
+            }
+            for k, v in m.items()
+        }
+    )
+
+
+@datasets_app.command("build-split")
+def datasets_build_split(
+    split: Annotated[str, typer.Option(help="pilot | main_candidate")],
+) -> None:
+    """Materialize a split's tasks/references files from its manifest (checksum-verified)."""
+    from agentfailbench.datasets.prepare import build_split
+
+    _echo(build_split(split))
+
+
+@datasets_app.command("mast-summary")
+def datasets_mast_summary(
+    out: Path = Path("results/tables/mast_summary.json"),
+) -> None:
+    """Observational MAST statistics (descriptive only)."""
+    from agentfailbench.observational.mast import summarize
+
+    s = summarize()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(s, indent=2, sort_keys=True) + "\n")
+    _echo({"written": str(out), "traces": s["full_dataset"]["traces"]})
+
+
+@evaluators_app.command("validate-humaneval")
+def evaluators_validate_humaneval(
+    workers: Annotated[int, typer.Option(help="Parallel sandbox runs")] = 4,
+    out: Path = Path("results/tables/humaneval_reference_validation.json"),
+) -> None:
+    """Run every canonical solution (positive control) and a 'pass' stub (negative control)
+    through the sandbox. Needs Docker; executes only reference code."""
+    from agentfailbench.evaluators.validation import validate_humaneval
+
+    report = validate_humaneval(workers=workers)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    _echo({k: v for k, v in report.items() if k != "per_task"})
+    if report["canonical"]["passed"] != report["n_tasks"]:
         raise typer.Exit(1)
 
 

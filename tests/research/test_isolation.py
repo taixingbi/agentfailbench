@@ -15,6 +15,7 @@ from ..conftest import CANARIES, REPO, SMOKE_CONFIG, chain, make_ctx
 
 PKG = REPO / "src/agentfailbench"
 AGENT_SIDE = ("agents", "orchestration", "models", "schemas", "tracing")
+FORBIDDEN_FOR_AGENT_SIDE = ("evaluators", "experiments", "datasets", "observational")
 
 
 def test_agent_side_code_never_imports_evaluators():
@@ -28,8 +29,8 @@ def test_agent_side_code_never_imports_evaluators():
                 elif isinstance(node, ast.ImportFrom) and node.module:
                     mods = [node.module]
                 for m in mods:
-                    assert "evaluators" not in m, f"{py} imports {m}"
-                    assert "experiments" not in m, f"{py} imports {m}"
+                    for bad in FORBIDDEN_FOR_AGENT_SIDE:
+                        assert f"agentfailbench.{bad}" not in m, f"{py} imports {m}"
 
 
 async def test_no_reference_data_reaches_any_model_request(tmp_path, monkeypatch):

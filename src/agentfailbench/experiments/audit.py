@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from agentfailbench.canonical import canonical_json
+from agentfailbench.canonical import canonical_json, file_sha256
 from agentfailbench.config import ResolvedExperiment
 from agentfailbench.experiments.manifest import RunManifest, plan_runs
 from agentfailbench.experiments.runner import load_status
@@ -33,6 +33,8 @@ def audit_namespace(exp: ResolvedExperiment, write: bool = True) -> dict:
     leftovers = list((ns / "traces").glob("*.tmp")) if (ns / "traces").exists() else []
 
     terminal = Counter()
+    versions = Counter()
+    heads: dict[str, str | None] = {}
     for run_id, path in traces.items():
         if run_id not in planned:
             errors.append(f"trace {run_id} not in manifest")
@@ -51,6 +53,8 @@ def audit_namespace(exp: ResolvedExperiment, write: bool = True) -> dict:
         if not tr.of_type("evaluation"):
             errors.append(f"trace {run_id} has no evaluation event")
         terminal[tr.termination().payload["reason"]] += 1
+        versions[tr.schema_version] += 1
+        heads[run_id] = tr.head_hash
 
     status = load_status(ns)
     status_counts = Counter(r.run_id for r in status)
@@ -63,6 +67,16 @@ def audit_namespace(exp: ResolvedExperiment, write: bool = True) -> dict:
         )
     if any(r.config_hash != exp.config_hash for r in status):
         errors.append("run_status contains a foreign config_hash")
+    for r in status:  # completed-run checksums recorded at commit time (P2+ runs)
+        if r.run_id not in traces:
+            continue
+        if r.trace_sha256 is not None and r.trace_sha256 != file_sha256(traces[r.run_id]):
+            errors.append(f"trace {r.run_id}: file checksum differs from run_status")
+        if r.trace_head_hash is not None and r.trace_head_hash != heads.get(r.run_id):
+            errors.append(f"trace {r.run_id}: head hash differs from run_status")
+
+    checksum_errors = verify_checksum_file(ns)
+    errors.extend(checksum_errors)
 
     report = {
         "ok": not errors,
@@ -74,8 +88,51 @@ def audit_namespace(exp: ResolvedExperiment, write: bool = True) -> dict:
         "complete": set(planned) == set(traces),
         "terminal_states": dict(terminal),
         "tmp_leftovers": [p.name for p in leftovers],
+        "trace_schema_versions": dict(versions),
+        "integrity_note": (
+            "hashes detect accidental corruption and edits that do not "
+            "recompute hashes; they do not prove authenticity"
+        ),
         "errors": errors,
     }
     if write:
         (ns / "audit_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        if not errors:
+            write_checksum_file(ns)
     return report
+
+
+CHECKSUM_FILE = "checksums.sha256"
+_TRACKED = ("run_manifest.json", "config.json", "run_status.jsonl")
+
+
+def _tracked_files(ns: Path) -> list[Path]:
+    files = [ns / f for f in _TRACKED if (ns / f).exists()]
+    files += sorted((ns / "traces").glob("*.jsonl")) if (ns / "traces").exists() else []
+    return files
+
+
+def verify_checksum_file(ns: Path) -> list[str]:
+    """Files recorded in an earlier audit must be unchanged (append-only files may grow)."""
+    path = ns / CHECKSUM_FILE
+    if not path.exists():
+        return []
+    errors = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        digest, rel = line.split("  ", 1)
+        f = ns / rel
+        if rel == "run_status.jsonl":
+            continue  # append-only; covered per run via trace_sha256
+        if not f.exists():
+            errors.append(f"{rel} recorded in {CHECKSUM_FILE} is missing")
+        elif file_sha256(f).split(":", 1)[1] != digest:
+            errors.append(f"{rel} changed since it was recorded in {CHECKSUM_FILE}")
+    return errors
+
+
+def write_checksum_file(ns: Path) -> None:
+    lines = [
+        f"{file_sha256(f).split(':', 1)[1]}  {f.relative_to(ns).as_posix()}"
+        for f in _tracked_files(ns)
+    ]
+    (ns / CHECKSUM_FILE).write_text("\n".join(lines) + "\n", encoding="utf-8")

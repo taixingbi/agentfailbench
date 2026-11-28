@@ -1,0 +1,27 @@
+name: hotpotqa
+title: "HotpotQA (distractor setting)"
+role: controlled
+official_source: https://hotpotqa.github.io/
+paper: "Yang et al., EMNLP 2018, arXiv:1809.09600"
+license: CC-BY-SA-4.0
+license_evidence: "HF dataset card license:cc-by-sa-4.0 (official-site wording not re-verified; host unreachable). Code (hotpotqa/hotpot) is Apache-2.0."
+revision: {kind: hf_revision, value: 1908d6afbbead072334abe2965f91bd2709910ab}
+revision_note: >-
+  The official download host (curtis.ml.cmu.edu) did not respond on 2026-11-28 (HTTP 000).
+  We use the HotpotQA-organization Hugging Face mirror (hotpotqa/hotpot_qa, config distractor)
+  pinned by commit SHA. The file sha256 equals the LFS oid published by Hugging Face.
+  Evaluation code follows hotpot_evaluate_v1.py at hotpotqa/hotpot@3635853403a8735609ee997664e1528f4480762a.
+files:
+  - url: https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/1908d6afbbead072334abe2965f91bd2709910ab/distractor/validation-00000-of-00001.parquet
+    path: validation-00000-of-00001.parquet
+    sha256: c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6
+    size: 27452575
+available_splits: {train: 90447, validation: 7405}
+evaluation_split: validation
+original_count: 7405
+downloaded_at: "2026-11-28T02:24:12Z"
+limitations:
+  - "Test-set labels are not public; we use the distractor validation split as the evaluation split."
+  - "Supplied-context setting only (no retrieval). Not an open-domain QA benchmark."
+  - "Share-alike license: normalized text is not redistributed (D-007)."
+  - "Answer EM is sensitive to surface form; F1 reported alongside."

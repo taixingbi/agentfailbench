@@ -1,10 +1,13 @@
-"""Evaluator registry. Domain evaluators (numeric, code execution, QA EM/F1) arrive in P2."""
+"""Evaluator registry. Dispatch is by `Task.evaluator_type`."""
 
 from __future__ import annotations
 
 import unicodedata
 from collections.abc import Callable
 
+from agentfailbench.evaluators.code import HumanEvalExecution
+from agentfailbench.evaluators.math import numeric_exact_match
+from agentfailbench.evaluators.qa import hotpot_answer_em_f1
 from agentfailbench.evaluators.reference_store import ReferenceStore
 from agentfailbench.schemas.result import EvaluationResult
 from agentfailbench.schemas.task import Reference, Task
@@ -23,7 +26,12 @@ def exact_match(answer: str, ref: Reference) -> EvaluationResult:
     return EvaluationResult(evaluator="exact_match", evaluator_version="0.1.0", success=ok)
 
 
-EVALUATORS: dict[str, EvaluatorFn] = {"exact_match": exact_match}
+EVALUATORS: dict[str, EvaluatorFn] = {
+    "exact_match": exact_match,
+    "numeric_exact_match": numeric_exact_match,
+    "hotpot_answer_em_f1": hotpot_answer_em_f1,
+    "humaneval_exec": HumanEvalExecution(),
+}
 
 
 def evaluate(task: Task, final_answer: str | None, store: ReferenceStore) -> EvaluationResult:
@@ -32,8 +40,8 @@ def evaluate(task: Task, final_answer: str | None, store: ReferenceStore) -> Eva
     if final_answer is None:
         return EvaluationResult(
             evaluator=task.evaluator_type,
-            evaluator_version="0.1.0",
+            evaluator_version="n/a",
             success=False,
-            detail={"reason": "no_final_answer"},
+            detail={"status": "no_final_answer"},
         )
     return EVALUATORS[task.evaluator_type](final_answer, store.get(task.reference_id))

@@ -28,6 +28,15 @@ class Trace:
     def config_hash(self) -> str:
         return self.events[0].config_hash
 
+    @property
+    def schema_version(self) -> str:
+        return self.events[0].schema_version
+
+    @property
+    def head_hash(self) -> str | None:
+        """Hash of the last event: commits to the whole chain for v0.2.0 traces."""
+        return self.events[-1].event_hash
+
     def of_type(self, event_type: str) -> list[TraceEvent]:
         return [e for e in self.events if e.event_type == event_type]
 
@@ -57,6 +66,11 @@ class Trace:
             raise TraceIntegrityError("empty trace")
         if self.events[0].event_type != "run_start":
             raise TraceIntegrityError("first event must be run_start")
+        versions = {e.schema_version for e in self.events}
+        if len(versions) != 1:
+            raise TraceIntegrityError(f"mixed trace schema versions {sorted(versions)}")
+        hashed = versions == {"0.2.0"}
+        hashes: dict[str, str | None] = {}
         seen: set[str] = set()
         for i, e in enumerate(self.events):
             if e.sequence != i:
@@ -72,6 +86,15 @@ class Trace:
                 raise TraceIntegrityError(
                     f"event {e.event_id} references unknown parents {missing}"
                 )
+            if hashed:
+                if e.event_hash is None or e.event_hash != e.compute_hash():
+                    raise TraceIntegrityError(f"event {e.event_id}: event_hash invalid")
+                expected_prev = self.events[i - 1].event_hash if i else None
+                if e.prev_event_hash != expected_prev:
+                    raise TraceIntegrityError(f"event {e.event_id}: hash chain broken")
+                if e.parent_event_hashes != tuple(hashes[p] for p in e.parent_event_ids):
+                    raise TraceIntegrityError(f"event {e.event_id}: parent hash mismatch")
+            hashes[e.event_id] = e.event_hash
             seen.add(e.event_id)
         term = self.termination()
         after = [e.event_type for e in self.events[term.sequence + 1 :]]

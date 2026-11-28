@@ -9,6 +9,7 @@ dependencies = [
     "httpx>=0.27,<1",
     "pyyaml>=6",
     "typer>=0.12",
+    "pyarrow>=15",
 ]
 
 [project.scripts]
@@ -34,6 +35,10 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "-q"
+markers = [
+    "docker: needs a running Docker daemon and the pinned sandbox image (skipped otherwise)",
+    "requires_data: needs pinned raw datasets in data/raw (skipped otherwise)",
+]
 
 [tool.ruff]
 line-length = 100

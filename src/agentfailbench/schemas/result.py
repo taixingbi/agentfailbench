@@ -88,3 +88,5 @@ class RunResult(FrozenModel):
     latency_ms: float = Field(ge=0)
     evaluation: EvaluationResult | None = None
     replay_of: str | None = None
+    trace_sha256: str | None = None  # sha256 of the committed trace file (P2+)
+    trace_head_hash: str | None = None  # last event_hash of the chain (trace schema 0.2.0+)

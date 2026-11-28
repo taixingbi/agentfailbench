@@ -107,5 +107,5 @@ def test_tampered_trace_is_rejected(task, sampling, limits, tmp_path):
     text = "".join(lines)
     bad = tmp_path / "bad.jsonl"
     bad.write_text(text)
-    with pytest.raises(Exception, match="content_hash"):
+    with pytest.raises(Exception, match=r"event_hash|content_hash"):
         read_trace(bad)

@@ -1,0 +1,37 @@
+name: mast
+title: "MAST-Data (Multi-Agent System failure Taxonomy traces)"
+role: observational
+official_source: https://github.com/multi-agent-systems-failure-taxonomy/MAST
+paper: "Cemri et al., NeurIPS 2025 D&B, arXiv:2503.13657"
+license: CC-BY-4.0
+license_evidence: "HF mcemri/MAST-Data tag license:cc-by-4.0. The GitHub repo has no LICENSE file."
+revision: {kind: hf_revision, value: 95118ac951421753cf1deb87ddea3b01e693c41b}
+revision_note: "HF dataset mcemri/MAST-Data, lastModified 2026-08-13."
+files:
+  - url: https://huggingface.co/datasets/mcemri/MAST-Data/resolve/95118ac951421753cf1deb87ddea3b01e693c41b/MAD_full_dataset.json
+    path: MAD_full_dataset.json
+    sha256: d636ac63dfc1c6af2d312e862f4b7d383b62d3898d431ccd0e7a79d21d85406f
+    size: 199574367
+  - url: https://huggingface.co/datasets/mcemri/MAST-Data/resolve/95118ac951421753cf1deb87ddea3b01e693c41b/MAD_human_labelled_dataset.json
+    path: MAD_human_labelled_dataset.json
+    sha256: 30a0c4075078e9a1b8c39bc608d2b5156cc64c6bda1f6fd262786eb81ff4a286
+    size: 2662908
+available_splits: {full: 1642, human_labelled: 19}
+evaluation_split: null
+original_count: 1642
+downloaded_at: "2026-11-28T02:24:12Z"
+limitations:
+  - "Observational only; never mixed with controlled experimental tasks."
+  - "Labels in MAD_full_dataset.json are binary per-mode; provenance (human vs LLM judge) per trace is not marked in the file."
+  - "The human-labelled file uses an earlier 18-mode taxonomy iteration, not the final 14 modes."
+taxonomy_files:
+  revision: {kind: git_commit, value: a70542e541b2104ef8fcd785778179e173fb8d70}
+  files:
+    - url: https://raw.githubusercontent.com/multi-agent-systems-failure-taxonomy/MAST/a70542e541b2104ef8fcd785778179e173fb8d70/taxonomy_definitions_examples/definitions.txt
+      path: taxonomy/definitions.txt
+      sha256: bfefa4f2c788fa1658f6879afa8a2b4577a027f224ce3e3b6ba0927dfd82f9ce
+      size: 13162
+    - url: https://raw.githubusercontent.com/multi-agent-systems-failure-taxonomy/MAST/a70542e541b2104ef8fcd785778179e173fb8d70/taxonomy_definitions_examples/examples.txt
+      path: taxonomy/examples.txt
+      sha256: 3cf84f024eccecbb1f51deddae889bd8d14d55b539002665210555f00fe60964
+      size: 67469

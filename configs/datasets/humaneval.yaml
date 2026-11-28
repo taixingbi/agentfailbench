@@ -1,0 +1,22 @@
+name: humaneval
+title: "HumanEval"
+role: controlled
+official_source: https://github.com/openai/human-eval
+paper: "Chen et al., 2021, arXiv:2107.03374"
+license: MIT
+license_evidence: "GitHub license API: MIT; HF openai/openai_humaneval tag license:mit"
+revision: {kind: git_commit, value: b9453e8f1865df0a0057a1383767caa400acfbcf}
+revision_note: "Repo HEAD at download. data/HumanEval.jsonl.gz last changed in commit 463c980b59e818ace59f6f9803cd92c749ceae61 (2021-07-08)."
+files:
+  - url: https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz
+    path: HumanEval.jsonl.gz
+    sha256: b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef
+    size: 44877
+available_splits: {test: 164}
+evaluation_split: test
+original_count: 164
+downloaded_at: "2026-11-28T02:24:12Z"
+limitations:
+  - "Only 164 problems: pilot (20) + main candidate (100) consume 73% of the dataset."
+  - "Contamination risk; widely used in training and evaluation."
+  - "Hidden tests are modest in coverage; pass@1 can over-credit partially correct code."

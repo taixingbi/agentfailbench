@@ -19,7 +19,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from agentfailbench.canonical import canonical_json
+from agentfailbench.canonical import canonical_json, file_sha256
 from agentfailbench.config import ModelConfig, ResolvedExperiment
 from agentfailbench.evaluators import ReferenceStore, evaluate
 from agentfailbench.experiments.environment import capture_environment
@@ -182,8 +182,9 @@ async def _execute_one(
             recorder=recorder,
         )
         outcome = await workflow.run(ctx)
-        # Independent evaluation happens after termination, outside the workflow.
-        evaluation = evaluate(task, outcome.final_answer, store)
+        # Independent evaluation happens after termination, outside the workflow. It may run a
+        # blocking sandbox, so it goes to a worker thread.
+        evaluation = await asyncio.to_thread(evaluate, task, outcome.final_answer, store)
         recorder.emit("evaluation", {"evaluation": evaluation}, agent_role=None)
         result = RunResult(
             run_id=planned.run_id,
@@ -201,7 +202,10 @@ async def _execute_one(
         )
         trace_path = exp.namespace_dir / "traces" / f"{planned.run_id}.jsonl"
         recorder.commit(trace_path)
-        read_trace(trace_path)  # fail fast if what was written is not a valid trace
+        committed = read_trace(trace_path)  # fail fast if what was written is not valid
+        result = result.model_copy(
+            update={"trace_sha256": file_sha256(trace_path), "trace_head_hash": committed.head_hash}
+        )
         async with status_lock:
             with open(exp.namespace_dir / "run_status.jsonl", "a", encoding="utf-8") as f:
                 f.write(canonical_json(result) + "\n")
