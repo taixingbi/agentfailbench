@@ -1,0 +1,31 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Large / generated research artifacts (tracked via manifests + checksums)
+data/raw/
+data/normalized/
+data/pilot/
+data/main/
+results/raw/
+results/processed/
+*.tmp
+
+# Model weights
+*.safetensors
+*.bin
+*.gguf
+
+.DS_Store

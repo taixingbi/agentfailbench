@@ -1,0 +1,3 @@
+{"task_id":"fixture_000001","dataset":"fixture","dataset_revision":"v0","domain":"fixture","split":"test","input":"What is 2 + 2? Answer with a number.","metadata":{"source_id":"1"},"evaluator_type":"exact_match","reference_id":"ref_fixture_000001"}
+{"task_id":"fixture_000002","dataset":"fixture","dataset_revision":"v0","domain":"fixture","split":"test","input":"What is 3 + 4? Answer with a number.","metadata":{"source_id":"2"},"evaluator_type":"exact_match","reference_id":"ref_fixture_000002"}
+{"task_id":"fixture_000003","dataset":"fixture","dataset_revision":"v0","domain":"fixture","split":"test","input":"Name the capital of France.","metadata":{"source_id":"3"},"evaluator_type":"exact_match","reference_id":"ref_fixture_000003"}

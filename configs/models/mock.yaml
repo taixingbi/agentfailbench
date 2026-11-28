@@ -1,0 +1,9 @@
+# Deterministic offline mock. Scripted answers are mock behavior, NOT references.
+name: mock
+backend: mock
+model_id: mock-deterministic-v0
+mock:
+  default_answer: "0"
+  answers:
+    fixture_000001: "4"
+    fixture_000003: "Paris"

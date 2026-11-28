@@ -1,0 +1,17 @@
+# Primary model. Revisions are pinned in P3, after the endpoint has been inspected.
+name: qwen2_5_7b_instruct
+backend: openai_compat
+model_id: Qwen/Qwen2.5-7B-Instruct
+model_revision: null
+tokenizer_revision: null
+precision: bfloat16
+serving:
+  engine: vllm
+  engine_version: null
+  max_model_len: 8192
+  gpu_memory_utilization: 0.9
+  tensor_parallel_size: 1
+base_url_env: AFB_QWEN_BASE_URL
+api_key_env: AFB_VLLM_API_KEY
+request_timeout_s: 120
+transport_retries: 0
