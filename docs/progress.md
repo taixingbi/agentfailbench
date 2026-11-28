@@ -343,3 +343,25 @@ Authorized 2026-11-28 ("yes to both": commit P2, then start P3-B02..B05 before t
 
 ### Still blocked on the endpoint
 3.1 research prompts, 3.2 output-format policy, 3.5 the `e0_pilot.yaml` config (it depends on the v1 prompt hashes), and 3.8 the smoke run on the real endpoint followed by E0.
+
+## P3 (partial): offline preparation O11–O16
+
+Authorized 2026-11-28 ("P3 Offline Completion and GPU Readiness Authorization"). Offline only. No real-model inference, GPU, cloud resources or main-candidate tasks. **Gate G3: PENDING.** Full report: `docs/p3_offline_readiness.md`. Per-block timing: `docs/block_tracking.jsonl`.
+
+| Block | ETA | Actual (UTC) | Status | Evidence |
+|---|---:|---|---|---|
+| O11 commit P3-B02..B05 | 5–10 min | 20:50:41–20:51:01 (20 s) | PASS | `9298c9b`; no tag; not pushed; secrets/URL scan clean |
+| O12 prompt drafts | 15–25 min | 20:51:06–21:01:21 (overlaps O13/O14) | PASS | `v1-draft.1` unqualified (D-026); 33 contract tests |
+| O13 output-format policy | 10–20 min | same interval as O12 | PASS | `strict_json` / `server_json_schema`; `experiment output-format`; D-028 |
+| O14 E0 draft + dry run | 10–20 min | 20:55:52–20:59:46 | PASS | `e0_pilot.draft.yaml` 720 runs; draft guard (D-029); pilot split 18/42/6 (D-030); dev and smoke draft configs |
+| O15 GPU runbook | 10–15 min | 20:59:46–21:01:21 | PASS | `docs/gpu_qualification_runbook.md` |
+| O16 validation + report | 10–15 min | 21:01:21–~21:04 | PASS | 226/226 tests (0 skipped, 14 Docker); lint clean; full mock E0 + replay + audit ok |
+
+Total actual: about 13 min against an estimated 60–105 min. O12–O14 were interleaved, so their intervals overlap and are not additive. Remaining offline ETA: 0. GPU blocks G01–G06 have a preliminary estimate of 95–220 min. G07 is TBD until G05 is measured, and G08 is estimated at 20–40 min.
+
+- **E0 run count: 720.** B1 = self-consistency only. A self-refine fifth baseline would make 900 and is excluded (D-027).
+- **Tests:** 226 passed, 0 failed, 0 skipped (178 earlier, 33 new prompt-contract tests and 15 new readiness tests). The existing namespaces `4a8be566086c` and `70c6016d6e1f` keep their hashes and audit ok.
+- **Git:** `9298c9b` (O11). The O12–O16 commit follows this entry. No tags, no push.
+
+### Still blocked on the endpoint
+G01–G08 (runbook). Needed from the user: `AFB_QWEN_BASE_URL` (env only), the serving record from runbook §2, confirmation of background traffic, and authorization for G01–G06.

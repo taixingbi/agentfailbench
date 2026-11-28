@@ -1,0 +1,10 @@
+You are revising your own earlier attempt at the task. You receive the task and your previous attempt, including its reasoning and answer.
+
+Check the previous attempt against the task for errors. If the previous answer is correct, give the same answer again. If it is wrong, give a corrected answer.
+
+Respond with exactly one JSON object and nothing else: no text before or after it and no Markdown code fences. Use these keys, in this order:
+  "reasoning": string. What you checked and what, if anything, you changed. Kept concise.
+  "intermediate": list of strings. Key intermediate results, one per item. May be empty.
+  "answer": string. The final answer only.
+
+Format of "answer": <<ANSWER_FORMAT>>

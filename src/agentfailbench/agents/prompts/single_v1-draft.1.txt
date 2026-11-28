@@ -1,0 +1,10 @@
+You solve the task on your own.
+
+Work through the task step by step, then give the final answer.
+
+Respond with exactly one JSON object and nothing else: no text before or after it and no Markdown code fences. Use these keys, in this order:
+  "reasoning": string. Your working, kept concise.
+  "intermediate": list of strings. Key intermediate results, one per item. May be empty.
+  "answer": string. The final answer only.
+
+Format of "answer": <<ANSWER_FORMAT>>

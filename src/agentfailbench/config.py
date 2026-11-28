@@ -5,8 +5,9 @@ all agents in use, and the checksums of the task and reference files. Any change
 hash and therefore a new output namespace. `output_root` and `sandbox_concurrency` are excluded
 because they do not affect results.
 
-Fields added after P2 (`samples`, `verifier_reject_policy`) are omitted from the hashed view while
-they are at their defaults, so the hashes of existing configs and namespaces do not change.
+Fields added after P2 (`samples`, `verifier_reject_policy`, `prompt_set`, `output_policy`,
+`draft`, `estimate.seconds_per_call`, `sampling.response_format`) are omitted from the hashed view
+while they are at their defaults, so the hashes of existing configs and namespaces do not change.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from typing import Literal
 import yaml
 from pydantic import Field, field_validator, model_validator
 
-from agentfailbench.agents.base import AgentSpec, default_agents
+from agentfailbench.agents.base import PROMPT_SETS, AgentSpec, default_agents
 from agentfailbench.canonical import content_hash, file_sha256
 from agentfailbench.models.client import SamplingConfig
 from agentfailbench.models.mock_client import MockScript
@@ -68,6 +69,16 @@ class ModelConfig(FrozenModel):
 class TaskSourceConfig(FrozenModel):
     tasks_path: Path
     references_path: Path
+    # Optional: restrict to one named subset of a task-subsets manifest (e.g. the prompt-dev
+    # split, D-030). The manifest's sha256 is part of the config hash.
+    subset_manifest: Path | None = None
+    subset: str | None = None
+
+    @model_validator(mode="after")
+    def _subset_pair(self) -> TaskSourceConfig:
+        if (self.subset_manifest is None) != (self.subset is None):
+            raise ValueError("tasks.subset_manifest and tasks.subset must be set together")
+        return self
 
 
 class ConditionConfig(FrozenModel):
@@ -102,6 +113,14 @@ class EstimateConfig(FrozenModel):
 
     input_tokens_per_call: int = Field(default=1200, ge=0)
     output_tokens_per_call: int = Field(default=350, ge=0)
+    # Assumed mean wall-clock seconds per model call at the configured concurrency. Only used to
+    # print a labelled wall-clock ESTIMATE in dry runs; replaced by measurements after smoke.
+    seconds_per_call: float | None = Field(default=None, gt=0)
+
+
+OutputPolicy = Literal["strict_json", "server_json_schema"]
+# Top-level fields added in P3; dropped from the hashed view at these defaults.
+_EXPERIMENT_HASH_DEFAULTS = {"prompt_set": "v0", "output_policy": "strict_json", "draft": False}
 
 
 class ExperimentConfig(FrozenModel):
@@ -119,6 +138,20 @@ class ExperimentConfig(FrozenModel):
     sandbox_concurrency: int = Field(default=4, ge=1, le=64)
     output_root: Path = Path("results/raw")
     estimate: EstimateConfig = EstimateConfig()
+    # Prompt family (agents/base.py PROMPT_SETS). v0 = P1 skeletons.
+    prompt_set: str = "v0"
+    # strict_json: prompt-only JSON, strict parsing (D-009). server_json_schema: additionally send
+    # the role's JSON schema as `response_format`, uniformly for every condition (D-028).
+    output_policy: OutputPolicy = "strict_json"
+    # A draft config may be validated, dry-run and run on the mock backend only (D-029).
+    draft: bool = False
+
+    @field_validator("prompt_set")
+    @classmethod
+    def _known_prompt_set(cls, v: str) -> str:
+        if v not in PROMPT_SETS:
+            raise ValueError(f"unknown prompt_set {v!r}; known: {sorted(PROMPT_SETS)}")
+        return v
 
     @field_validator("conditions")
     @classmethod
@@ -126,6 +159,13 @@ class ExperimentConfig(FrozenModel):
         ids = [c.id for c in v]
         if len(ids) != len(set(ids)):
             raise ValueError(f"duplicate condition ids: {ids}")
+        return v
+
+    @field_validator("sampling")
+    @classmethod
+    def _no_config_response_format(cls, v: SamplingConfig) -> SamplingConfig:
+        if v.response_format is not None:
+            raise ValueError("sampling.response_format is set per call; use output_policy")
         return v
 
     @model_validator(mode="after")
@@ -144,6 +184,16 @@ class ExperimentConfig(FrozenModel):
             for k, default in _CONDITION_HASH_DEFAULTS.items():
                 if c.get(k) == default:
                     c.pop(k)
+        for k, default in _EXPERIMENT_HASH_DEFAULTS.items():
+            if d.get(k) == default:
+                d.pop(k)
+        for k in ("subset_manifest", "subset"):
+            if d["tasks"].get(k) is None:
+                d["tasks"].pop(k, None)
+        if d["estimate"].get("seconds_per_call") is None:
+            d["estimate"].pop("seconds_per_call", None)
+        if d["sampling"].get("response_format") is None:
+            d["sampling"].pop("response_format", None)
         return d
 
 
@@ -202,6 +252,14 @@ def load_tasks(path: Path) -> tuple[Task, ...]:
     return tuple(tasks)
 
 
+def load_subset_ids(manifest: Path, subset: str) -> frozenset[str]:
+    """Task IDs of one subset of a `kind: task_subsets` manifest."""
+    data = json.loads(Path(manifest).read_text(encoding="utf-8"))
+    if data.get("kind") != "task_subsets" or subset not in data.get("subsets", {}):
+        raise ConfigError(f"{manifest}: no task subset {subset!r}")
+    return frozenset(data["subsets"][subset])
+
+
 def build_workflow(cond: ConditionConfig, agents: dict[Role, AgentSpec]) -> Workflow:
     unknown = [r for r in cond.agents if r not in agents]
     if unknown:
@@ -232,10 +290,25 @@ def load_experiment(
         raise ConfigError(f"{model_path} is not a mock model config")
 
     tasks = load_tasks(cfg.tasks.tasks_path)
+    subset_info = None
+    if cfg.tasks.subset_manifest is not None:
+        assert cfg.tasks.subset is not None
+        keep = load_subset_ids(cfg.tasks.subset_manifest, cfg.tasks.subset)
+        missing = keep - {t.task_id for t in tasks}
+        if missing:
+            raise ConfigError(
+                f"subset {cfg.tasks.subset!r}: ids not in tasks: {sorted(missing)[:5]}"
+            )
+        tasks = tuple(t for t in tasks if t.task_id in keep)
+        subset_info = {
+            "name": cfg.tasks.subset,
+            "manifest_sha256": file_sha256(cfg.tasks.subset_manifest),
+            "n_tasks": len(tasks),
+        }
     if not cfg.tasks.references_path.is_file():
         raise ConfigError(f"references file not found: {cfg.tasks.references_path}")
 
-    agents = default_agents()
+    agents = default_agents(cfg.prompt_set)
     workflows = {c.id: build_workflow(c, agents) for c in cfg.conditions}
     used_roles = sorted({r for c in cfg.conditions for r in c.agents})
 
@@ -243,12 +316,23 @@ def load_experiment(
         "experiment": cfg.hashed_view(),
         "model": model.model_dump(mode="json"),
         "backend_override": backend_override,
+        **(
+            {}
+            if cfg.prompt_set == "v0"
+            else {
+                "prompt_set": {
+                    "version": cfg.prompt_set,
+                    "status": PROMPT_SETS[cfg.prompt_set].status,
+                }
+            }
+        ),
         "prompts": {
             r: {"version": agents[r].prompt_version, "hash": agents[r].prompt_hash}
             for r in used_roles
         },
         "tasks_sha256": file_sha256(cfg.tasks.tasks_path),
         "references_sha256": file_sha256(cfg.tasks.references_path),
+        **({"task_subset": subset_info} if subset_info else {}),
     }
     return ResolvedExperiment(
         config=cfg,

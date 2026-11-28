@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from collections import Counter
 
 from agentfailbench.canonical import derive_seed, sha256_hex
 from agentfailbench.config import ResolvedExperiment
@@ -68,14 +69,42 @@ def dry_run_summary(exp: ResolvedExperiment) -> dict:
     cfg = exp.config
     agents_per_cond = {c.id: c.max_calls for c in cfg.conditions}
     est_calls = sum(agents_per_cond[p.condition_id] for p in manifest.planned)
+    domain_of = {t.task_id: t.domain for t in exp.tasks}
+    cond_by_id = {c.id: c for c in cfg.conditions}
+    by_condition = Counter(p.condition_id for p in manifest.planned)
+    by_domain = Counter(domain_of[p.task_id] for p in manifest.planned)
+    wall_clock = None
+    if cfg.estimate.seconds_per_call is not None:
+        # Calls within a run are sequential; runs proceed max_concurrency at a time.
+        wall_clock = {
+            "label": "ESTIMATE (config.estimate.seconds_per_call assumption, not measured)",
+            "seconds_per_call": cfg.estimate.seconds_per_call,
+            "max_concurrency": cfg.max_concurrency,
+            "hours": round(
+                est_calls * cfg.estimate.seconds_per_call / cfg.max_concurrency / 3600, 2
+            ),
+        }
     return {
         "experiment": cfg.name,
         "config_hash": exp.config_hash,
+        "draft": cfg.draft,
+        "real_model_execution_authorized": not cfg.draft,
+        "prompt_set": cfg.prompt_set,
+        "output_policy": cfg.output_policy,
         "tasks": len(exp.tasks),
         "conditions": [c.id for c in cfg.conditions],
         "repetitions": cfg.repetitions,
         "planned_runs": len(manifest.planned),
+        "planned_runs_by_condition": dict(sorted(by_condition.items())),
+        "planned_runs_by_domain": dict(sorted(by_domain.items())),
         "estimated_agent_calls_max": est_calls,
+        # Final answer, plus the pre-verdict candidate in verifier conditions (D-023).
+        "estimated_sandbox_executions_max": sum(
+            1 + ("verifier" in cond_by_id[p.condition_id].agents)
+            for p in manifest.planned
+            if domain_of[p.task_id] == "code"
+        ),
+        "estimated_wall_clock": wall_clock,
         "estimated_tokens": {
             "label": "ESTIMATE (config.estimate assumptions, not measured)",
             "input": est_calls * cfg.estimate.input_tokens_per_call,

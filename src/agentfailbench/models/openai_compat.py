@@ -63,6 +63,8 @@ class OpenAICompatClient:
             body["seed"] = sampling.seed
         if sampling.stop:
             body["stop"] = list(sampling.stop)
+        if sampling.response_format is not None:
+            body["response_format"] = sampling.response_format
         return body
 
     async def generate(

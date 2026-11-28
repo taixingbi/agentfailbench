@@ -21,6 +21,9 @@ class SamplingConfig(FrozenModel):
     max_tokens: int = Field(ge=1)
     seed: int | None = None
     stop: tuple[str, ...] = ()
+    # OpenAI-style `response_format` (server-enforced structured output). Never set in configs;
+    # the orchestrator sets it per call when output_policy is server_json_schema (D-028).
+    response_format: dict[str, Any] | None = None
 
 
 class ModelResponse(FrozenModel):

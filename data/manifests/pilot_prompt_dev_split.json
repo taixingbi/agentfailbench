@@ -1,0 +1,109 @@
+{
+  "kind": "task_subsets",
+  "manifest_version": "1",
+  "parent": {
+    "manifest": "pilot_manifest.json",
+    "sha256": "sha256:4190ef0a556cee54c6f222bae122edf6d7d5ad355c0bba88882d09bc1753c4f8",
+    "split": "pilot"
+  },
+  "per_dataset": {
+    "gsm8k": {
+      "heldout_qualification": 14,
+      "prompt_dev": 6
+    },
+    "hotpotqa": {
+      "heldout_qualification": 14,
+      "prompt_dev": 6
+    },
+    "humaneval": {
+      "heldout_qualification": 14,
+      "prompt_dev": 6
+    }
+  },
+  "procedure": {
+    "n_dev_per_dataset": 6,
+    "outcome_independent": true,
+    "rule": "per dataset: sorted pilot ids; Random(derive_seed(seed, dataset, version)).sample(ids, len(ids)); first n_dev = prompt_dev, rest = heldout_qualification; first 2 = real_smoke (subset of prompt_dev)",
+    "seed": 42,
+    "version": "p3-prompt-dev-v1"
+  },
+  "subsets": {
+    "heldout_qualification": [
+      "gsm8k_test_000032",
+      "gsm8k_test_000079",
+      "gsm8k_test_000352",
+      "gsm8k_test_000426",
+      "gsm8k_test_000453",
+      "gsm8k_test_000601",
+      "gsm8k_test_000667",
+      "gsm8k_test_000892",
+      "gsm8k_test_000896",
+      "gsm8k_test_000971",
+      "gsm8k_test_000995",
+      "gsm8k_test_001074",
+      "gsm8k_test_001118",
+      "gsm8k_test_001149",
+      "hotpotqa_validation_5a7f296f55429934daa2fd10",
+      "hotpotqa_validation_5a8230af554299676cceb227",
+      "hotpotqa_validation_5a846c005542990548d0b2b3",
+      "hotpotqa_validation_5a85fc995542996432c5715f",
+      "hotpotqa_validation_5a87868c5542996e4f308828",
+      "hotpotqa_validation_5a8d9f35554299441c6ba018",
+      "hotpotqa_validation_5ab2f50a55429929539468cd",
+      "hotpotqa_validation_5ab9587d55429970cfb8ea7e",
+      "hotpotqa_validation_5abbcfaf5542993f40c73ba9",
+      "hotpotqa_validation_5ac3adc35542995ef918c1e2",
+      "hotpotqa_validation_5ac46bb05542991943173983",
+      "hotpotqa_validation_5adc3d7455429944faac248a",
+      "hotpotqa_validation_5adc7b855542994650320d1e",
+      "hotpotqa_validation_5adf39295542992d7e9f92df",
+      "humaneval_test_000009",
+      "humaneval_test_000028",
+      "humaneval_test_000037",
+      "humaneval_test_000045",
+      "humaneval_test_000062",
+      "humaneval_test_000066",
+      "humaneval_test_000088",
+      "humaneval_test_000089",
+      "humaneval_test_000108",
+      "humaneval_test_000113",
+      "humaneval_test_000115",
+      "humaneval_test_000121",
+      "humaneval_test_000131",
+      "humaneval_test_000157"
+    ],
+    "prompt_dev": [
+      "gsm8k_test_000008",
+      "gsm8k_test_000842",
+      "gsm8k_test_000907",
+      "gsm8k_test_001007",
+      "gsm8k_test_001042",
+      "gsm8k_test_001230",
+      "hotpotqa_validation_5a72a9ab5542992359bc315a",
+      "hotpotqa_validation_5a8ad8ed5542992d82986fa3",
+      "hotpotqa_validation_5a90843c5542995651fb517e",
+      "hotpotqa_validation_5ab29842554299194fa93420",
+      "hotpotqa_validation_5ab9d13455429939ce03dc31",
+      "hotpotqa_validation_5abd245555429924427fcf0f",
+      "humaneval_test_000016",
+      "humaneval_test_000065",
+      "humaneval_test_000074",
+      "humaneval_test_000139",
+      "humaneval_test_000146",
+      "humaneval_test_000160"
+    ],
+    "real_smoke": [
+      "gsm8k_test_000008",
+      "gsm8k_test_000842",
+      "hotpotqa_validation_5a72a9ab5542992359bc315a",
+      "hotpotqa_validation_5abd245555429924427fcf0f",
+      "humaneval_test_000074",
+      "humaneval_test_000139"
+    ]
+  },
+  "use": {
+    "heldout_qualification": "never used for tuning; primary E0 qualification metrics",
+    "prompt_dev": "prompt development (G03) and output-format assessment (G04) only",
+    "real_smoke": "G05 24-run real-model smoke (subset of prompt_dev)"
+  }
+}

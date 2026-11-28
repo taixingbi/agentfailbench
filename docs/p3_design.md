@@ -1,6 +1,6 @@
 # P3 Design — Minimal multi-agent workflow and E0 clean-baseline qualification
 
-Status: **IN PROGRESS (endpoint-independent items only).** Items 3.3, 3.4, 3.6, 3.7 and 3.9 are implemented and tested offline on the mock backend (P3-B02..B05, 2026-11-28; D-020..D-025). No real model has been run. Items 3.1, 3.2, 3.5 and 3.8 need the endpoint.
+Status: **IN PROGRESS (offline preparation complete; endpoint-dependent items pending).** Items 3.3, 3.4, 3.6, 3.7 and 3.9 are implemented and tested offline on the mock backend (P3-B02..B05; D-020..D-025). For 3.1, 3.2 and 3.5, offline candidates are ready but neither qualified nor selected: the unqualified `v1-draft.1` prompts (D-026), the output-policy candidates and decision rule (D-028), and `e0_pilot.draft.yaml` with the prompt-dev split (D-027, D-029, D-030). 3.8 and the real-model halves of 3.1, 3.2 and 3.5 need the endpoint. See `docs/gpu_qualification_runbook.md`. No real model has been run.
 
 ## 0. Preconditions (blocking)
 1. **GPU host access.** A reachable vLLM endpoint for Qwen/Qwen2.5-7B-Instruct, exported as `AFB_QWEN_BASE_URL`, and the host's hardware recorded via `doctor --probe`. Not available from this Mac.

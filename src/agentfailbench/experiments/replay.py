@@ -30,6 +30,7 @@ from agentfailbench.experiments.runner import (
     Scorer,
     build_client,
     completed_run_ids,
+    ensure_execution_authorized,
     finish_run,
     load_status,
     namespace_lock,
@@ -156,6 +157,7 @@ async def run_replays(
     limit: int | None = None,
     client_factory: ClientFactory = build_client,
 ) -> dict:
+    ensure_execution_authorized(exp)
     set_dir = replay_set_dir(exp, condition_id, edge)
     with namespace_lock(exp.namespace_dir):
         manifest = plan_replays(exp, condition_id, edge, replays_per_source)
@@ -190,6 +192,7 @@ async def run_replays(
                     limits=exp.config.limits,
                     recorder=recorder,
                     answer_key=answer_key_for(task.evaluator_type),
+                    output_policy=exp.config.output_policy,
                 )
                 outcome = await wf.resume_from(ctx, source, p.at_message_id, transform=None)
                 await finish_run(

@@ -130,3 +130,32 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - `experiment replay` replays **every** completed run of a chain condition from one edge, with the identity transform and the same run seed, so downstream call seeds match the source. It is planned only once the source condition is complete, which keeps the replay manifest stable. Sources that never reached the edge are listed as skipped.
 - Layout: `replays/<sender>-<receiver>.identity.<condition>/`, with the same contracts as the main namespace (atomic traces, append-only status, resume). The audit covers these sets.
 - Fault transforms are P4 and are not part of this command.
+
+### D-026 · 2026-11-28 · Versioned prompt sets; v1-draft.1 is unqualified — ACCEPTED (P3-O12)
+- An experiment selects a prompt family with `prompt_set` (`agents/base.py` `PROMPT_SETS`). The default `v0` (P1 skeletons) leaves the field out of the hash, so every existing namespace keeps its hash. That is tested on `4a8be566086c` and `70c6016d6e1f`.
+- `v1-draft.1` (planner, executor, verifier, single, plus a self_refine draft) has status **unqualified**. No model has been run on it, and it makes no effectiveness claim. The status is recorded in `config.json`.
+- For v1+, `prompt_hash` covers the template **and** the per-domain answer-format lines (`answer_formats_<version>.json`, substituted at `<<ANSWER_FORMAT>>`). The system prompt depends only on (spec, domain), and a test enforces this.
+- Output contracts are the unchanged P1 message schemas, and the visibility protocol is unchanged. Key order puts reasoning before the answer. The executor prompt neither trusts nor audits the plan, because induced detection belongs to recovery (E5).
+- A used version is never edited. Revisions are new versions (`v1-draft.2`…, at most 3 in G03), each logged in `prompts/CHANGELOG.md` with measured evidence. The qualified draft is copied verbatim to `v1` before E0.
+
+### D-027 · 2026-11-28 · E0 B1 scope = self-consistency only; E0 = 720 runs — ACCEPTED (P3-O14)
+- E0 = 60 pilot tasks × {B0, B1 self-consistency, B2, B3} × 3 reps = **720 runs** (at most 1,620 calls), as pre-registered in `p3_design.md` 3.4/3.5.
+- B1's role is a matched-budget compute control with **no information flow between calls** (D-020). Self-refinement (one agent revising its own candidate) is a different question: does a role-separated verifier beat self-critique at the same budget? That question is informative, but it is a recovery / self-verification comparison.
+- The self-refinement prompt is drafted (`self_refine_v1-draft.1`) and contract-tested, but **no workflow uses it**. Adding it as a fifth E0 baseline would make 60 × 5 × 3 = **900 runs** and needs a small `self_refine` workflow plus explicit approval. The default placement is E5.
+
+### D-028 · 2026-11-28 · Output-format policy candidates and decision rule — ACCEPTED (P3-O13; selection deferred)
+- `output_policy: strict_json` (**default**, D-009): prompt-only JSON with strict parsing.
+- `output_policy: server_json_schema`: in addition, every call sends the role's JSON schema as OpenAI `response_format` (`AgentSpec.response_format()`, keys in contract order, strict). It applies uniformly to every condition and is part of the config hash. `sampling.response_format` cannot be set by hand.
+- **Final-answer extraction** (free text plus a `FINAL ANSWER:` line) is *not* a candidate E0 policy. It cannot apply uniformly to the planner and verifier, whose outputs are structured, and using it as a fallback after a JSON failure would be a repair. At most, it may be used as an offline diagnostic on stored single-agent texts.
+- No policy repairs or re-asks, so the additional inference cost of repair is 0 by construction and is reported as such.
+- `experiment output-format` writes per-call rates from the traces: parse failure (no JSON object), schema violation, empty response, model error, truncation (`finish_reason=length`), and the combination truncated-and-invalid. The rates are broken down by role, domain and condition.
+- **Rule (G04, real-model dev subset only):** keep `strict_json` if its invalid-output rate is ≤ 5%. Otherwise switch to `server_json_schema`, if probe P4 shows it is supported, and re-measure both validity and accuracy on the dev subset before choosing. If neither policy reaches ≤ 5%, stop and report. Mock measurements are never evidence.
+
+### D-029 · 2026-11-28 · Draft configs cannot reach a real model — ACCEPTED (P3-O14)
+- `draft: true` is allowed for `manifest validate`, `--dry-run` and `--backend mock`. `experiment run`, `resume` and `replay` raise before any client is built or any namespace is created when the backend is not mock. An authorized config is a new, non-draft file with its own hash, and the draft is kept.
+
+### D-030 · 2026-11-28 · Prompt-development split of the pilot — ACCEPTED (P3-O14)
+- `data/manifests/pilot_prompt_dev_split.json` (`datasets prompt-dev-split`, seed 42, `p3-prompt-dev-v1`) is outcome-independent. It reads only the pilot manifest IDs. Per dataset it has 6 **prompt_dev** tasks and 14 **heldout_qualification** tasks, and **real_smoke** is 2 tasks ⊂ prompt_dev. In total that is 18 / 42 / 6, and the split is byte-reproducible.
+- G03 tuning and G04 format assessment use only prompt_dev. Main-candidate tasks are never used.
+- E0 runs all 60 pilot tasks, because the clean-qualified subset is needed on each of them. **The primary E0 qualification metrics are on heldout_qualification** (`experiment metrics --subset heldout_qualification`). All-60 and dev-only metrics are secondary and labelled.
+- Configs can select a subset (`tasks.subset_manifest` + `tasks.subset`). The manifest's sha256 enters the config hash.

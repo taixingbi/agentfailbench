@@ -57,6 +57,7 @@ class RunContext:
     limits: Limits
     recorder: TraceRecorder
     answer_key: AnswerKey | None = None
+    output_policy: str = "strict_json"
 
 
 @dataclass
@@ -96,6 +97,8 @@ async def invoke_agent(
     tracker.before_agent_call()
     request_id = make_request_id(ctx.run_id, ctx.task.task_id, agent.role, position)
     sampling = call_sampling(ctx, agent.role, position)
+    if ctx.output_policy == "server_json_schema":
+        sampling = sampling.model_copy(update={"response_format": agent.response_format()})
     chat = agent.build_context(ctx.task, inbox)
     rec.emit(
         "agent_invocation",

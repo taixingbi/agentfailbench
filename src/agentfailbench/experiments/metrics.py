@@ -32,12 +32,13 @@ import math
 import random
 from collections import Counter, defaultdict
 from fractions import Fraction
+from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
 from agentfailbench.canonical import file_sha256
-from agentfailbench.config import ResolvedExperiment
+from agentfailbench.config import ResolvedExperiment, load_subset_ids
 from agentfailbench.experiments.runner import effective_results, status_dirs
 from agentfailbench.schemas.result import RunResult
 
@@ -239,12 +240,25 @@ def compute_metrics(
     qualify_condition: str | None = None,
     threshold: Fraction = Fraction(2, 3),
     write: bool = True,
+    task_subset: tuple[Path, str] | None = None,
 ) -> dict:
+    """Metrics for a namespace. With `task_subset` (manifest, name), only runs on those tasks
+    count, and the report is written to metrics_<name>.json (no parquet)."""
     ns = exp.namespace_dir
     domain_of = {t.task_id: t.domain for t in exp.tasks}
     dirs = status_dirs(exp)
     main = effective_results(ns)
     replay_runs = {d.name: effective_results(d) for d in dirs[1:]}
+    subset_info = None
+    if task_subset is not None:
+        keep = load_subset_ids(*task_subset)
+        main = [r for r in main if r.task_id in keep]
+        replay_runs = {k: [r for r in v if r.task_id in keep] for k, v in replay_runs.items()}
+        subset_info = {
+            "name": task_subset[1],
+            "manifest_sha256": file_sha256(task_subset[0]),
+            "n_tasks": len(keep & set(domain_of)),
+        }
 
     groups: dict[tuple[str, str], list[RunResult]] = defaultdict(list)
     for r in main:
@@ -268,6 +282,7 @@ def compute_metrics(
         "inputs_sha256": inputs,
         "definitions": "see agentfailbench/experiments/metrics.py docstring (D-022)",
         "bootstrap": {"B": BOOTSTRAP_B, "seed": seed, "cluster": "task"},
+        "task_subset": subset_info,
         "groups": by_group,
     }
     if qualify_condition is not None:
@@ -281,7 +296,11 @@ def compute_metrics(
             name: replay_agreement(main, rs, domain_of) for name, rs in replay_runs.items()
         }
 
-    if write:
+    if write and subset_info is not None:
+        (ns / f"metrics_{subset_info['name']}.json").write_text(
+            json.dumps(report, indent=2), encoding="utf-8"
+        )
+    elif write:
         rows = [_row(r, "main", domain_of[r.task_id]) for r in main]
         for name, rs in replay_runs.items():
             rows += [_row(r, f"replay:{name}", domain_of[r.task_id]) for r in rs]

@@ -162,17 +162,36 @@ def experiment_metrics(
     qualify_condition: Annotated[
         str | None, typer.Option(help="Condition defining the clean-qualified subset")
     ] = None,
+    subset: Annotated[
+        str | None, typer.Option(help="Only tasks of this subset of --subset-manifest")
+    ] = None,
+    subset_manifest: Annotated[Path, typer.Option(help="Task-subsets manifest")] = Path(
+        "data/manifests/pilot_prompt_dev_split.json"
+    ),
 ) -> None:
     """Write metrics.json and evaluation_results.parquet into the namespace."""
     from agentfailbench.experiments.metrics import compute_metrics
 
     exp = _load(config, backend)
     try:
-        report = compute_metrics(exp, qualify_condition=qualify_condition)
+        report = compute_metrics(
+            exp,
+            qualify_condition=qualify_condition,
+            task_subset=(subset_manifest, subset) if subset else None,
+        )
     except ValueError as e:
         typer.echo(f"METRICS ERROR: {e}", err=True)
         raise typer.Exit(2) from None
     _echo(report)
+
+
+@experiment_app.command("output-format")
+def experiment_output_format(config: ConfigOpt, backend: BackendOpt = None) -> None:
+    """Per-call parse / schema / empty / truncation rates from the traces (output_format.json)."""
+    from agentfailbench.experiments.output_format import output_format_report
+
+    exp = _load(config, backend)
+    _echo(output_format_report(exp))
 
 
 @app.command()
@@ -266,6 +285,16 @@ def datasets_build_split(
     from agentfailbench.datasets.prepare import build_split
 
     _echo(build_split(split))
+
+
+@datasets_app.command("prompt-dev-split")
+def datasets_prompt_dev_split(
+    seed: Annotated[int, typer.Option(help="Split seed")] = 42,
+) -> None:
+    """Split the pilot into prompt-dev / held-out subsets (writes a committed manifest)."""
+    from agentfailbench.datasets.prepare import prompt_dev_split
+
+    _echo(prompt_dev_split(seed=seed)["per_dataset"])
 
 
 @datasets_app.command("mast-summary")

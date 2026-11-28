@@ -110,6 +110,15 @@ class SessionSummary:
     remaining: int
 
 
+def ensure_execution_authorized(exp: ResolvedExperiment) -> None:
+    """A draft config may only run on the mock backend (D-029). Dry runs never reach here."""
+    if exp.config.draft and exp.model.backend != "mock":
+        raise ExperimentError(
+            f"{exp.config.name}: draft config is not authorized for real-model execution; "
+            "use --dry-run or --backend mock"
+        )
+
+
 async def run_experiment(
     exp: ResolvedExperiment,
     *,
@@ -117,6 +126,7 @@ async def run_experiment(
     limit: int | None = None,
 ) -> SessionSummary:
     ns = exp.namespace_dir
+    ensure_execution_authorized(exp)
     manifest: RunManifest = plan_runs(exp)
     with namespace_lock(ns):
         write_or_verify_json(ns / "run_manifest.json", manifest)
@@ -280,6 +290,7 @@ async def _execute_one(
             limits=exp.config.limits,
             recorder=recorder,
             answer_key=answer_key_for(task.evaluator_type),
+            output_policy=exp.config.output_policy,
         )
         outcome = await workflow.run(ctx)
         await finish_run(

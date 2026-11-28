@@ -33,6 +33,12 @@ _OUTPUT_MODELS: dict[str, type[PlanContent | CandidateContent | VerdictContent]]
     "candidate": CandidateContent,
     "verdict": VerdictContent,
 }
+# Key order of the v1 output contracts: reasoning before the answer (models emit JSON in order).
+OUTPUT_KEY_ORDER: dict[str, tuple[str, ...]] = {
+    "plan": ("facts", "assumptions", "subtasks"),
+    "candidate": ("reasoning", "intermediate", "answer"),
+    "verdict": ("rationale", "decision", "answer"),
+}
 _FENCE_RE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.S)
 
 
@@ -56,20 +62,39 @@ def _extract_json_object(text: str) -> dict | None:
     return None
 
 
+ANSWER_FORMAT_SLOT = "<<ANSWER_FORMAT>>"
+
+
+def _read_prompt_file(name: str) -> str:
+    return (
+        resources.files("agentfailbench.agents.prompts").joinpath(name).read_text(encoding="utf-8")
+    )
+
+
 @dataclass(frozen=True)
 class AgentSpec:
     role: Role
     output_type: MessageType
     prompt_name: str
     visible_message_types: tuple[MessageType, ...] = ()
+    # Name of a JSON file mapping domain -> answer-format line. When set, the template must
+    # contain ANSWER_FORMAT_SLOT, and the prompt hash covers the template and every format line.
+    answer_formats_name: str | None = None
 
     @cached_property
     def prompt_template(self) -> str:
-        return (
-            resources.files("agentfailbench.agents.prompts")
-            .joinpath(f"{self.prompt_name}.txt")
-            .read_text(encoding="utf-8")
-        )
+        return _read_prompt_file(f"{self.prompt_name}.txt")
+
+    @cached_property
+    def answer_formats(self) -> dict[str, str]:
+        if self.answer_formats_name is None:
+            return {}
+        formats = json.loads(_read_prompt_file(self.answer_formats_name))
+        if not isinstance(formats, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) and v.strip() for k, v in formats.items()
+        ):
+            raise ValueError(f"{self.answer_formats_name}: expected a mapping of domain -> text")
+        return formats
 
     @property
     def prompt_version(self) -> str:
@@ -77,7 +102,38 @@ class AgentSpec:
 
     @cached_property
     def prompt_hash(self) -> str:
-        return "sha256:" + sha256_hex(self.prompt_template)
+        if self.answer_formats_name is None:
+            # v0 behaviour: the hash of the template alone (keeps P1/P2 config hashes stable).
+            return "sha256:" + sha256_hex(self.prompt_template)
+        return "sha256:" + sha256_hex(
+            canonical_json(
+                {"template": self.prompt_template, "answer_formats": self.answer_formats}
+            )
+        )
+
+    def response_format(self) -> dict:
+        """OpenAI-style json_schema response_format for this role's output contract (D-028)."""
+        schema = _OUTPUT_MODELS[self.output_type].model_json_schema()
+        props = schema["properties"]
+        props.pop("kind", None)
+        schema["properties"] = {k: props[k] for k in OUTPUT_KEY_ORDER[self.output_type]}
+        schema.pop("title", None)
+        for prop in schema["properties"].values():
+            prop.pop("default", None)
+            prop.pop("title", None)
+        schema["required"] = list(schema["properties"])
+        schema["additionalProperties"] = False
+        return {
+            "type": "json_schema",
+            "json_schema": {"name": f"{self.output_type}_output", "schema": schema, "strict": True},
+        }
+
+    def system_prompt(self, task: Task) -> str:
+        if self.answer_formats_name is None:
+            return self.prompt_template
+        if task.domain not in self.answer_formats:
+            raise ValueError(f"{self.prompt_name}: no answer format for domain {task.domain!r}")
+        return self.prompt_template.replace(ANSWER_FORMAT_SLOT, self.answer_formats[task.domain])
 
     def build_context(self, task: Task, inbox: Sequence[Message]) -> list[ChatMessage]:
         parts = [f"TASK:\n{task.input}"]
@@ -90,7 +146,7 @@ class AgentSpec:
                 f"{canonical_json(view)}"
             )
         return [
-            ChatMessage(role="system", content=self.prompt_template),
+            ChatMessage(role="system", content=self.system_prompt(task)),
             ChatMessage(role="user", content="\n\n".join(parts)),
         ]
 
@@ -107,11 +163,56 @@ class AgentSpec:
             return ParseFailure(reason="schema_violation", detail=str(e)[:1000])
 
 
-def default_agents() -> dict[Role, AgentSpec]:
-    """Context-visibility protocol from master plan §8.3 (restricted variant)."""
-    return {
-        "planner": AgentSpec("planner", "plan", "planner_v0"),
-        "executor": AgentSpec("executor", "candidate", "executor_v0", ("plan",)),
-        "verifier": AgentSpec("verifier", "verdict", "verifier_v0", ("candidate",)),
-        "single": AgentSpec("single", "candidate", "single_v0"),
-    }
+@dataclass(frozen=True)
+class PromptSet:
+    """A versioned family of prompts. `status` is informational and recorded in the config."""
+
+    version: str
+    status: str  # "skeleton" (v0), "unqualified" (drafts), later "qualified" / "frozen"
+    specs: dict[str, AgentSpec]
+
+
+_V1D1 = "v1-draft.1"
+_V1D1_FORMATS = f"answer_formats_{_V1D1}.json"
+
+# Context-visibility protocol from master plan §8.3 (restricted variant), identical across sets.
+PROMPT_SETS: dict[str, PromptSet] = {
+    "v0": PromptSet(
+        "v0",
+        "skeleton",
+        {
+            "planner": AgentSpec("planner", "plan", "planner_v0"),
+            "executor": AgentSpec("executor", "candidate", "executor_v0", ("plan",)),
+            "verifier": AgentSpec("verifier", "verdict", "verifier_v0", ("candidate",)),
+            "single": AgentSpec("single", "candidate", "single_v0"),
+        },
+    ),
+    _V1D1: PromptSet(
+        _V1D1,
+        "unqualified",
+        {
+            "planner": AgentSpec("planner", "plan", f"planner_{_V1D1}"),
+            "executor": AgentSpec(
+                "executor", "candidate", f"executor_{_V1D1}", ("plan",), _V1D1_FORMATS
+            ),
+            "verifier": AgentSpec(
+                "verifier", "verdict", f"verifier_{_V1D1}", ("candidate",), _V1D1_FORMATS
+            ),
+            "single": AgentSpec("single", "candidate", f"single_{_V1D1}", (), _V1D1_FORMATS),
+            # Self-refinement: the single agent revising its own candidate. Drafted and
+            # contract-tested only; no workflow uses it yet (see D-027).
+            "self_refine": AgentSpec(
+                "single", "candidate", f"self_refine_{_V1D1}", ("candidate",), _V1D1_FORMATS
+            ),
+        },
+    ),
+}
+_ROLES: tuple[Role, ...] = ("planner", "executor", "verifier", "single")
+
+
+def default_agents(prompt_set: str = "v0") -> dict[Role, AgentSpec]:
+    """Role -> AgentSpec for the workflows. Extra specs in a set (e.g. self_refine) are omitted."""
+    if prompt_set not in PROMPT_SETS:
+        raise KeyError(f"unknown prompt set {prompt_set!r}; known: {sorted(PROMPT_SETS)}")
+    specs = PROMPT_SETS[prompt_set].specs
+    return {r: specs[r] for r in _ROLES}

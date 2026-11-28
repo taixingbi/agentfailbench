@@ -192,3 +192,64 @@ def build_split(
         "references_sha256": _write_jsonl(d / "references.jsonl", refs),
         "dir": str(d),
     }
+
+
+PROMPT_DEV_VERSION = "p3-prompt-dev-v1"
+PROMPT_DEV_PER_DATASET = 6
+
+
+def prompt_dev_split(
+    seed: int = 42,
+    n_dev: int = PROMPT_DEV_PER_DATASET,
+    manifest_dir: Path = MANIFEST_DIR,
+) -> dict:
+    """Split the pilot into a prompt-development subset and a held-out qualification subset.
+
+    Outcome-independent: it reads only the pilot manifest's task IDs (no data, no model output).
+    Per dataset: sort the pilot IDs; rng = Random(derive_seed(seed, dataset, PROMPT_DEV_VERSION));
+    order = rng.sample(ids, len(ids)); dev = order[:n_dev]; heldout = order[n_dev:];
+    real_smoke = order[:2] (a subset of dev, for the G05 24-run smoke).
+    Main-candidate tasks are never involved (D-030).
+    """
+    pilot = json.loads((manifest_dir / "pilot_manifest.json").read_text(encoding="utf-8"))
+    pilot_sha = "sha256:" + sha256_file(manifest_dir / "pilot_manifest.json")
+    subsets: dict[str, list[str]] = {
+        "prompt_dev": [],
+        "heldout_qualification": [],
+        "real_smoke": [],
+    }
+    per_dataset = {}
+    for ds in sorted(pilot["datasets"]):
+        ids = sorted(pilot["datasets"][ds]["task_ids"])
+        if not 0 < n_dev < len(ids):
+            raise ValueError(f"{ds}: n_dev={n_dev} must be in (0, {len(ids)})")
+        order = random.Random(derive_seed(seed, ds, PROMPT_DEV_VERSION)).sample(ids, len(ids))
+        dev, held = sorted(order[:n_dev]), sorted(order[n_dev:])
+        subsets["prompt_dev"] += dev
+        subsets["heldout_qualification"] += held
+        subsets["real_smoke"] += order[:2]
+        per_dataset[ds] = {"prompt_dev": len(dev), "heldout_qualification": len(held)}
+    out = {
+        "manifest_version": "1",
+        "kind": "task_subsets",
+        "parent": {"split": "pilot", "manifest": "pilot_manifest.json", "sha256": pilot_sha},
+        "procedure": {
+            "version": PROMPT_DEV_VERSION,
+            "seed": seed,
+            "n_dev_per_dataset": n_dev,
+            "outcome_independent": True,
+            "rule": "per dataset: sorted pilot ids; Random(derive_seed(seed, dataset, version))"
+            ".sample(ids, len(ids)); first n_dev = prompt_dev, rest = heldout_qualification; "
+            "first 2 = real_smoke (subset of prompt_dev)",
+        },
+        "use": {
+            "prompt_dev": "prompt development (G03) and output-format assessment (G04) only",
+            "heldout_qualification": "never used for tuning; primary E0 qualification metrics",
+            "real_smoke": "G05 24-run real-model smoke (subset of prompt_dev)",
+        },
+        "per_dataset": per_dataset,
+        "subsets": {k: sorted(v) for k, v in subsets.items()},
+    }
+    path = manifest_dir / "pilot_prompt_dev_split.json"
+    path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return out

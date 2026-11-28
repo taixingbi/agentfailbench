@@ -19,6 +19,7 @@ A research-first benchmark for controlled failure injection and budget-constrain
 - `uv run agentfailbench doctor [--probe] | manifest validate -c CFG | experiment run -c CFG [--backend mock] [--dry-run] [--limit N] | experiment resume -c CFG | audit -c CFG`
 - `uv run agentfailbench experiment replay -c CFG --condition C --edge planner-executor [--reps N] | experiment reevaluate -c CFG | experiment metrics -c CFG [--qualify-condition C]`, `make smoke-p3`
 - Audit a namespace with the same `--backend` flag it was run with: the flag is part of the config hash.
+- `experiment output-format -c CFG`, `experiment metrics -c CFG --subset heldout_qualification`, `datasets prompt-dev-split`. Configs with `draft: true` run only with `--dry-run` or `--backend mock`. GPU steps: `docs/gpu_qualification_runbook.md`.
 - `uv run agentfailbench datasets fetch|verify|normalize|sample|build-split|inspect|mast-summary`, `evaluators validate-humaneval`
 - `make test-fast` skips Docker and data tests. Use `pytest -m docker` on any new host before scoring HumanEval.
 - Config paths are relative to the repo root. Output goes to `results/raw/<name>/<config_hash[:12]>/`.
