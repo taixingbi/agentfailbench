@@ -1,4 +1,4 @@
-.PHONY: sync test test-fast lint format smoke dry-run audit data validate-humaneval
+.PHONY: sync test test-fast lint format smoke smoke-p3 dry-run audit data validate-humaneval
 
 sync:
 	uv sync
@@ -35,3 +35,9 @@ dry-run:
 
 audit:
 	uv run agentfailbench audit --config configs/experiments/smoke.yaml --backend mock
+
+smoke-p3:  ## mock: B0/B1/B2/B3/B3-fallback, identity replay, metrics, audit
+	uv run agentfailbench experiment run -c configs/experiments/smoke_p3.yaml --backend mock
+	uv run agentfailbench experiment replay -c configs/experiments/smoke_p3.yaml --backend mock --condition b3_planner_executor_verifier --edge planner-executor
+	uv run agentfailbench experiment metrics -c configs/experiments/smoke_p3.yaml --backend mock --qualify-condition b3_planner_executor_verifier > /dev/null
+	uv run agentfailbench audit -c configs/experiments/smoke_p3.yaml --backend mock > /dev/null

@@ -9,7 +9,8 @@ from pathlib import Path
 from agentfailbench.canonical import canonical_json, file_sha256
 from agentfailbench.config import ResolvedExperiment
 from agentfailbench.experiments.manifest import RunManifest, plan_runs
-from agentfailbench.experiments.runner import load_status
+from agentfailbench.experiments.replay import audit_replay_set
+from agentfailbench.experiments.runner import effective_results, load_status
 from agentfailbench.tracing.reader import TraceIntegrityError, read_trace
 
 
@@ -78,6 +79,13 @@ def audit_namespace(exp: ResolvedExperiment, write: bool = True) -> dict:
     checksum_errors = verify_checksum_file(ns)
     errors.extend(checksum_errors)
 
+    replay_reports = []
+    for set_dir in sorted(p for p in (ns / "replays").glob("*") if p.is_dir()):
+        rep, rep_errors = audit_replay_set(exp, set_dir)
+        replay_reports.append(rep)
+        errors.extend(rep_errors)
+    unscored = sum(1 for r in effective_results(ns) if r.evaluation_error)
+
     report = {
         "ok": not errors,
         "namespace": str(ns),
@@ -89,6 +97,8 @@ def audit_namespace(exp: ResolvedExperiment, write: bool = True) -> dict:
         "terminal_states": dict(terminal),
         "tmp_leftovers": [p.name for p in leftovers],
         "trace_schema_versions": dict(versions),
+        "unscored_runs": unscored,
+        "replay_sets": replay_reports,
         "integrity_note": (
             "hashes detect accidental corruption and edits that do not "
             "recompute hashes; they do not prove authenticity"

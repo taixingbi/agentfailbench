@@ -99,3 +99,34 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 
 ### D-019 · 2026-11-28 · HotpotQA success = answer EM; F1 secondary — ACCEPTED (P2)
 - A binary success is needed for TSR, McNemar and the other paired analyses. EM matches the official primary metric. F1 is reported for every run.
+
+### D-020 · 2026-11-28 · B1 self-consistency vote rules — ACCEPTED (P3-B03)
+- B1 = the single agent sampled k times plus a majority vote (`workflow: self_consistency`). Sample i uses seed `derive_seed(run_seed, "single", i)`, so sample 0 is seed-matched to B0.
+- The vote uses a **reference-free answer key**: the evaluator's own normalization (GSM8K numeric value, HotpotQA `normalize_answer`, whitespace-normalized code), injected by the runner. Orchestration still never imports `evaluators`.
+- Samples that fail to parse, or have no key, cast no vote but still count against the budget. Ties go to the earliest vote. If nothing is keyable, the first parsed answer is returned unvoted. If nothing parses: `invalid_output`.
+- **Limitation:** for HumanEval the key is textual, so equivalent programs with different text split the vote.
+- k is a config value. For E0 it is set to B3's **measured** median calls from the smoke run, expected to be 3.
+
+### D-021 · 2026-11-28 · Evaluator infrastructure errors are unscored, not failures — ACCEPTED (P3-B02)
+- `SandboxUnavailable` during scoring gives `evaluation = null` plus `evaluation_error`. The trace is committed as usual, so the model output is kept, and the run is never counted as a failure.
+- `experiment reevaluate` scores such runs later and appends `ReEvaluation` records to `evaluations.jsonl`. Traces are never modified, and a commit-time score is never overridden.
+- Any other evaluator exception is a bug and still aborts the session (completed runs are kept).
+- HumanEval scoring is capped at `sandbox_concurrency` containers (default 4). This setting is excluded from the config hash because it does not affect results.
+
+### D-022 · 2026-11-28 · E0 metric definitions frozen before any real-model run — ACCEPTED (P3-B05)
+- The definitions are in the docstring of `experiments/metrics.py`: TSR over scored runs, with no-answer runs counted as failures. 95% CI by task-clustered percentile bootstrap (B = 2000, experiment seed). Verifier false acceptance is over scored accepts; false rejection is over rejects whose candidate was scored. Usage is per source and never summed across sources. Latency uses the nearest rank. The clean-qualified subset requires every repetition scored and a success fraction ≥ 2/3. Replay agreement is computed over scored pairs.
+- Any change after E0 results exist needs a new `METRICS_VERSION` and a decision entry.
+
+### D-023 · 2026-11-28 · Verifier reject policy is per condition; rejected candidates are scored — ACCEPTED (P3-B02)
+- `verifier_reject_policy`: `no_answer` (default, P1 behavior) or `fallback_candidate` (a reject returns the candidate, reason `completed`).
+- **E0 uses `no_answer`.** `fallback_candidate` is reserved for E5 (recovery).
+- Each run records `verifier_decision` and `candidate_answer`. When the candidate differs from the final answer, it is scored separately (`candidate_evaluation`). That measures false rejection directly instead of offline afterwards.
+
+### D-024 · 2026-11-28 · Config-hash stability for fields added after P2 — ACCEPTED (P3)
+- `samples` and `verifier_reject_policy` are left out of the hashed view while at their defaults, and `sandbox_concurrency` is always left out. Existing configs therefore keep their hashes and namespaces. This is tested against the P1 smoke namespace `4a8be566086c`.
+- `--backend mock` is part of the hash (`backend_override`), so audit a namespace with the same flag it was run with.
+
+### D-025 · 2026-11-28 · Identity replay sets — ACCEPTED (P3-B04)
+- `experiment replay` replays **every** completed run of a chain condition from one edge, with the identity transform and the same run seed, so downstream call seeds match the source. It is planned only once the source condition is complete, which keeps the replay manifest stable. Sources that never reached the edge are listed as skipped.
+- Layout: `replays/<sender>-<receiver>.identity.<condition>/`, with the same contracts as the main namespace (atomic traces, append-only status, resume). The audit covers these sets.
+- Fault transforms are P4 and are not part of this command.

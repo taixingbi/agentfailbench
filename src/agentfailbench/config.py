@@ -2,8 +2,11 @@
 
 The config hash covers the experiment config, the resolved model config, the prompt hashes of
 all agents in use, and the checksums of the task and reference files. Any change produces a new
-hash and therefore a new output namespace. `output_root` is excluded because it does not affect
-results.
+hash and therefore a new output namespace. `output_root` and `sandbox_concurrency` are excluded
+because they do not affect results.
+
+Fields added after P2 (`samples`, `verifier_reject_policy`) are omitted from the hashed view while
+they are at their defaults, so the hashes of existing configs and namespaces do not change.
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ from agentfailbench.agents.base import AgentSpec, default_agents
 from agentfailbench.canonical import content_hash, file_sha256
 from agentfailbench.models.client import SamplingConfig
 from agentfailbench.models.mock_client import MockScript
-from agentfailbench.orchestration.chain import ChainWorkflow
+from agentfailbench.orchestration import ChainWorkflow, SelfConsistencyWorkflow, Workflow
 from agentfailbench.orchestration.termination import Limits
 from agentfailbench.schemas.common import (
     ID_PATTERN,
@@ -69,8 +72,29 @@ class TaskSourceConfig(FrozenModel):
 
 class ConditionConfig(FrozenModel):
     id: str = Field(pattern=ID_PATTERN)
-    workflow: Literal["chain"] = "chain"
+    workflow: Literal["chain", "self_consistency"] = "chain"
     agents: tuple[Role, ...] = Field(min_length=1)
+    samples: int | None = Field(default=None, ge=2)  # self_consistency only
+    verifier_reject_policy: Literal["no_answer", "fallback_candidate"] = "no_answer"
+
+    @model_validator(mode="after")
+    def _workflow_fields(self) -> ConditionConfig:
+        if self.workflow == "self_consistency":
+            if self.samples is None or len(self.agents) != 1:
+                raise ValueError("self_consistency needs exactly one agent and `samples`")
+            if self.verifier_reject_policy != "no_answer":
+                raise ValueError("self_consistency has no verifier reject policy")
+        elif self.samples is not None:
+            raise ValueError("`samples` is only valid for self_consistency")
+        return self
+
+    @property
+    def max_calls(self) -> int:
+        return self.samples if self.workflow == "self_consistency" else len(self.agents)
+
+
+# Added after P2; dropped from the hashed view at these default values (see module docstring).
+_CONDITION_HASH_DEFAULTS = {"samples": None, "verifier_reject_policy": "no_answer"}
 
 
 class EstimateConfig(FrozenModel):
@@ -92,6 +116,7 @@ class ExperimentConfig(FrozenModel):
     sampling: SamplingConfig
     limits: Limits
     max_concurrency: int = Field(default=4, ge=1, le=256)
+    sandbox_concurrency: int = Field(default=4, ge=1, le=64)
     output_root: Path = Path("results/raw")
     estimate: EstimateConfig = EstimateConfig()
 
@@ -103,13 +128,31 @@ class ExperimentConfig(FrozenModel):
             raise ValueError(f"duplicate condition ids: {ids}")
         return v
 
+    @model_validator(mode="after")
+    def _calls_fit_limits(self) -> ExperimentConfig:
+        for c in self.conditions:
+            if c.max_calls > self.limits.max_agent_calls:
+                raise ValueError(
+                    f"condition {c.id!r} needs {c.max_calls} calls > "
+                    f"max_agent_calls={self.limits.max_agent_calls}"
+                )
+        return self
+
+    def hashed_view(self) -> dict:
+        d = self.model_dump(mode="json", exclude={"output_root", "sandbox_concurrency"})
+        for c in d["conditions"]:
+            for k, default in _CONDITION_HASH_DEFAULTS.items():
+                if c.get(k) == default:
+                    c.pop(k)
+        return d
+
 
 @dataclass(frozen=True)
 class ResolvedExperiment:
     config: ExperimentConfig
     model: ModelConfig
     tasks: tuple[Task, ...]
-    workflows: dict[str, ChainWorkflow]
+    workflows: dict[str, Workflow]
     resolved: dict
     config_hash: str
 
@@ -159,12 +202,17 @@ def load_tasks(path: Path) -> tuple[Task, ...]:
     return tuple(tasks)
 
 
-def build_workflow(cond: ConditionConfig, agents: dict[Role, AgentSpec]) -> ChainWorkflow:
+def build_workflow(cond: ConditionConfig, agents: dict[Role, AgentSpec]) -> Workflow:
     unknown = [r for r in cond.agents if r not in agents]
     if unknown:
         raise ConfigError(f"condition {cond.id!r}: no agent defined for roles {unknown}")
     try:
-        return ChainWorkflow([agents[r] for r in cond.agents])
+        if cond.workflow == "self_consistency":
+            assert cond.samples is not None
+            return SelfConsistencyWorkflow(agents[cond.agents[0]], cond.samples)
+        return ChainWorkflow(
+            [agents[r] for r in cond.agents], reject_policy=cond.verifier_reject_policy
+        )
     except ValueError as e:
         raise ConfigError(f"condition {cond.id!r}: {e}") from e
 
@@ -192,7 +240,7 @@ def load_experiment(
     used_roles = sorted({r for c in cfg.conditions for r in c.agents})
 
     resolved = {
-        "experiment": cfg.model_dump(mode="json", exclude={"output_root"}),
+        "experiment": cfg.hashed_view(),
         "model": model.model_dump(mode="json"),
         "backend_override": backend_override,
         "prompts": {

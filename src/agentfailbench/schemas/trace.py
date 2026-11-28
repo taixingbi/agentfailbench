@@ -34,6 +34,7 @@ EventType = Literal[
     "tool_invocation",
     "tool_response",
     "recovery_decision",
+    "aggregation",
     "budget_update",
     "termination",
     "evaluation",

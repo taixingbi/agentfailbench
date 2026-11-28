@@ -6,6 +6,9 @@ Namespace layout (results/raw/<experiment>/<config_hash[:12]>/):
     environment.jsonl   one environment snapshot per execution session
     traces/<run_id>.jsonl   atomically committed per-run trace (existence = completed)
     run_status.jsonl    append-only RunResult per completed run
+    evaluations.jsonl   append-only ReEvaluation records for runs whose scoring hit an
+                        evaluator infrastructure error (see `reevaluate`)
+    replays/<set>/      identity-replay sets (see experiments/replay.py)
     .lock               exclusive lock held while a session is running
 """
 
@@ -14,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import time
 from collections.abc import Callable
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -22,13 +26,16 @@ from pathlib import Path
 from agentfailbench.canonical import canonical_json, file_sha256
 from agentfailbench.config import ModelConfig, ResolvedExperiment
 from agentfailbench.evaluators import ReferenceStore, evaluate
+from agentfailbench.evaluators.answer_keys import answer_key_for
+from agentfailbench.evaluators.sandbox import SandboxUnavailable
 from agentfailbench.experiments.environment import capture_environment
 from agentfailbench.experiments.manifest import PlannedRun, RunManifest, plan_runs
 from agentfailbench.models.client import ModelClient
 from agentfailbench.models.mock_client import MockClient
 from agentfailbench.models.openai_compat import OpenAICompatClient
-from agentfailbench.orchestration.chain import RunContext
-from agentfailbench.schemas.result import RunResult
+from agentfailbench.orchestration.chain import RunContext, WorkflowOutcome
+from agentfailbench.schemas.result import EvaluationResult, ReEvaluation, RunResult
+from agentfailbench.schemas.task import Task
 from agentfailbench.tracing.reader import read_trace
 from agentfailbench.tracing.writer import TraceRecorder
 
@@ -132,6 +139,7 @@ async def run_experiment(
             raise ExperimentError(f"tasks without references: {missing_refs[:5]}")
 
         client = client_factory(exp.model)
+        scorer = Scorer(store, asyncio.Semaphore(exp.config.sandbox_concurrency))
         status_lock = asyncio.Lock()
         sem = asyncio.Semaphore(exp.config.max_concurrency)
         try:
@@ -139,7 +147,7 @@ async def run_experiment(
             # so a later resume re-executes exactly those.
             async with asyncio.TaskGroup() as tg:
                 for p in pending:
-                    tg.create_task(_execute_one(exp, p, client, store, sem, status_lock))
+                    tg.create_task(_execute_one(exp, p, client, scorer, sem, status_lock))
         except BaseExceptionGroup as eg:
             raise ExperimentError(
                 f"session aborted: {len(eg.exceptions)} run(s) crashed; first: "
@@ -157,11 +165,102 @@ async def run_experiment(
     )
 
 
+class Scorer:
+    """Runs evaluators off the event loop, capping concurrent sandbox containers.
+
+    An evaluator *infrastructure* failure (SandboxUnavailable) is returned as an error string,
+    never as a score. Any other exception propagates and aborts the session (D-021).
+    """
+
+    def __init__(self, store: ReferenceStore, sandbox_sem: asyncio.Semaphore) -> None:
+        self.store = store
+        self.sandbox_sem = sandbox_sem
+
+    async def score(
+        self, task: Task, answer: str | None
+    ) -> tuple[EvaluationResult | None, str | None]:
+        try:
+            if task.evaluator_type == "humaneval_exec":
+                async with self.sandbox_sem:
+                    return await asyncio.to_thread(evaluate, task, answer, self.store), None
+            return await asyncio.to_thread(evaluate, task, answer, self.store), None
+        except SandboxUnavailable as e:
+            return None, f"SandboxUnavailable: {e}"[:1000]
+
+    async def score_outcome(
+        self, task: Task, final_answer: str | None, candidate_answer: str | None
+    ) -> tuple[EvaluationResult | None, EvaluationResult | None, str | None]:
+        """Score the final answer and, if it differs, the last candidate (for false rejection)."""
+        evaluation, err = await self.score(task, final_answer)
+        cand_eval, cand_err = None, None
+        if candidate_answer is not None and candidate_answer != final_answer:
+            cand_eval, cand_err = await self.score(task, candidate_answer)
+        errors = [f"{k}: {e}" for k, e in (("final", err), ("candidate", cand_err)) if e]
+        return evaluation, cand_eval, "; ".join(errors) or None
+
+
+async def finish_run(
+    exp: ResolvedExperiment,
+    scorer: Scorer,
+    task: Task,
+    outcome: WorkflowOutcome,
+    recorder: TraceRecorder,
+    trace_path: Path,
+    status_path: Path,
+    status_lock: asyncio.Lock,
+    *,
+    condition_id: str,
+    repetition: int,
+    replay_of: str | None = None,
+) -> RunResult:
+    """Evaluate independently after termination, commit the trace, append the run status."""
+    evaluation, cand_eval, error = await scorer.score_outcome(
+        task, outcome.final_answer, outcome.candidate_answer
+    )
+    recorder.emit(
+        "evaluation",
+        {
+            "evaluation": evaluation,
+            "candidate_evaluation": cand_eval,
+            "evaluation_error": error,
+        },
+        agent_role=None,
+    )
+    result = RunResult(
+        run_id=recorder.run_id,
+        task_id=task.task_id,
+        condition_id=condition_id,
+        repetition=repetition,
+        config_hash=exp.config_hash,
+        termination_reason=outcome.termination_reason,
+        termination_detail=outcome.termination_detail,
+        final_answer=outcome.final_answer,
+        agent_calls=outcome.agent_calls,
+        usage=outcome.usage,
+        latency_ms=outcome.latency_ms,
+        evaluation=evaluation,
+        evaluation_error=error,
+        verifier_decision=outcome.verifier_decision,
+        candidate_answer=outcome.candidate_answer,
+        candidate_evaluation=cand_eval,
+        replay_of=replay_of,
+    )
+    recorder.commit(trace_path)
+    committed = read_trace(trace_path)  # fail fast if what was written is not valid
+    result = result.model_copy(
+        update={"trace_sha256": file_sha256(trace_path), "trace_head_hash": committed.head_hash}
+    )
+    async with status_lock:
+        with open(status_path, "a", encoding="utf-8") as f:
+            f.write(canonical_json(result) + "\n")
+    return result
+
+
 async def _execute_one(
     exp: ResolvedExperiment,
     planned: PlannedRun,
     client: ModelClient,
-    store: ReferenceStore,
+    scorer: Scorer,
     sem: asyncio.Semaphore,
     status_lock: asyncio.Lock,
 ) -> None:
@@ -180,35 +279,21 @@ async def _execute_one(
             sampling=sampling,
             limits=exp.config.limits,
             recorder=recorder,
+            answer_key=answer_key_for(task.evaluator_type),
         )
         outcome = await workflow.run(ctx)
-        # Independent evaluation happens after termination, outside the workflow. It may run a
-        # blocking sandbox, so it goes to a worker thread.
-        evaluation = await asyncio.to_thread(evaluate, task, outcome.final_answer, store)
-        recorder.emit("evaluation", {"evaluation": evaluation}, agent_role=None)
-        result = RunResult(
-            run_id=planned.run_id,
-            task_id=task.task_id,
+        await finish_run(
+            exp,
+            scorer,
+            task,
+            outcome,
+            recorder,
+            exp.namespace_dir / "traces" / f"{planned.run_id}.jsonl",
+            exp.namespace_dir / "run_status.jsonl",
+            status_lock,
             condition_id=planned.condition_id,
             repetition=planned.repetition,
-            config_hash=exp.config_hash,
-            termination_reason=outcome.termination_reason,
-            termination_detail=outcome.termination_detail,
-            final_answer=outcome.final_answer,
-            agent_calls=outcome.agent_calls,
-            usage=outcome.usage,
-            latency_ms=outcome.latency_ms,
-            evaluation=evaluation,
         )
-        trace_path = exp.namespace_dir / "traces" / f"{planned.run_id}.jsonl"
-        recorder.commit(trace_path)
-        committed = read_trace(trace_path)  # fail fast if what was written is not valid
-        result = result.model_copy(
-            update={"trace_sha256": file_sha256(trace_path), "trace_head_hash": committed.head_hash}
-        )
-        async with status_lock:
-            with open(exp.namespace_dir / "run_status.jsonl", "a", encoding="utf-8") as f:
-                f.write(canonical_json(result) + "\n")
 
 
 def load_status(ns_dir: Path) -> list[RunResult]:
@@ -217,3 +302,76 @@ def load_status(ns_dir: Path) -> list[RunResult]:
         return []
     with open(path, encoding="utf-8") as f:
         return [RunResult.model_validate(json.loads(line)) for line in f if line.strip()]
+
+
+def load_reevaluations(status_dir: Path) -> dict[str, ReEvaluation]:
+    """Latest re-evaluation per run_id (append-only file; later lines win)."""
+    path = status_dir / "evaluations.jsonl"
+    out: dict[str, ReEvaluation] = {}
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    r = ReEvaluation.model_validate(json.loads(line))
+                    out[r.run_id] = r
+    return out
+
+
+def effective_results(status_dir: Path) -> list[RunResult]:
+    """run_status with re-evaluations applied to runs that had an evaluation infra error.
+
+    A re-evaluation never overrides a run that was scored at commit time.
+    """
+    re = load_reevaluations(status_dir)
+    out = []
+    for r in load_status(status_dir):
+        if r.evaluation_error and r.run_id in re:
+            e = re[r.run_id]
+            r = r.model_copy(
+                update={
+                    # Fill only what was missing; a commit-time score is kept as recorded.
+                    "evaluation": r.evaluation or e.evaluation,
+                    "candidate_evaluation": r.candidate_evaluation or e.candidate_evaluation,
+                    "evaluation_error": None,
+                }
+            )
+        out.append(r)
+    return out
+
+
+def status_dirs(exp: ResolvedExperiment) -> list[Path]:
+    """The main namespace plus every replay set under it."""
+    ns = exp.namespace_dir
+    replays = sorted(p for p in (ns / "replays").glob("*") if p.is_dir()) if ns.exists() else []
+    return [ns, *replays]
+
+
+async def reevaluate(exp: ResolvedExperiment) -> dict:
+    """Score runs left unscored by an evaluator infrastructure error. Traces are not touched."""
+    ns = exp.namespace_dir
+    store = ReferenceStore.load(exp.config.tasks.references_path)
+    scorer = Scorer(store, asyncio.Semaphore(exp.config.sandbox_concurrency))
+    summary = {"rescored": 0, "still_failing": 0, "dirs": {}}
+    with namespace_lock(ns):
+        for d in status_dirs(exp):
+            pending = [r for r in effective_results(d) if r.evaluation_error]
+            done = fail = 0
+            for r in pending:
+                task = exp.task(r.task_id)
+                ev, cev, err = await scorer.score_outcome(task, r.final_answer, r.candidate_answer)
+                if err or ev is None:
+                    fail += 1
+                    continue
+                rec = ReEvaluation(
+                    run_id=r.run_id,
+                    evaluation=ev,
+                    candidate_evaluation=cev,
+                    timestamp_ns=time.time_ns(),
+                )
+                with open(d / "evaluations.jsonl", "a", encoding="utf-8") as f:
+                    f.write(canonical_json(rec) + "\n")
+                done += 1
+            summary["dirs"][str(d)] = {"pending": len(pending), "rescored": done, "failed": fail}
+            summary["rescored"] += done
+            summary["still_failing"] += fail
+    return summary

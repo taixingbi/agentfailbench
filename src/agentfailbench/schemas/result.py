@@ -87,6 +87,25 @@ class RunResult(FrozenModel):
     usage: UsageTotals
     latency_ms: float = Field(ge=0)
     evaluation: EvaluationResult | None = None
+    # P3 (all optional, so earlier run_status lines still parse):
+    evaluation_error: str | None = None  # evaluator infrastructure failure: unscored, re-runnable
+    verifier_decision: Literal["accept", "reject", "revise"] | None = None
+    candidate_answer: str | None = None  # last candidate before any verdict
+    candidate_evaluation: EvaluationResult | None = None  # only when candidate != final answer
     replay_of: str | None = None
     trace_sha256: str | None = None  # sha256 of the committed trace file (P2+)
     trace_head_hash: str | None = None  # last event_hash of the chain (trace schema 0.2.0+)
+
+
+class ReEvaluation(FrozenModel):
+    """Append-only record that scores a run whose evaluation hit an infrastructure error.
+
+    Written to `evaluations.jsonl` next to the run_status it amends. The committed trace is never
+    modified; the metrics layer applies the latest re-evaluation for each such run.
+    """
+
+    schema_version: SchemaVersion = SCHEMA_VERSION
+    run_id: str
+    evaluation: EvaluationResult
+    candidate_evaluation: EvaluationResult | None = None
+    timestamp_ns: int

@@ -287,7 +287,7 @@ Evidence:
   - HotpotQA: 2,000/2,000 references self-evaluate EM = 1 (tested subset).
   - P1 smoke namespace (trace v0.1.0) still audits ok.
 
-Git commit: P2 work is NOT committed (no instruction to commit P2).
+Git commit: 86e6153, tag p2-g2-pass (committed 2026-11-28 on instruction; not pushed).
 Resource usage: CPU only. Downloads: ~230 MB datasets (mostly MAST, 200 MB)
   + ~46 MB Docker image. No GPU, no model weights, no cloud.
 ```
@@ -320,6 +320,26 @@ Resource usage: CPU only. Downloads: ~230 MB datasets (mostly MAST, 200 MB)
 - **`PLAN.md`** (master plan) is not in the repo.
 - **Paper title** still provisional.
 
-### Next action (awaiting approval)
-- Commit P2 (and optionally tag `p2-g2-pass`).
+### Next action
+- ~~Commit P2~~: done, `86e6153` with tag `p2-g2-pass` (not pushed).
 - Provide GPU endpoint details. Then P3 per `docs/p3_design.md`: research prompts, B0–B3 including the matched-budget B1, the E0 pilot (720 runs) after a 24-run smoke.
+
+## P3 (partial) — endpoint-independent blocks P3-B02..B05
+
+Authorized 2026-11-28 ("yes to both": commit P2, then start P3-B02..B05 before the endpoint is available). Offline only. No model inference, GPU or cloud.
+
+| Block | Status | What | Evidence |
+|---|---|---|---|
+| P3-B02 | PASS | per-condition verifier reject policy; `verifier_decision`, `candidate_answer` and `candidate_evaluation` on every run; sandbox concurrency cap; `SandboxUnavailable` → unscored and re-evaluable (`experiment reevaluate`) | D-021, D-023; tests in `test_p3_baselines.py` |
+| P3-B03 | PASS | `self_consistency` workflow (B1) with a reference-free answer-key vote; sample 0 seed-matched to B0 | D-020; 7 tests |
+| P3-B04 | PASS | `experiment replay` identity replay sets with matched downstream seeds; audit covers the sets | D-025; 3 tests, including a tamper test |
+| P3-B05 | PASS | `experiment metrics` → `metrics.json` and `evaluation_results.parquet` (TSR with task-clustered bootstrap CI, verifier false accept/reject, usage per source, latency, variability, clean-qualified subset, replay agreement) | D-022; 4 tests |
+
+- **Tests:** 178 passed, 0 skipped (152 from before plus 26 new). Lint clean.
+- **`make smoke-p3`:** 30 mock runs plus 6 replays, metrics written, audit ok.
+- **P1 smoke namespace** `4a8be566086c`: audit ok, 18 runs on trace schema 0.1.0, hash unchanged (D-024).
+- **Correction:** earlier today I reported "P1 smoke audit ok" from `audit --backend mock`. That command audits namespace `3902c6f1a4d5`, which does not exist on disk. The real P1 namespace is the one created without the flag (`4a8be566086c`), and it does audit ok.
+- **Environment note:** Docker Desktop on this Mac sometimes doesn't respond to the first `docker image inspect` after sitting idle, and the 14 Docker tests then skip. Rerunning fixes it. The new unscored path (D-021) is what protects real E0 scoring from this.
+
+### Still blocked on the endpoint
+3.1 research prompts, 3.2 output-format policy, 3.5 the `e0_pilot.yaml` config (it depends on the v1 prompt hashes), and 3.8 the smoke run on the real endpoint followed by E0.

@@ -14,7 +14,7 @@ from agentfailbench.config import ConfigError, load_experiment, load_model_confi
 from agentfailbench.experiments.audit import audit_namespace
 from agentfailbench.experiments.environment import capture_environment
 from agentfailbench.experiments.manifest import dry_run_summary, plan_runs
-from agentfailbench.experiments.runner import ExperimentError, run_experiment
+from agentfailbench.experiments.runner import ExperimentError, reevaluate, run_experiment
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help="AgentFailBench CLI")
 manifest_app = typer.Typer(no_args_is_help=True, help="Experiment manifests")
@@ -116,6 +116,63 @@ def experiment_run(
 def experiment_resume(config: ConfigOpt, backend: BackendOpt = None) -> None:
     """Execute only the runs that are missing from the namespace."""
     experiment_run(config=config, backend=backend, dry_run=False, limit=None)
+
+
+@experiment_app.command("replay")
+def experiment_replay(
+    config: ConfigOpt,
+    condition: Annotated[str, typer.Option("--condition", help="Chain condition to replay")],
+    edge: Annotated[str, typer.Option("--edge", help="Edge to replay from, e.g. planner-executor")],
+    reps: Annotated[int, typer.Option("--reps", min=1, help="Replays per source run")] = 1,
+    backend: BackendOpt = None,
+    limit: Annotated[int | None, typer.Option(help="Execute at most N pending replays")] = None,
+) -> None:
+    """Identity replay of every completed run of a condition from one edge (noise floor)."""
+    from agentfailbench.experiments.replay import parse_edge, run_replays
+
+    exp = _load(config, backend)
+    try:
+        summary = asyncio.run(
+            run_replays(exp, condition, parse_edge(edge), replays_per_source=reps, limit=limit)
+        )
+    except (ExperimentError, ValueError) as e:
+        typer.echo(f"REPLAY ERROR: {e}", err=True)
+        raise typer.Exit(1) from None
+    _echo(summary)
+
+
+@experiment_app.command("reevaluate")
+def experiment_reevaluate(config: ConfigOpt, backend: BackendOpt = None) -> None:
+    """Score runs that hit an evaluator infrastructure error. Traces are never modified."""
+    exp = _load(config, backend)
+    try:
+        summary = asyncio.run(reevaluate(exp))
+    except ExperimentError as e:
+        typer.echo(f"EXPERIMENT ERROR: {e}", err=True)
+        raise typer.Exit(1) from None
+    _echo(summary)
+    if summary["still_failing"]:
+        raise typer.Exit(1)
+
+
+@experiment_app.command("metrics")
+def experiment_metrics(
+    config: ConfigOpt,
+    backend: BackendOpt = None,
+    qualify_condition: Annotated[
+        str | None, typer.Option(help="Condition defining the clean-qualified subset")
+    ] = None,
+) -> None:
+    """Write metrics.json and evaluation_results.parquet into the namespace."""
+    from agentfailbench.experiments.metrics import compute_metrics
+
+    exp = _load(config, backend)
+    try:
+        report = compute_metrics(exp, qualify_condition=qualify_condition)
+    except ValueError as e:
+        typer.echo(f"METRICS ERROR: {e}", err=True)
+        raise typer.Exit(2) from None
+    _echo(report)
 
 
 @app.command()

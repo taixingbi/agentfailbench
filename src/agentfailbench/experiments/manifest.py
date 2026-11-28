@@ -66,7 +66,7 @@ def plan_runs(exp: ResolvedExperiment) -> RunManifest:
 def dry_run_summary(exp: ResolvedExperiment) -> dict:
     manifest = plan_runs(exp)
     cfg = exp.config
-    agents_per_cond = {c.id: len(c.agents) for c in cfg.conditions}
+    agents_per_cond = {c.id: c.max_calls for c in cfg.conditions}
     est_calls = sum(agents_per_cond[p.condition_id] for p in manifest.planned)
     return {
         "experiment": cfg.name,
