@@ -61,6 +61,10 @@ class OpenAICompatClient:
         }
         if sampling.seed is not None:
             body["seed"] = sampling.seed
+        if sampling.top_k is not None:
+            body["top_k"] = sampling.top_k
+        if sampling.repetition_penalty is not None:
+            body["repetition_penalty"] = sampling.repetition_penalty
         if sampling.stop:
             body["stop"] = list(sampling.stop)
         if sampling.response_format is not None:

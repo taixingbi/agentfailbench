@@ -1,0 +1,30 @@
+# Primary model, pinned from the live server on gpu-node-1 (G01, 2026-12-01; D-031).
+# Verified at runtime: /v1/models, /version, /server_info, serve command line, HF cache refs.
+# The endpoint URL is env-only (AFB_QWEN_BASE_URL); it is never written here.
+name: qwen2_5_7b_instruct_node1
+backend: openai_compat
+model_id: Qwen/Qwen2.5-7B-Instruct
+model_revision: a09a35458c702b33eeacc393d103063234e8bc28  # sole HF snapshot; refs/main
+tokenizer_revision: a09a35458c702b33eeacc393d103063234e8bc28  # tokenizer_revision=None -> same snapshot
+precision: float16
+serving:
+  engine: vllm
+  engine_version: "0.17.1"
+  gpu: "NVIDIA GeForce RTX 3090 24GiB"
+  driver: "595.71.05"
+  torch_cuda: "2.10.0+cu128"
+  max_model_len: 4096
+  gpu_memory_utilization: 0.80
+  tensor_parallel_size: 1
+  quantization: none
+  kv_cache_tokens: 74592
+  max_num_batched_tokens: 2048
+  max_num_seqs: null  # not set on the command line and not printed by the server; vLLM default
+  enable_prefix_caching: true
+  enable_chunked_prefill: true
+  structured_outputs_backend: auto
+  generation_config: auto  # server applies generation_config.json defaults; configs pin all four
+base_url_env: AFB_QWEN_BASE_URL
+api_key_env: AFB_VLLM_API_KEY
+request_timeout_s: 180
+transport_retries: 0

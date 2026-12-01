@@ -159,3 +159,18 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - G03 tuning and G04 format assessment use only prompt_dev. Main-candidate tasks are never used.
 - E0 runs all 60 pilot tasks, because the clean-qualified subset is needed on each of them. **The primary E0 qualification metrics are on heldout_qualification** (`experiment metrics --subset heldout_qualification`). All-60 and dev-only metrics are secondary and labelled.
 - Configs can select a subset (`tasks.subset_manifest` + `tasks.subset`). The manifest's sha256 enters the config hash.
+
+### D-031 · 2026-12-01 · Pinned serving and sampling for gpu-node-1; max_tokens 768 — ACCEPTED (G01–G02)
+- The live server applies the model's `generation_config.json` as default sampling (`temperature 0.7, top_p 0.8, top_k 20, repetition_penalty 1.05`; logged at startup and confirmed by probe P3b). The client previously sent only temperature and top_p, so `top_k` and `repetition_penalty` came from the server and were not recorded anywhere.
+- `SamplingConfig` gains optional `top_k` and `repetition_penalty`. They are sent only when set and dropped from the config hash when unset, so every existing namespace keeps its hash (tested). E0-family configs set all four values explicitly, equal to the model's generation_config. The draft "UNVERIFIED" temperature and top_p values are now verified.
+- `max_tokens` is **768** (was 1024). With a 4,096-token context, four HotpotQA pilot tasks could overflow at 1024 when the upstream message uses its full budget. At 768, every pilot task fits in the worst case (largest 3,992). The largest measured output in 534 real calls is 318 tokens. Overflow would be an HTTP 400 (`context_length`), never a silent truncation.
+- New model config `configs/models/qwen2.5-7b-vllm-node1.yaml` pins revision `a09a35458c702b33eeacc393d103063234e8bc28` (model and tokenizer), float16, vLLM 0.17.1, max_model_len 4096, gpu_memory_utilization 0.80, prefix caching and chunked prefill on. `qwen2.5-7b-vllm.yaml` is kept unchanged.
+
+### D-032 · 2026-12-01 · G03/G04 result: prompt set v1-draft.2 with server_json_schema — ACCEPTED (G03–G04)
+- v1-draft.1 on the 18 dev tasks with strict_json: 26.3% invalid (math answer emitted as a JSON number; dropped braces). v1-draft.2 (1 of 3 revisions; CHANGELOG) with strict_json: 5.6% invalid (structural JSON errors in `single`). The same prompts with server_json_schema: **0.0%** invalid, and dev TSR in the same range.
+- Under the D-028 rule (strict > 5%, schema supported): **E0 uses `output_policy: server_json_schema` with v1-draft.2**, to be copied verbatim to `v1` (status `qualified`) when G07 is prepared. Repair cost is 0. Constrained decoding applies to every condition equally and is reported as part of the protocol.
+- The two unused revisions lapse. Any further prompt change requires a new version and new dev evidence.
+
+### D-033 · 2026-12-01 · LLM-as-a-Verifier recorded for later evaluation; E0 unchanged — ACCEPTED (G06)
+- At the user's request, "LLM-as-a-Verifier" (arXiv:2607.05391v2) is recorded as a potentially relevant reference for later adaptive verification and continuous verifier scoring. It has **not** been read or verified here. Its relevance is to be assessed before P6 (literature re-run).
+- The E0 protocol (binary verifier decision, B3 as pre-registered) is not modified.

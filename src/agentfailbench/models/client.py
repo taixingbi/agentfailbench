@@ -20,6 +20,11 @@ class SamplingConfig(FrozenModel):
     top_p: float = Field(default=1.0, gt=0.0, le=1.0)
     max_tokens: int = Field(ge=1)
     seed: int | None = None
+    # vLLM sampling extensions. None = not sent. vLLM then applies the model's
+    # generation_config.json defaults (e.g. Qwen2.5: top_k=20, repetition_penalty=1.05), so
+    # E0 configs set them explicitly (D-031). Dropped from the config hash when None.
+    top_k: int | None = Field(default=None, ge=-1)
+    repetition_penalty: float | None = Field(default=None, gt=0.0)
     stop: tuple[str, ...] = ()
     # OpenAI-style `response_format` (server-enforced structured output). Never set in configs;
     # the orchestrator sets it per call when output_policy is server_json_schema (D-028).

@@ -1,0 +1,40 @@
+# AUTHORIZED G03 (2026-12-01): revision 1 of 3 (v1-draft.2); otherwise identical to p3_prompt_dev_v1d1.yaml.
+# G03 prompt development + G04 output-format assessment: the prompt-dev subset of the pilot only
+# (18 tasks, 6 per dataset; data/manifests/pilot_prompt_dev_split.json, D-030). Held-out pilot
+# tasks and main-candidate tasks are never used here.
+# One config per prompt revision: change `prompt_set` (and `name` suffix) per revision; at most
+# 3 revisions after v1-draft.1 (prompts/CHANGELOG.md).
+name: p3_prompt_dev_v1d2
+description: "prompt development on the pilot prompt-dev subset (v1-draft.2)."
+draft: false
+tasks:
+  tasks_path: data/pilot/tasks.jsonl
+  references_path: data/pilot/references.jsonl
+  subset_manifest: data/manifests/pilot_prompt_dev_split.json
+  subset: prompt_dev
+model: configs/models/qwen2.5-7b-vllm-node1.yaml
+prompt_set: v1-draft.2
+output_policy: strict_json
+conditions:
+  - {id: b0_single, agents: [single]}
+  - {id: b1_single_sc3, workflow: self_consistency, agents: [single], samples: 3}
+  - {id: b2_planner_executor, agents: [planner, executor]}
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 1
+seed: 20261128
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768  # D-031: worst-case context fit at 4096
+  seed: 20261128
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+estimate:
+  input_tokens_per_call: 1200
+  output_tokens_per_call: 350
+  seconds_per_call: 10.0

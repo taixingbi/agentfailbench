@@ -1,0 +1,37 @@
+# AUTHORIZED G05 (2026-12-01): non-draft copy of p3_smoke_real.draft.yaml (kept unchanged) with G01-G04 settings.
+# G05 smoke: 6 tasks (2 per dataset, a subset of the prompt-dev subset; D-030) x B0-B3 x 1 rep =
+# 24 runs.
+name: p3_smoke_real
+description: "G05 24-run real-model smoke: 6 tasks x B0-B3 x 1 rep."
+draft: false
+tasks:
+  tasks_path: data/pilot/tasks.jsonl
+  references_path: data/pilot/references.jsonl
+  subset_manifest: data/manifests/pilot_prompt_dev_split.json
+  subset: real_smoke
+model: configs/models/qwen2.5-7b-vllm-node1.yaml
+prompt_set: v1-draft.2
+output_policy: server_json_schema  # D-032
+conditions:
+  - {id: b0_single, agents: [single]}
+  - {id: b1_single_sc3, workflow: self_consistency, agents: [single], samples: 3}
+  - {id: b2_planner_executor, agents: [planner, executor]}
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 1
+seed: 20261128
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20  # D-031
+  repetition_penalty: 1.05  # D-031
+  max_tokens: 768  # D-031
+  seed: 20261128
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+estimate:
+  input_tokens_per_call: 1200
+  output_tokens_per_call: 350
+  seconds_per_call: 10.0

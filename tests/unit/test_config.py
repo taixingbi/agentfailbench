@@ -71,3 +71,14 @@ def test_backend_override_uses_mock_and_changes_namespace(tmp_path):
     mocked = load_experiment(p, backend_override="mock")
     assert real.model.backend == "openai_compat" and mocked.model.backend == "mock"
     assert real.config_hash != mocked.config_hash
+
+
+def test_vllm_sampling_extensions_hash_neutral_when_unset(tmp_path):
+    # D-031: adding the optional fields must not move existing namespaces; setting them must.
+    base = load_experiment(SMOKE_CONFIG).config_hash
+    explicit_none = _write(
+        tmp_path, lambda d: d["sampling"].update(top_k=None, repetition_penalty=None)
+    )
+    assert load_experiment(explicit_none).config_hash == base
+    pinned = _write(tmp_path, lambda d: d["sampling"].update(top_k=20, repetition_penalty=1.05))
+    assert load_experiment(pinned).config_hash != base

@@ -365,3 +365,25 @@ Total actual: about 13 min against an estimated 60–105 min. O12–O14 were int
 
 ### Still blocked on the endpoint
 G01–G08 (runbook). Needed from the user: `AFB_QWEN_BASE_URL` (env only), the serving record from runbook §2, confirmation of background traffic, and authorization for G01–G06.
+
+## P3 (partial): GPU qualification G00–G06
+
+Authorized 2026-12-01 ("AgentFailBench — GPU Qualification and G01–G06 Authorization"). gpu-node-1 only, over the wired network. Read-only on the host, with no restarts, config changes, cache resets, sudo, downloads or installs. gpu-node-2 untouched. **Gate G3: PENDING. G07 not started. No tag, no push.** Full report: `docs/p3_gpu_qualification.md`. Timing: `docs/block_tracking.jsonl`.
+
+| Block | ETA | Actual (UTC) | Status | Evidence |
+|---|---:|---|---|---|
+| G00 connectivity | 2–5 min | 02:58:24–02:58:26 (2 s) | PASS | ping, SSH key auth, `/v1/models` = Qwen2.5-7B-Instruct |
+| G01 serving metadata | 5–15 min | 02:58:34–03:00:28 (1m54s) | PASS | vLLM 0.17.1, revision `a09a3545…`, float16, 4096, gpu_mem **0.80** (docs: 0.85), prefix caching on; the server applies generation_config sampling defaults |
+| G02 minimal inference | 5–15 min | 03:00:53–03:03:01 (2m08s) | PASS | P1–P7 pass; usage server_reported; overflow → 400; `max_tokens` 768 so all pilot tasks fit (D-031) |
+| G03 prompt dev | 20–60 min | 03:03:01–03:07:54 (4m53s) | PASS | v1-draft.1 26.3% invalid → v1-draft.2 5.6% (strict); 1 of 3 revisions |
+| G04 output format | 10–25 min | 03:07:54–03:09:47 (1m53s) | PASS | server_json_schema 0.0% invalid → selected (D-032) |
+| G05 smoke | 10–40 min | 03:09:47–03:10:58 (1m11s) | PASS | `p3_smoke_real/8fc1c1bb0262`: 24/24 completed, 54 calls, 0 invalid / unscored, audit ok |
+| G06 audit + estimate | 5–15 min | 03:10:58–03:14:14 (3m16s) | PASS | report; 228/228 tests; lint clean |
+
+- **E0 estimate (ESTIMATE):** baseline 720 runs / 1,620 calls, ≈1.23 M input + 0.20 M output tokens, ≈11–14 min at concurrency 8 (≈74 min sequential). Identity replays 180 runs / 360 calls, ≈2.5–3 min. G07 recalibrated: 35–60 min. G08: 20–40 min.
+- **Background traffic:** none during measured blocks (server request deltas equal our call counts). Dedicated access is **not confirmed**.
+- **Changes:** D-031 (explicit `top_k` / `repetition_penalty`; hash-neutral when unset; pinned model config `qwen2.5-7b-vllm-node1.yaml`; `max_tokens` 768), D-032 (v1-draft.2 + server_json_schema), D-033 (LLM-as-a-Verifier noted for pre-P6, not read). New non-draft configs: `p3_prompt_dev_v1d1|v1d2|v1d2_sjs.yaml`, `p3_smoke_real.yaml`. Drafts untouched. Existing namespaces keep their hashes.
+- **Git:** uncommitted working-tree changes. Not committed, tagged or pushed.
+
+### Needed for G07
+Explicit G07 authorization; confirmation that gpu-node-1 is dedicated for about 1 h; approval to copy v1-draft.2 → `v1` (qualified) and create `e0_pilot.yaml` (non-draft).

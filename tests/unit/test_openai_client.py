@@ -99,3 +99,17 @@ async def test_4xx_is_not_retried():
     with pytest.raises(ModelError):
         await _client(retries=3).generate(MSGS, SAMPLING, "rid")
     assert route.call_count == 1
+
+
+@respx.mock
+async def test_vllm_sampling_extensions_sent_only_when_set():
+    # D-031: unset top_k / repetition_penalty must not be sent (server defaults then apply, and
+    # configs must pin them explicitly); set values are sent verbatim.
+    route = respx.post(URL).mock(return_value=_ok())
+    await _client().generate(MSGS, SAMPLING, "rid")
+    sent = route.calls[0].request.content.replace(b" ", b"")
+    assert b'"top_k"' not in sent and b'"repetition_penalty"' not in sent
+    pinned = SAMPLING.model_copy(update={"top_k": 20, "repetition_penalty": 1.05})
+    await _client().generate(MSGS, pinned, "rid")
+    sent = route.calls[1].request.content.replace(b" ", b"")
+    assert b'"top_k":20' in sent and b'"repetition_penalty":1.05' in sent

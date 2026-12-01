@@ -192,8 +192,9 @@ class ExperimentConfig(FrozenModel):
                 d["tasks"].pop(k, None)
         if d["estimate"].get("seconds_per_call") is None:
             d["estimate"].pop("seconds_per_call", None)
-        if d["sampling"].get("response_format") is None:
-            d["sampling"].pop("response_format", None)
+        for k in ("response_format", "top_k", "repetition_penalty"):
+            if d["sampling"].get(k) is None:
+                d["sampling"].pop(k, None)
         return d
 
 

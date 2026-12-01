@@ -8,6 +8,7 @@ are never edited after use. A revision is a new file set with a new version iden
 |---|---|---|---|---|---|
 | `v0` | skeleton | 2026-11-27 | planner, executor, verifier, single | P1 infrastructure prompts that exercise the pipeline | none (not research prompts) |
 | `v1-draft.1` | **unqualified** | 2026-11-28 | planner, executor, verifier, single, self_refine | First research draft: role responsibilities, key order with reasoning before answer, per-domain answer-format line, no-fence instruction | none. Written offline with no model run. Effectiveness is unknown. |
+| `v1-draft.2` | **unqualified** | 2026-12-01 | all (same five) | G03 revision 1 of 3. (a) Math answer-format line: the answer must be a JSON *string* in quotes, with the wrong form shown. (b) Every role: "start your response with "{" and end it with "}"". Nothing else changed. | v1-draft.1 on the 18 dev tasks (`p3_prompt_dev_v1d1`, ns `ca43eb36748c`, strict_json, 156 calls): invalid 26.3%. Math 36/48 schema violations, all `"answer"` emitted as a JSON number. Code 5/54 no-JSON (the single agent dropped the outer braces). QA, planner and verifier 0%. **v1-draft.2** (ns `2493fda3c758`, 162 calls): strict_json invalid 5.6% (9, all `single`: object closed after `reasoning`, or a stray `}`). With server_json_schema (ns `8a3ea0f24ceb`): 0.0% invalid; dev TSR B0/B1/B2/B3 .67/.67/.56/.56. **Selected for E0 with server_json_schema (D-032).** |
 
 ## v1-draft.1 design notes
 
@@ -18,6 +19,6 @@ are never edited after use. A revision is a new file set with a new version iden
 - **Answer formats** match the evaluators: a GSM8K numeric value, the HotpotQA short span, and a HumanEval full function definition (the code evaluator also accepts the first fenced block, `evaluators/code.py`).
 - **No reference data.** The prompts contain no task-specific content and no references. A contract test enforces this.
 
-## Qualification protocol (G03, not yet run)
+## Qualification protocol (G03, run 2026-12-01; see `docs/p3_gpu_qualification.md`)
 
 Tuning uses only the prompt-development subset of the pilot (`data/manifests/pilot_prompt_dev_subset.json`), with a fixed cap of **3** revisions (`v1-draft.2` … `v1-draft.4`). Each revision gets a row in the table above with its measured invalid-output rate and accuracy on the dev subset. The held-out pilot qualification subset is never used for tuning. Once the drafts are qualified, the chosen draft is copied verbatim to `v1` (status `qualified`) before E0.

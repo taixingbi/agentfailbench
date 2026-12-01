@@ -172,8 +172,27 @@ class PromptSet:
     specs: dict[str, AgentSpec]
 
 
-_V1D1 = "v1-draft.1"
-_V1D1_FORMATS = f"answer_formats_{_V1D1}.json"
+def _v1_family(version: str, status: str) -> PromptSet:
+    """A v1-family draft: one file per role plus answer_formats_<version>.json."""
+    fmt = f"answer_formats_{version}.json"
+    return PromptSet(
+        version,
+        status,
+        {
+            "planner": AgentSpec("planner", "plan", f"planner_{version}"),
+            "executor": AgentSpec("executor", "candidate", f"executor_{version}", ("plan",), fmt),
+            "verifier": AgentSpec(
+                "verifier", "verdict", f"verifier_{version}", ("candidate",), fmt
+            ),
+            "single": AgentSpec("single", "candidate", f"single_{version}", (), fmt),
+            # Self-refinement: the single agent revising its own candidate. Drafted and
+            # contract-tested only; no workflow uses it yet (see D-027).
+            "self_refine": AgentSpec(
+                "single", "candidate", f"self_refine_{version}", ("candidate",), fmt
+            ),
+        },
+    )
+
 
 # Context-visibility protocol from master plan §8.3 (restricted variant), identical across sets.
 PROMPT_SETS: dict[str, PromptSet] = {
@@ -187,25 +206,9 @@ PROMPT_SETS: dict[str, PromptSet] = {
             "single": AgentSpec("single", "candidate", "single_v0"),
         },
     ),
-    _V1D1: PromptSet(
-        _V1D1,
-        "unqualified",
-        {
-            "planner": AgentSpec("planner", "plan", f"planner_{_V1D1}"),
-            "executor": AgentSpec(
-                "executor", "candidate", f"executor_{_V1D1}", ("plan",), _V1D1_FORMATS
-            ),
-            "verifier": AgentSpec(
-                "verifier", "verdict", f"verifier_{_V1D1}", ("candidate",), _V1D1_FORMATS
-            ),
-            "single": AgentSpec("single", "candidate", f"single_{_V1D1}", (), _V1D1_FORMATS),
-            # Self-refinement: the single agent revising its own candidate. Drafted and
-            # contract-tested only; no workflow uses it yet (see D-027).
-            "self_refine": AgentSpec(
-                "single", "candidate", f"self_refine_{_V1D1}", ("candidate",), _V1D1_FORMATS
-            ),
-        },
-    ),
+    # Revisions in G03 (prompts/CHANGELOG.md); used versions are never edited (D-026).
+    "v1-draft.1": _v1_family("v1-draft.1", "unqualified"),
+    "v1-draft.2": _v1_family("v1-draft.2", "unqualified"),
 }
 _ROLES: tuple[Role, ...] = ("planner", "executor", "verifier", "single")
 

@@ -184,3 +184,9 @@ No URL in this document was invented. Every repository URL was checked with the 
 - Most 2026 sources are unreviewed preprints. Reported numbers may change across versions, as they did for Huang et al. between v3 and the ICML poster.
 - Not read in full this session: MAST, MultiAgentBench, Who&When, Huang et al., CAR, EDGE, AgenTracer, Snowball, BAGEN, and the second half of Self-Healing and MAS-FIRE.
 - "No prior work found" is not the same as "no prior work exists". Searches were English-language web/arXiv only.
+
+## 5. To evaluate before P6
+
+| Reference | Status | Why it may matter | Action |
+|---|---|---|---|
+| "LLM-as-a-Verifier", arXiv:2607.05391v2 | **Not read; not verified** (pointer supplied by the user on 2026-12-01; no [FT]/[PFT]/[ABS]/[SR] tag can be given yet) | Possibly relevant to later adaptive verification and continuous (non-binary) verifier scoring | Read and tag it during the pre-P6 literature re-run. It must not change the E0 protocol (D-033). |
