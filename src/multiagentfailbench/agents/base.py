@@ -211,6 +211,8 @@ PROMPT_SETS: dict[str, PromptSet] = {
     # Revisions in G03 (prompts/CHANGELOG.md); used versions are never edited (D-026).
     "v1-draft.1": _v1_family("v1-draft.1", "unqualified"),
     "v1-draft.2": _v1_family("v1-draft.2", "unqualified"),
+    # G07-B02: v1-draft.2 copied byte-for-byte; same prompt hashes (D-035).
+    "v1": _v1_family("v1", "qualified"),
 }
 _ROLES: tuple[Role, ...] = ("planner", "executor", "verifier", "single")
 

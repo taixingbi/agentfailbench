@@ -55,8 +55,11 @@ def test_v1_draft_is_labelled_unqualified_and_v0_is_default():
     assert PROMPT_SETS[V1].status == "unqualified"
     assert PROMPT_SETS["v0"].status == "skeleton"
     assert default_agents() == default_agents("v0")
+    assert PROMPT_SETS["v1-draft.2"].status == "unqualified"
+    # v1 exists only as the G07-B02 promotion of v1-draft.2 (D-035); unknown sets still fail.
+    assert PROMPT_SETS["v1"].status == "qualified"
     with pytest.raises(KeyError):
-        default_agents("v1")  # no qualified v1 exists yet
+        default_agents("v2")
 
 
 def test_v0_prompt_hashes_unchanged():
@@ -192,3 +195,17 @@ def test_changelog_lists_every_prompt_set():
         assert f"| `{version}` | " in log
         if ps.status == "unqualified":
             assert "**unqualified**" in log
+
+
+def test_v1_is_byte_identical_to_v1_draft_2():
+    """G07-B02 (D-035): v1 is a verbatim promotion of v1-draft.2; only the version id differs."""
+    v1, d2 = PROMPT_SETS["v1"], PROMPT_SETS["v1-draft.2"]
+    assert v1.status == "qualified" and d2.status == "unqualified"
+    assert v1.specs.keys() == d2.specs.keys()
+    for role, spec in v1.specs.items():
+        other = d2.specs[role]
+        assert spec.prompt_template == other.prompt_template
+        assert spec.answer_formats == other.answer_formats
+        assert spec.prompt_hash == other.prompt_hash
+        assert spec.visible_message_types == other.visible_message_types
+        assert spec.output_type == other.output_type

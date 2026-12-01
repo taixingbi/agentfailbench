@@ -1,0 +1,48 @@
+# AUTHORIZED G07 (2026-12-01): frozen E0 qualification config. A non-draft copy of
+# e0_pilot.draft.yaml (kept unchanged, still `draft: true`) with the G01-G06 settings (D-031,
+# D-032, D-035). This freezes E0 qualification only; it is NOT the P6 research freeze.
+#
+# E0 = clean-baseline qualification on the 60 pilot tasks (20 GSM8K / 20 HumanEval / 20 HotpotQA).
+# 60 tasks x 4 baselines x 3 repetitions = 720 runs, at most 1,620 model calls.
+# B1 = self-consistency with 3 samples = B3's measured median (and maximum) calls per run (G05).
+# Self-refinement is NOT a baseline in E0 (D-027).
+# Identity replay (noise floor): every B3 run from planner->executor, 1 replay each = 180 branches,
+# at most 360 model calls:
+#   experiment replay -c <this> --condition b3_planner_executor_verifier --edge planner-executor
+# Primary qualification metrics use the 42 held-out tasks; the 18 prompt-dev tasks are reported
+# separately (data/manifests/pilot_prompt_dev_split.json, D-030):
+#   experiment metrics -c <this> --subset heldout_qualification
+# No main-candidate task is reachable from this config (tasks_path is the pilot split).
+name: e0_pilot
+description: "E0 clean-baseline qualification (B0/B1/B2/B3, 60 pilot tasks x 3 reps), qualified v1 prompts."
+draft: false
+tasks:
+  tasks_path: data/pilot/tasks.jsonl
+  references_path: data/pilot/references.jsonl
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml  # all effective serving flags (D-035)
+prompt_set: v1  # qualified; byte-identical to v1-draft.2 (D-035)
+output_policy: server_json_schema  # D-032
+conditions:
+  - {id: b0_single, agents: [single]}
+  - {id: b1_single_sc3, workflow: self_consistency, agents: [single], samples: 3}
+  - {id: b2_planner_executor, agents: [planner, executor]}
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 3
+seed: 20261128
+sampling:
+  temperature: 0.7  # verified = generation_config.json (G01)
+  top_p: 0.8
+  top_k: 20  # D-031
+  repetition_penalty: 1.05  # D-031
+  max_tokens: 768  # D-031; worst-case pilot context 3,992 <= 4,096
+  seed: 20261128
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8  # qualified in G03-G05 (534 calls, no errors); fixed for the whole run
+sandbox_concurrency: 4
+estimate:
+  # From the G06 measurements (ns 8a3ea0f24ceb, same settings); an estimate, not a measurement.
+  input_tokens_per_call: 760
+  output_tokens_per_call: 125
+  seconds_per_call: 2.75
