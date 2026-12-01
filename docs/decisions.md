@@ -185,3 +185,14 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - `configs/models/qwen2.5-7b-vllm-node1-e0.yaml` records every effective serving flag verified in G01 (kv_cache_dtype, prompt-token details, engine core, transformers version, no API key, dev-mode env, start date) so that the E0 hash covers them. `qwen2.5-7b-vllm-node1.yaml` is not edited because it pins the G03–G05 namespaces.
 - `configs/experiments/e0_pilot.yaml` (`draft: false`): v1, server_json_schema, D-031 sampling, B0–B3 only (no self-refinement), 60 pilot tasks × 3 reps = 720 runs / ≤1,620 calls, concurrency 8 fixed for the run. Config hash `sha256:99487b39ef44…`, namespace `results/raw/e0_pilot/99487b39ef44`. The draft is unchanged. The 18/42 split is applied at analysis time (D-030).
 - This freezes E0 qualification only. It is not the P6 research freeze.
+
+### D-036 · 2026-12-01 · E0 verifier result recorded as a diagnostic; E0 protocol unchanged — ACCEPTED (G08)
+- In E0 (held-out), B3 TSR .690 < B2 .794 (paired −.103 [−.175, −.032]). Both use the same planner and executor, and B3's candidate accuracy equals B2's TSR (.794). The verifier never rejected (0/180). It chose `revise` in 48% of held-out runs. Of correct candidates, 17 were turned incorrect, and 4 incorrect candidates were corrected. False acceptance was 13.8% (9/65). False rejection is undefined (no rejects).
+- This is a qualification observation about this model, prompt and contract (the verifier may emit an answer). It is not main-study evidence, and it does not change E0, which is frozen.
+- For P4 planning: injected-fault effects on B3 must be measured against the clean `revise` degradation rate, not against zero. Whether the verifier's contract (answer-emitting `revise`) is the right baseline design is a P4/P6 question, to be considered together with D-033 (LLM-as-a-Verifier, continuous scores), and **not** resolved by tuning on E0 outcomes.
+- Seed-matched identity replay noise floor: success agreement .989 (2/180 flips, both GSM8K) and identical final answers .978. Matched seeds do not guarantee identical outputs.
+
+### D-037 · 2026-12-01 · Docker probe false negative; sandbox validated directly — ACCEPTED (G07-B03)
+- Since G07, `docker_available()` (`docker image inspect <name>@<digest>`) returns False for the pinned sandbox image, although `docker images` lists it with the pinned digest and `docker run --pull never` with the same reference succeeds. It worked in G06 under the same daemon process, and the cause is undetermined. As a result, the 14 `pytest -m docker` tests are skipped (214 passed, 14 skipped).
+- Scoring does not use the probe. `validate-humaneval` passed 164/164 canonical and 0/164 stubs immediately before E0, and E0 had 0 sandbox infrastructure errors.
+- Follow-up (P4 prep, not done here): make the probe fall back to `docker run --pull never … true`, and re-run `pytest -m docker`.

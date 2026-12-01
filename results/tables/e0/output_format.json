@@ -1,0 +1,344 @@
+{
+  "output_format_version": "1.0.0",
+  "experiment": "e0_pilot",
+  "config_hash": "sha256:99487b39ef440eabb4749547578f08b6bd81d2d5cc95725b19afadbbfe96f692",
+  "backend": "openai_compat",
+  "output_policy": "server_json_schema",
+  "prompt_set": "v1",
+  "definitions": "see multiagentfailbench/experiments/output_format.py docstring (D-028)",
+  "repair": {
+    "policy": "none",
+    "additional_calls": 0,
+    "additional_tokens": 0
+  },
+  "decision_rule": {
+    "threshold_invalid_output_rate": 0.05,
+    "applies_to": "real-model pilot measurements only; mock output is not evidence",
+    "exceeds_threshold": false
+  },
+  "groups": {
+    "all": {
+      "calls": 1980,
+      "counts": {
+        "ok": 1980,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition/b0_single": {
+      "calls": 180,
+      "counts": {
+        "ok": 180,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition/b1_single_sc3": {
+      "calls": 540,
+      "counts": {
+        "ok": 540,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition/b2_planner_executor": {
+      "calls": 360,
+      "counts": {
+        "ok": 360,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition/b3_planner_executor_verifier": {
+      "calls": 900,
+      "counts": {
+        "ok": 900,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b0_single/single": {
+      "calls": 180,
+      "counts": {
+        "ok": 180,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b1_single_sc3/single": {
+      "calls": 540,
+      "counts": {
+        "ok": 540,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b2_planner_executor/executor": {
+      "calls": 180,
+      "counts": {
+        "ok": 180,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b2_planner_executor/planner": {
+      "calls": 180,
+      "counts": {
+        "ok": 180,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b3_planner_executor_verifier/executor": {
+      "calls": 360,
+      "counts": {
+        "ok": 360,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b3_planner_executor_verifier/planner": {
+      "calls": 180,
+      "counts": {
+        "ok": 180,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "condition_role/b3_planner_executor_verifier/verifier": {
+      "calls": 360,
+      "counts": {
+        "ok": 360,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "domain/code": {
+      "calls": 660,
+      "counts": {
+        "ok": 660,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "domain/math": {
+      "calls": 660,
+      "counts": {
+        "ok": 660,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "domain/qa": {
+      "calls": 660,
+      "counts": {
+        "ok": 660,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "role/executor": {
+      "calls": 540,
+      "counts": {
+        "ok": 540,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "role/planner": {
+      "calls": 360,
+      "counts": {
+        "ok": 360,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "role/single": {
+      "calls": 720,
+      "counts": {
+        "ok": 720,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    },
+    "role/verifier": {
+      "calls": 360,
+      "counts": {
+        "ok": 360,
+        "empty": 0,
+        "no_json_object": 0,
+        "schema_violation": 0,
+        "model_error": 0
+      },
+      "parse_failure_rate": 0.0,
+      "schema_violation_rate": 0.0,
+      "empty_response_rate": 0.0,
+      "model_error_rate": 0.0,
+      "invalid_output_rate": 0.0,
+      "truncation_rate": 0.0,
+      "truncated_and_invalid": 0
+    }
+  }
+}

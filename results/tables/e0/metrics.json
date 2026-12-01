@@ -1,0 +1,911 @@
+{
+  "metrics_version": "1.0.0",
+  "experiment": "e0_pilot",
+  "config_hash": "sha256:99487b39ef440eabb4749547578f08b6bd81d2d5cc95725b19afadbbfe96f692",
+  "inputs_sha256": {
+    "run_status.jsonl": "sha256:fe0412ff6a034087f4a6b7457c2bbd5e61a1f71a69fcd9ca757e7af415c5f6c4",
+    "replays/planner-executor.identity.b3_planner_executor_verifier/run_status.jsonl": "sha256:b907983b40f4a0e6986b586e3cb92a357bcd6c104b5a59bacff5172108b65cdb"
+  },
+  "definitions": "see multiagentfailbench/experiments/metrics.py docstring (D-022)",
+  "bootstrap": {
+    "B": 2000,
+    "seed": 20261128,
+    "cluster": "task"
+  },
+  "task_subset": null,
+  "groups": {
+    "all/b0_single": {
+      "runs": 180,
+      "scored": 180,
+      "unscored_infra": 0,
+      "tasks": 60,
+      "successes": 142,
+      "tsr": 0.7888888888888889,
+      "tsr_ci95": [
+        0.7,
+        0.8722222222222222
+      ],
+      "terminal_states": {
+        "completed": 180
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 1.0,
+      "agent_calls_median": 1.0,
+      "latency_ms_p50": 3137.125749984989,
+      "latency_ms_p95": 5317.408250004519,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 126261,
+          "output_tokens": 21917,
+          "runs_with_source": 180,
+          "mean_input_per_run": 701.45,
+          "mean_output_per_run": 121.7611111111111
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 41,
+        "never": 7,
+        "sometimes": 12
+      }
+    },
+    "all/b1_single_sc3": {
+      "runs": 180,
+      "scored": 180,
+      "unscored_infra": 0,
+      "tasks": 60,
+      "successes": 143,
+      "tsr": 0.7944444444444444,
+      "tsr_ci95": [
+        0.7,
+        0.8722222222222222
+      ],
+      "terminal_states": {
+        "completed": 180
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 8909.224542003358,
+      "latency_ms_p95": 16012.746333988616,
+      "usage": {
+        "server_reported": {
+          "calls": 540,
+          "input_tokens": 378783,
+          "output_tokens": 65896,
+          "runs_with_source": 180,
+          "mean_input_per_run": 2104.35,
+          "mean_output_per_run": 366.0888888888889
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 41,
+        "never": 7,
+        "sometimes": 12
+      }
+    },
+    "all/b2_planner_executor": {
+      "runs": 180,
+      "scored": 180,
+      "unscored_infra": 0,
+      "tasks": 60,
+      "successes": 133,
+      "tsr": 0.7388888888888889,
+      "tsr_ci95": [
+        0.6277777777777778,
+        0.8388888888888889
+      ],
+      "terminal_states": {
+        "completed": 180
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 2.0,
+      "agent_calls_median": 2.0,
+      "latency_ms_p50": 6546.735082985833,
+      "latency_ms_p95": 11026.887790998444,
+      "usage": {
+        "server_reported": {
+          "calls": 360,
+          "input_tokens": 285629,
+          "output_tokens": 45414,
+          "runs_with_source": 180,
+          "mean_input_per_run": 1586.8277777777778,
+          "mean_output_per_run": 252.3
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 41,
+        "never": 12,
+        "sometimes": 7
+      }
+    },
+    "all/b3_planner_executor_verifier": {
+      "runs": 180,
+      "scored": 180,
+      "unscored_infra": 0,
+      "tasks": 60,
+      "successes": 118,
+      "tsr": 0.6555555555555556,
+      "tsr_ci95": [
+        0.5555555555555556,
+        0.75
+      ],
+      "terminal_states": {
+        "completed": 180
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 8096.197999984724,
+      "latency_ms_p95": 13075.036166992504,
+      "usage": {
+        "server_reported": {
+          "calls": 540,
+          "input_tokens": 449542,
+          "output_tokens": 55941,
+          "runs_with_source": 180,
+          "mean_input_per_run": 2497.4555555555557,
+          "mean_output_per_run": 310.78333333333336
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 27,
+        "never": 12,
+        "sometimes": 21
+      },
+      "verifier": {
+        "decisions": {
+          "accept": 99,
+          "revise": 81
+        },
+        "acceptance_rate": 0.55,
+        "false_acceptance": {
+          "count": 20,
+          "of_scored_accepts": 99
+        },
+        "false_acceptance_rate": 0.20202020202020202,
+        "false_rejection": {
+          "count": 0,
+          "of_scored_rejects": 0
+        },
+        "false_rejection_rate": null
+      }
+    },
+    "code/b0_single": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 40,
+      "tsr": 0.6666666666666666,
+      "tsr_ci95": [
+        0.5,
+        0.8166666666666667
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 1.0,
+      "agent_calls_median": 1.0,
+      "latency_ms_p50": 3465.506666980218,
+      "latency_ms_p95": 5350.336916017113,
+      "usage": {
+        "server_reported": {
+          "calls": 60,
+          "input_tokens": 18219,
+          "output_tokens": 8431,
+          "runs_with_source": 60,
+          "mean_input_per_run": 303.65,
+          "mean_output_per_run": 140.51666666666668
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 9,
+        "never": 3,
+        "sometimes": 8
+      }
+    },
+    "code/b1_single_sc3": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 40,
+      "tsr": 0.6666666666666666,
+      "tsr_ci95": [
+        0.5166666666666667,
+        0.8166666666666667
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 10762.936084007379,
+      "latency_ms_p95": 16857.288332976168,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 54657,
+          "output_tokens": 25321,
+          "runs_with_source": 60,
+          "mean_input_per_run": 910.95,
+          "mean_output_per_run": 422.01666666666665
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 8,
+        "never": 3,
+        "sometimes": 9
+      }
+    },
+    "code/b2_planner_executor": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 42,
+      "tsr": 0.7,
+      "tsr_ci95": [
+        0.5166666666666667,
+        0.8666666666666667
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 2.0,
+      "agent_calls_median": 2.0,
+      "latency_ms_p50": 7511.859749996802,
+      "latency_ms_p95": 11353.599124995526,
+      "usage": {
+        "server_reported": {
+          "calls": 120,
+          "input_tokens": 47188,
+          "output_tokens": 17466,
+          "runs_with_source": 60,
+          "mean_input_per_run": 786.4666666666667,
+          "mean_output_per_run": 291.1
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 12,
+        "never": 4,
+        "sometimes": 4
+      }
+    },
+    "code/b3_planner_executor_verifier": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 41,
+      "tsr": 0.6833333333333333,
+      "tsr_ci95": [
+        0.5166666666666667,
+        0.8333333333333334
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 9438.097625010414,
+      "latency_ms_p95": 14208.54879100807,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 80761,
+          "output_tokens": 21734,
+          "runs_with_source": 60,
+          "mean_input_per_run": 1346.0166666666667,
+          "mean_output_per_run": 362.23333333333335
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 10,
+        "never": 3,
+        "sometimes": 7
+      },
+      "verifier": {
+        "decisions": {
+          "accept": 48,
+          "revise": 12
+        },
+        "acceptance_rate": 0.8,
+        "false_acceptance": {
+          "count": 14,
+          "of_scored_accepts": 48
+        },
+        "false_acceptance_rate": 0.2916666666666667,
+        "false_rejection": {
+          "count": 0,
+          "of_scored_rejects": 0
+        },
+        "false_rejection_rate": null
+      }
+    },
+    "math/b0_single": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 56,
+      "tsr": 0.9333333333333333,
+      "tsr_ci95": [
+        0.8166666666666667,
+        1.0
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 1.0,
+      "agent_calls_median": 1.0,
+      "latency_ms_p50": 3166.5622500004247,
+      "latency_ms_p95": 5928.3513329864945,
+      "usage": {
+        "server_reported": {
+          "calls": 60,
+          "input_tokens": 14262,
+          "output_tokens": 7707,
+          "runs_with_source": 60,
+          "mean_input_per_run": 237.7,
+          "mean_output_per_run": 128.45
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 18,
+        "never": 1,
+        "sometimes": 1
+      }
+    },
+    "math/b1_single_sc3": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 54,
+      "tsr": 0.9,
+      "tsr_ci95": [
+        0.7666666666666667,
+        1.0
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 8921.843583986629,
+      "latency_ms_p95": 16735.99870799808,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 42786,
+          "output_tokens": 22917,
+          "runs_with_source": 60,
+          "mean_input_per_run": 713.1,
+          "mean_output_per_run": 381.95
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 17,
+        "never": 1,
+        "sometimes": 2
+      }
+    },
+    "math/b2_planner_executor": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 46,
+      "tsr": 0.7666666666666667,
+      "tsr_ci95": [
+        0.5666666666666667,
+        0.9333333333333333
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 2.0,
+      "agent_calls_median": 2.0,
+      "latency_ms_p50": 4778.456708998419,
+      "latency_ms_p95": 8495.975666999584,
+      "usage": {
+        "server_reported": {
+          "calls": 120,
+          "input_tokens": 37714,
+          "output_tokens": 11709,
+          "runs_with_source": 60,
+          "mean_input_per_run": 628.5666666666667,
+          "mean_output_per_run": 195.15
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 15,
+        "never": 4,
+        "sometimes": 1
+      }
+    },
+    "math/b3_planner_executor_verifier": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 40,
+      "tsr": 0.6666666666666666,
+      "tsr_ci95": [
+        0.48333333333333334,
+        0.8166666666666667
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 5932.7426250092685,
+      "latency_ms_p95": 10029.592458013212,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 63045,
+          "output_tokens": 14761,
+          "runs_with_source": 60,
+          "mean_input_per_run": 1050.75,
+          "mean_output_per_run": 246.01666666666668
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 9,
+        "never": 4,
+        "sometimes": 7
+      },
+      "verifier": {
+        "decisions": {
+          "accept": 23,
+          "revise": 37
+        },
+        "acceptance_rate": 0.38333333333333336,
+        "false_acceptance": {
+          "count": 2,
+          "of_scored_accepts": 23
+        },
+        "false_acceptance_rate": 0.08695652173913043,
+        "false_rejection": {
+          "count": 0,
+          "of_scored_rejects": 0
+        },
+        "false_rejection_rate": null
+      }
+    },
+    "qa/b0_single": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 46,
+      "tsr": 0.7666666666666667,
+      "tsr_ci95": [
+        0.6,
+        0.9166666666666666
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 1.0,
+      "agent_calls_median": 1.0,
+      "latency_ms_p50": 2713.253166002687,
+      "latency_ms_p95": 4236.786875000689,
+      "usage": {
+        "server_reported": {
+          "calls": 60,
+          "input_tokens": 93780,
+          "output_tokens": 5779,
+          "runs_with_source": 60,
+          "mean_input_per_run": 1563.0,
+          "mean_output_per_run": 96.31666666666666
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 14,
+        "never": 3,
+        "sometimes": 3
+      }
+    },
+    "qa/b1_single_sc3": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 49,
+      "tsr": 0.8166666666666667,
+      "tsr_ci95": [
+        0.65,
+        0.9666666666666667
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 8170.643291989109,
+      "latency_ms_p95": 11370.137875026558,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 281340,
+          "output_tokens": 17658,
+          "runs_with_source": 60,
+          "mean_input_per_run": 4689.0,
+          "mean_output_per_run": 294.3
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 16,
+        "never": 3,
+        "sometimes": 1
+      }
+    },
+    "qa/b2_planner_executor": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 45,
+      "tsr": 0.75,
+      "tsr_ci95": [
+        0.5666666666666667,
+        0.9166666666666666
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 2.0,
+      "agent_calls_median": 2.0,
+      "latency_ms_p50": 7130.058125010692,
+      "latency_ms_p95": 11049.045666994061,
+      "usage": {
+        "server_reported": {
+          "calls": 120,
+          "input_tokens": 200727,
+          "output_tokens": 16239,
+          "runs_with_source": 60,
+          "mean_input_per_run": 3345.45,
+          "mean_output_per_run": 270.65
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 14,
+        "never": 4,
+        "sometimes": 2
+      }
+    },
+    "qa/b3_planner_executor_verifier": {
+      "runs": 60,
+      "scored": 60,
+      "unscored_infra": 0,
+      "tasks": 20,
+      "successes": 37,
+      "tsr": 0.6166666666666667,
+      "tsr_ci95": [
+        0.43333333333333335,
+        0.7833333333333333
+      ],
+      "terminal_states": {
+        "completed": 60
+      },
+      "completion_rate": 1.0,
+      "invalid_output_rate": 0.0,
+      "agent_calls_mean": 3.0,
+      "agent_calls_median": 3.0,
+      "latency_ms_p50": 9069.528332998743,
+      "latency_ms_p95": 13494.3592500058,
+      "usage": {
+        "server_reported": {
+          "calls": 180,
+          "input_tokens": 305736,
+          "output_tokens": 19446,
+          "runs_with_source": 60,
+          "mean_input_per_run": 5095.6,
+          "mean_output_per_run": 324.1
+        },
+        "estimated": {
+          "calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "runs_with_source": 0,
+          "mean_input_per_run": null,
+          "mean_output_per_run": null
+        },
+        "unavailable_calls": 0
+      },
+      "task_variability": {
+        "always": 8,
+        "never": 5,
+        "sometimes": 7
+      },
+      "verifier": {
+        "decisions": {
+          "accept": 28,
+          "revise": 32
+        },
+        "acceptance_rate": 0.4666666666666667,
+        "false_acceptance": {
+          "count": 4,
+          "of_scored_accepts": 28
+        },
+        "false_acceptance_rate": 0.14285714285714285,
+        "false_rejection": {
+          "count": 0,
+          "of_scored_rejects": 0
+        },
+        "false_rejection_rate": null
+      }
+    }
+  },
+  "clean_qualified": {
+    "condition_id": "b3_planner_executor_verifier",
+    "threshold": "2/3",
+    "qualified": [
+      "gsm8k_test_000032",
+      "gsm8k_test_000079",
+      "gsm8k_test_000352",
+      "gsm8k_test_000426",
+      "gsm8k_test_000453",
+      "gsm8k_test_000842",
+      "gsm8k_test_000896",
+      "gsm8k_test_000907",
+      "gsm8k_test_000971",
+      "gsm8k_test_000995",
+      "gsm8k_test_001007",
+      "gsm8k_test_001074",
+      "gsm8k_test_001118",
+      "gsm8k_test_001149",
+      "gsm8k_test_001230",
+      "hotpotqa_validation_5a7f296f55429934daa2fd10",
+      "hotpotqa_validation_5a8230af554299676cceb227",
+      "hotpotqa_validation_5a8ad8ed5542992d82986fa3",
+      "hotpotqa_validation_5a8d9f35554299441c6ba018",
+      "hotpotqa_validation_5a90843c5542995651fb517e",
+      "hotpotqa_validation_5ab2f50a55429929539468cd",
+      "hotpotqa_validation_5ab9587d55429970cfb8ea7e",
+      "hotpotqa_validation_5ab9d13455429939ce03dc31",
+      "hotpotqa_validation_5abbcfaf5542993f40c73ba9",
+      "hotpotqa_validation_5abd245555429924427fcf0f",
+      "hotpotqa_validation_5ac3adc35542995ef918c1e2",
+      "hotpotqa_validation_5ac46bb05542991943173983",
+      "hotpotqa_validation_5adc7b855542994650320d1e",
+      "hotpotqa_validation_5adf39295542992d7e9f92df",
+      "humaneval_test_000016",
+      "humaneval_test_000028",
+      "humaneval_test_000037",
+      "humaneval_test_000045",
+      "humaneval_test_000062",
+      "humaneval_test_000066",
+      "humaneval_test_000074",
+      "humaneval_test_000088",
+      "humaneval_test_000113",
+      "humaneval_test_000115",
+      "humaneval_test_000121",
+      "humaneval_test_000131",
+      "humaneval_test_000139",
+      "humaneval_test_000157"
+    ],
+    "not_qualified": [
+      "gsm8k_test_000008",
+      "gsm8k_test_000601",
+      "gsm8k_test_000667",
+      "gsm8k_test_000892",
+      "gsm8k_test_001042",
+      "hotpotqa_validation_5a72a9ab5542992359bc315a",
+      "hotpotqa_validation_5a846c005542990548d0b2b3",
+      "hotpotqa_validation_5a85fc995542996432c5715f",
+      "hotpotqa_validation_5a87868c5542996e4f308828",
+      "hotpotqa_validation_5ab29842554299194fa93420",
+      "hotpotqa_validation_5adc3d7455429944faac248a",
+      "humaneval_test_000009",
+      "humaneval_test_000065",
+      "humaneval_test_000089",
+      "humaneval_test_000108",
+      "humaneval_test_000146",
+      "humaneval_test_000160"
+    ],
+    "undetermined": []
+  },
+  "replay_agreement": {
+    "planner-executor.identity.b3_planner_executor_verifier": {
+      "all": {
+        "pairs": 180,
+        "scored_pairs": 180,
+        "success_agreement": 0.9888888888888889,
+        "flips_success_to_failure": 2,
+        "flips_failure_to_success": 0,
+        "identical_final_answer": 0.9777777777777777
+      },
+      "code": {
+        "pairs": 60,
+        "scored_pairs": 60,
+        "success_agreement": 1.0,
+        "flips_success_to_failure": 0,
+        "flips_failure_to_success": 0,
+        "identical_final_answer": 0.9833333333333333
+      },
+      "math": {
+        "pairs": 60,
+        "scored_pairs": 60,
+        "success_agreement": 0.9666666666666667,
+        "flips_success_to_failure": 2,
+        "flips_failure_to_success": 0,
+        "identical_final_answer": 0.95
+      },
+      "qa": {
+        "pairs": 60,
+        "scored_pairs": 60,
+        "success_agreement": 1.0,
+        "flips_success_to_failure": 0,
+        "flips_failure_to_success": 0,
+        "identical_final_answer": 1.0
+      }
+    }
+  }
+}

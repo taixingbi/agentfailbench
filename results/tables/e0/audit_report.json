@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "namespace": "results/raw/e0_pilot/99487b39ef44",
+  "config_hash": "sha256:99487b39ef440eabb4749547578f08b6bd81d2d5cc95725b19afadbbfe96f692",
+  "planned_runs": 720,
+  "completed_runs": 720,
+  "missing_runs": 0,
+  "complete": true,
+  "terminal_states": {
+    "completed": 720
+  },
+  "tmp_leftovers": [],
+  "trace_schema_versions": {
+    "0.2.0": 720
+  },
+  "unscored_runs": 0,
+  "replay_sets": [
+    {
+      "set": "planner-executor.identity.b3_planner_executor_verifier",
+      "planned": 180,
+      "completed": 180,
+      "skipped_sources": 0,
+      "ok": true
+    }
+  ],
+  "integrity_note": "hashes detect accidental corruption and edits that do not recompute hashes; they do not prove authenticity",
+  "errors": []
+}

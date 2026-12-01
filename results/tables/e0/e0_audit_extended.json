@@ -1,0 +1,45 @@
+{
+ "unique_run_ids": true,
+ "config_hashes": {
+  "sha256:99487b39ef44": 900
+ },
+ "tasks_all_pilot": true,
+ "main_candidate_overlap": "manifest ids not found",
+ "distinct_tasks": 60,
+ "usage_totals": {
+  "estimated_calls": 0,
+  "estimated_input": 0,
+  "estimated_output": 0,
+  "server_reported_calls": 1980,
+  "server_reported_input": 1556692,
+  "server_reported_output": 220722,
+  "unavailable_calls": 0
+ },
+ "max_agent_calls": 3,
+ "max_latency_s": 23.8,
+ "calls_by_cond": {
+  "b2_planner_executor:2": 180,
+  "b0_single:1": 180,
+  "b1_single_sc3:3": 180,
+  "b3_planner_executor_verifier:3": 180
+ },
+ "eval_coverage_main": 1.0,
+ "eval_coverage_replay": 1.0,
+ "replay_parents_b3_unique": 180,
+ "finish_reasons": {
+  "stop": 1980
+ },
+ "event_types": {
+  "run_start": 900,
+  "agent_invocation": 1980,
+  "model_response": 1980,
+  "message_created": 2160,
+  "budget_update": 1980,
+  "termination": 900,
+  "evaluation": 900,
+  "message_delivered": 900,
+  "aggregation": 180
+ },
+ "parse_events": {},
+ "main_candidate_manifest_found": true
+}

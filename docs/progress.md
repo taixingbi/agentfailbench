@@ -368,7 +368,7 @@ G01–G08 (runbook). Needed from the user: `AFB_QWEN_BASE_URL` (env only), the s
 
 ## P3 (partial): GPU qualification G00–G06
 
-Authorized 2026-12-01 ("MultiAgentFailBench — GPU Qualification and G01–G06 Authorization"). gpu-node-1 only, over the wired network. Read-only on the host, with no restarts, config changes, cache resets, sudo, downloads or installs. gpu-node-2 untouched. **Gate G3: PENDING. G07 not started. No tag, no push.** Full report: `docs/p3_gpu_qualification.md`. Timing: `docs/block_tracking.jsonl`.
+Authorized 2026-12-01 ("AgentFailBench — GPU Qualification and G01–G06 Authorization"). gpu-node-1 only, over the wired network. Read-only on the host, with no restarts, config changes, cache resets, sudo, downloads or installs. gpu-node-2 untouched. **Gate G3: PENDING. G07 not started. No tag, no push.** Full report: `docs/p3_gpu_qualification.md`. Timing: `docs/block_tracking.jsonl`.
 
 | Block | ETA | Actual (UTC) | Status | Evidence |
 |---|---:|---|---|---|
@@ -387,3 +387,37 @@ Authorized 2026-12-01 ("MultiAgentFailBench — GPU Qualification and G01–G06 
 
 ### Needed for G07
 Explicit G07 authorization; confirmation that gpu-node-1 is dedicated for about 1 h; approval to copy v1-draft.2 → `v1` (qualified) and create `e0_pilot.yaml` (non-draft).
+
+## P3 COMPLETE: E0 clean baseline (G07–G08), Gate G3 PASS
+
+Authorized 2026-12-01 ("G07–G08 Authorization — E0 Clean Baseline Experiment"). gpu-node-1 only, reserved by the user for the window (confirmed 13:17 UTC). gpu-node-2 was not used and no server changes were made. **Gate G3: PASS.**
+- Report: `docs/p3_g3_report.md`. Results: `docs/p3_e0_results.md`. Tables: `results/tables/e0/`.
+- Local tag `p3-g3-pass`, **not pushed**.
+- The project was renamed to MultiAgentFailBench during G07-B02, at the user's request (D-034).
+
+| Block | ETA | Actual (UTC) | Status | Evidence |
+|---|---:|---|---|---|
+| G07-B01 review + commit G00–G06 | 2–5 min | 12:23:39–12:24:05 (26 s) | PASS | `732bbfe`; no secrets, IPs or traces; 7 namespace hashes unchanged |
+| (inserted) rename | — | 12:26:56–12:27:58 (62 s) | PASS | `e494501`; hashes unchanged; audits ok (D-034) |
+| G07-B02 promote v1, freeze E0 | 3–5 min | 12:24:18–12:29:02 (3m42s excl. rename) | PASS | v1 ≡ v1-draft.2 (byte and hash); `e0_pilot.yaml` hash `99487b39ef44` (D-035) |
+| G07-B03 preflight | 3–5 min | 12:29:12–12:33:30 (4m18s) + 44 min wait for the reservation | PASS | health, identity, idle GPU, counter unchanged since 03:10; sandbox 164/164; dry run 720 / 1,620 |
+| G07-B04 720 baseline runs | 11–14 min | 13:17:47–13:28:49 (11m02s) | PASS | 720/720, 1,620 calls, Δcounter = 1,620 |
+| G07-B05 180 identity replays | 3–5 min | 13:29:03–13:31:06 (2m03s) | PASS | 180/180, 360 calls, Δcounter = 360 |
+| G07-B06 audit | 3–5 min | 13:31:38–≈13:34 (≈2m20s) | PASS | audit ok; leakage 0 hits; resume no-op; 0 unmatched requests |
+| G08-B01 analysis | 5–10 min | 13:32:15–13:35:38 (3m23s) | PASS | metrics + `scripts/e0_analysis.py` |
+| G08-B02 G3 report + commit + tag | 3–5 min | 13:35:38–13:37:35 | PASS | this section, `p3_g3_report.md` |
+
+Active time was about 33 min against an ETA of 33–54 min, excluding the 44 min reservation wait.
+
+- **E0 (held-out, 42 tasks):**
+  - TSR: B0 .833, B1 .849, B2 .794, B3 .690. Invalid output 0.0%; evaluation coverage 100%.
+  - Verification lowers TSR by −.103 [−.175, −.032]. The verifier never rejects. `revise` broke 17 correct candidates and fixed 4. False acceptance 13.8%.
+  - These are diagnostic results, not main-study evidence (D-036).
+- **Noise floor:** seed-matched identity replay success agreement .989; identical answers .978.
+- **Resources:**
+  - Baseline: 1.24 M input / 0.19 M output tokens, 11 m 02 s.
+  - Replays: 0.32 M / 0.03 M, 2 m 03 s.
+- **Open item:** the Docker test probe has given a false negative since G07 (D-037). Scoring is unaffected.
+
+### Next
+P4 (failure injection) needs its own authorization. Proposed blocks are in `docs/p3_g3_report.md` and in the summary to the user. Nothing from P4 has been started.
