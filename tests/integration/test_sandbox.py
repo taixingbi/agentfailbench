@@ -2,15 +2,15 @@
 
 import pytest
 
-from agentfailbench.evaluators.code import HumanEvalExecution, build_program, extract_code
-from agentfailbench.evaluators.sandbox import (
+from multiagentfailbench.evaluators.code import HumanEvalExecution, build_program, extract_code
+from multiagentfailbench.evaluators.sandbox import (
     SandboxConfig,
     SandboxUnavailable,
     docker_args,
     docker_available,
     run_program,
 )
-from agentfailbench.schemas import Reference
+from multiagentfailbench.schemas import Reference
 
 pytestmark = [
     pytest.mark.docker,

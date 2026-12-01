@@ -7,16 +7,16 @@ from pathlib import Path
 import pytest
 import yaml
 
-from agentfailbench.config import ConfigError, load_experiment
-from agentfailbench.datasets.prepare import prompt_dev_split
-from agentfailbench.experiments.manifest import dry_run_summary
-from agentfailbench.experiments.metrics import compute_metrics
-from agentfailbench.experiments.output_format import classify_call, output_format_report
-from agentfailbench.experiments.replay import parse_edge, run_replays
-from agentfailbench.experiments.runner import ExperimentError, load_status, run_experiment
-from agentfailbench.models.client import ChatMessage, SamplingConfig
-from agentfailbench.models.mock_client import MockClient, MockFailure
-from agentfailbench.models.openai_compat import OpenAICompatClient
+from multiagentfailbench.config import ConfigError, load_experiment
+from multiagentfailbench.datasets.prepare import prompt_dev_split
+from multiagentfailbench.experiments.manifest import dry_run_summary
+from multiagentfailbench.experiments.metrics import compute_metrics
+from multiagentfailbench.experiments.output_format import classify_call, output_format_report
+from multiagentfailbench.experiments.replay import parse_edge, run_replays
+from multiagentfailbench.experiments.runner import ExperimentError, load_status, run_experiment
+from multiagentfailbench.models.client import ChatMessage, SamplingConfig
+from multiagentfailbench.models.mock_client import MockClient, MockFailure
+from multiagentfailbench.models.openai_compat import OpenAICompatClient
 
 from ..conftest import REPO
 
@@ -146,7 +146,7 @@ def test_openai_body_carries_response_format_only_when_set():
 
 
 def test_classify_call_outcomes():
-    from agentfailbench.agents.base import default_agents
+    from multiagentfailbench.agents.base import default_agents
 
     single = default_agents("v1-draft.1")["single"]
     assert classify_call(single, None) == "model_error"

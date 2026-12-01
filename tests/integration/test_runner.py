@@ -4,10 +4,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from agentfailbench.config import load_experiment
-from agentfailbench.experiments.audit import audit_namespace
-from agentfailbench.experiments.manifest import dry_run_summary, plan_runs
-from agentfailbench.experiments.runner import (
+from multiagentfailbench.config import load_experiment
+from multiagentfailbench.experiments.audit import audit_namespace
+from multiagentfailbench.experiments.manifest import dry_run_summary, plan_runs
+from multiagentfailbench.experiments.runner import (
     ExperimentError,
     build_client,
     load_status,
@@ -52,7 +52,7 @@ async def test_resume_skips_completed_and_finishes_rest(exp):
 
 
 async def test_interrupted_run_leaves_no_partial_trace(exp, monkeypatch):
-    from agentfailbench.experiments import runner
+    from multiagentfailbench.experiments import runner
 
     calls = {"n": 0}
     real = runner.evaluate
@@ -94,7 +94,7 @@ async def test_changed_manifest_is_refused(exp):
 
 
 def test_dry_run_never_builds_a_client(exp, monkeypatch):
-    from agentfailbench.experiments import runner
+    from multiagentfailbench.experiments import runner
 
     def boom(*a, **k):
         raise AssertionError("dry run touched the model client")
@@ -117,7 +117,7 @@ def test_manifest_is_deterministic_and_seeds_are_matched_across_conditions(exp):
 
 
 def test_openai_client_requires_env(exp, monkeypatch, tmp_path):
-    from agentfailbench.config import load_model_config
+    from multiagentfailbench.config import load_model_config
 
     monkeypatch.delenv("AFB_QWEN_BASE_URL", raising=False)
     m = load_model_config(Path("configs/models/qwen2.5-7b-vllm.yaml"))

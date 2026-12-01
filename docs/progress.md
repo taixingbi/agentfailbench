@@ -150,12 +150,12 @@ Completed work:
 Files created:
   pyproject.toml, uv.lock, .python-version, Makefile, .gitignore,
   .env.example, configs/models/{mock,qwen2.5-7b-vllm}.yaml,
-  configs/experiments/smoke.yaml, src/agentfailbench/** ,
+  configs/experiments/smoke.yaml, src/multiagentfailbench/** ,
   tests/{unit,integration,research}/**, tests/fixtures/smoke/*
 
 Commands executed:
   git init -b main; uv sync; uv run pytest; uv run ruff check / format;
-  agentfailbench doctor | manifest validate | experiment run
+  multiagentfailbench doctor | manifest validate | experiment run
   (--dry-run, mock) | audit
 
 Tests passed: 73 / 73 (unit 44, integration + research 29), all offline.
@@ -213,7 +213,7 @@ Research-validity tests that already pass, ahead of G3/G4:
 ## P1 → commit
 
 ```text
-Commit: da7c294 "feat: establish AgentFailBench research infrastructure and offline validation"
+Commit: da7c294 "feat: establish MultiAgentFailBench research infrastructure and offline validation"
 Tag:    p1-g1-pass (annotated, local). Not pushed.
 Pre-commit review:
   - diff of 73 files reviewed; secrets/endpoint scan clean; largest file uv.lock (48 KB)
@@ -256,9 +256,9 @@ Completed work:
 
 Files created or modified:
   configs/datasets/*.yaml; data/manifests/{pilot,main_candidate}_manifest.json;
-  src/agentfailbench/datasets/{sources,base,adapters,prepare}.py;
-  src/agentfailbench/evaluators/{math,qa,code,sandbox,validation,registry}.py;
-  src/agentfailbench/observational/mast.py; schemas/{trace,result}.py;
+  src/multiagentfailbench/datasets/{sources,base,adapters,prepare}.py;
+  src/multiagentfailbench/evaluators/{math,qa,code,sandbox,validation,registry}.py;
+  src/multiagentfailbench/observational/mast.py; schemas/{trace,result}.py;
   tracing/{writer,reader}.py; experiments/{runner,audit}.py; cli.py;
   tests: unit/{test_math_eval,test_qa_eval,test_datasets}.py,
          integration/{test_sandbox,test_trace_integrity}.py,
@@ -271,8 +271,8 @@ Files created or modified:
 Commands executed:
   gh api / HF API (revision and file resolution); curl downloads of the pinned
   files into data/raw (git-ignored); docker pull python:3.11-slim (CPU image);
-  agentfailbench datasets verify|normalize|sample|build-split|fetch|mast-summary;
-  agentfailbench evaluators validate-humaneval; pytest; ruff
+  multiagentfailbench datasets verify|normalize|sample|build-split|fetch|mast-summary;
+  multiagentfailbench evaluators validate-humaneval; pytest; ruff
 
 Tests passed: 152 / 152 (130 pure-offline + 22 Docker / real-data; none skipped)
 Tests failed: 0
@@ -368,7 +368,7 @@ G01–G08 (runbook). Needed from the user: `AFB_QWEN_BASE_URL` (env only), the s
 
 ## P3 (partial): GPU qualification G00–G06
 
-Authorized 2026-12-01 ("AgentFailBench — GPU Qualification and G01–G06 Authorization"). gpu-node-1 only, over the wired network. Read-only on the host, with no restarts, config changes, cache resets, sudo, downloads or installs. gpu-node-2 untouched. **Gate G3: PENDING. G07 not started. No tag, no push.** Full report: `docs/p3_gpu_qualification.md`. Timing: `docs/block_tracking.jsonl`.
+Authorized 2026-12-01 ("MultiAgentFailBench — GPU Qualification and G01–G06 Authorization"). gpu-node-1 only, over the wired network. Read-only on the host, with no restarts, config changes, cache resets, sudo, downloads or installs. gpu-node-2 untouched. **Gate G3: PENDING. G07 not started. No tag, no push.** Full report: `docs/p3_gpu_qualification.md`. Timing: `docs/block_tracking.jsonl`.
 
 | Block | ETA | Actual (UTC) | Status | Evidence |
 |---|---:|---|---|---|

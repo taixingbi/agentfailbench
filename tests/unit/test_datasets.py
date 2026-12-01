@@ -8,19 +8,19 @@ import httpx
 import pytest
 import respx
 
-from agentfailbench.datasets.adapters import (
+from multiagentfailbench.datasets.adapters import (
     ADAPTERS,
     HOTPOT_MAX_INPUT_CHARS,
     render_hotpot_input,
 )
-from agentfailbench.datasets.sources import (
+from multiagentfailbench.datasets.sources import (
     ChecksumError,
     DatasetSource,
     fetch,
     list_sources,
     verify_raw,
 )
-from agentfailbench.schemas import Task
+from multiagentfailbench.schemas import Task
 
 
 def test_every_source_has_complete_provenance():
@@ -139,7 +139,7 @@ def _write_raw(tmp_path):
 
 
 def test_adapters_on_synthetic_raw(tmp_path, monkeypatch):
-    from agentfailbench.datasets.sources import load_source
+    from multiagentfailbench.datasets.sources import load_source
 
     _write_raw(tmp_path)
     g = list(ADAPTERS["gsm8k"].records(load_source("gsm8k"), tmp_path))
@@ -166,7 +166,7 @@ def test_adapters_on_synthetic_raw(tmp_path, monkeypatch):
 
 def test_task_metadata_carries_no_answer_fields(tmp_path):
     _write_raw(tmp_path)
-    from agentfailbench.datasets.sources import load_source
+    from multiagentfailbench.datasets.sources import load_source
 
     forbidden = {"answer", "tests", "test", "canonical_solution", "supporting_facts", "rationale"}
     for name in ("gsm8k", "humaneval", "hotpotqa"):

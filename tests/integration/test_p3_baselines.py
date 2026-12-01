@@ -10,19 +10,19 @@ import pyarrow.parquet as pq
 import pytest
 import yaml
 
-from agentfailbench.agents.base import default_agents
-from agentfailbench.config import ConfigError, load_experiment
-from agentfailbench.evaluators.answer_keys import code_key, hotpot_key, numeric_key
-from agentfailbench.evaluators.sandbox import SandboxUnavailable
-from agentfailbench.experiments import runner
-from agentfailbench.experiments.audit import audit_namespace
-from agentfailbench.experiments.metrics import (
+from multiagentfailbench.agents.base import default_agents
+from multiagentfailbench.config import ConfigError, load_experiment
+from multiagentfailbench.evaluators.answer_keys import code_key, hotpot_key, numeric_key
+from multiagentfailbench.evaluators.sandbox import SandboxUnavailable
+from multiagentfailbench.experiments import runner
+from multiagentfailbench.experiments.audit import audit_namespace
+from multiagentfailbench.experiments.metrics import (
     cluster_bootstrap_ci,
     compute_metrics,
     qualified_subset,
 )
-from agentfailbench.experiments.replay import parse_edge, replay_set_dir, run_replays
-from agentfailbench.experiments.runner import (
+from multiagentfailbench.experiments.replay import parse_edge, replay_set_dir, run_replays
+from multiagentfailbench.experiments.runner import (
     ExperimentError,
     Scorer,
     effective_results,
@@ -30,12 +30,12 @@ from agentfailbench.experiments.runner import (
     reevaluate,
     run_experiment,
 )
-from agentfailbench.models.client import ModelResponse, parse_request_id
-from agentfailbench.models.mock_client import MockClient, MockFailure, MockScript
-from agentfailbench.orchestration import SelfConsistencyWorkflow
-from agentfailbench.schemas.result import EvaluationResult, RunResult, Usage, UsageTotals
-from agentfailbench.schemas.task import Task
-from agentfailbench.tracing.reader import read_trace
+from multiagentfailbench.models.client import ModelResponse, parse_request_id
+from multiagentfailbench.models.mock_client import MockClient, MockFailure, MockScript
+from multiagentfailbench.orchestration import SelfConsistencyWorkflow
+from multiagentfailbench.schemas.result import EvaluationResult, RunResult, Usage, UsageTotals
+from multiagentfailbench.schemas.task import Task
+from multiagentfailbench.tracing.reader import read_trace
 
 from ..conftest import CANARIES, REPO, SMOKE_CONFIG, chain, make_ctx
 
@@ -439,7 +439,7 @@ def test_qualified_subset_rules():
 
 
 def test_false_acceptance_and_usage_sources_stay_separate():
-    from agentfailbench.experiments.metrics import _group_metrics
+    from multiagentfailbench.experiments.metrics import _group_metrics
 
     u_srv = UsageTotals(server_reported_input=10, server_reported_output=5, server_reported_calls=1)
     u_est = UsageTotals(estimated_input=7, estimated_output=3, estimated_calls=1)

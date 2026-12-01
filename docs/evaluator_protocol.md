@@ -2,7 +2,7 @@
 
 All evaluators share these rules:
 - They are independent of the workflow and run only after termination, on the workflow's `final_answer` field.
-- They read hidden `Reference`s through `ReferenceStore`. Only `agentfailbench.evaluators` may do that, and the AST test `tests/research/test_isolation.py` enforces it.
+- They read hidden `Reference`s through `ReferenceStore`. Only `multiagentfailbench.evaluators` may do that, and the AST test `tests/research/test_isolation.py` enforces it.
 - A missing final answer is a failure with `status = no_final_answer`.
 - Infrastructure problems are raised, never scored. An unparseable reference raises `ValueError`, and an unavailable sandbox raises `SandboxUnavailable`.
 
@@ -66,7 +66,7 @@ prompt + completion + "\n\n" + test + "\n\ncheck(" + entry_point + ")\n"
 - `success` is true only for `passed`.
 
 **Validation:**
-- `agentfailbench evaluators validate-humaneval` wrote its report to `results/tables/humaneval_reference_validation.json`.
+- `multiagentfailbench evaluators validate-humaneval` wrote its report to `results/tables/humaneval_reference_validation.json`.
 - **Positive control:** canonical solutions pass for **164/164** tasks.
 - **Negative control:** a `pass` stub passes **0/164** (159 `failed`, 5 `runtime_error`).
 - 14 sandbox and evaluator tests in `tests/integration/test_sandbox.py`.

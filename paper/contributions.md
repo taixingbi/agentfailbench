@@ -77,10 +77,10 @@ Make **C the primary research question**. Treat **A and B as enabling methodolog
 
 ## Title
 
-The current title, "AgentFailBench: Controlled Failure Injection for Multi-Agent LLM Systems", foregrounds the contribution that is **most** covered (MAS-FIRE uses nearly the same framing).
+The current title, "MultiAgentFailBench: Controlled Failure Injection for Multi-Agent LLM Systems", foregrounds the contribution that is **most** covered (MAS-FIRE uses nearly the same framing).
 
-Suggested alternatives (keep AgentFailBench as the artifact name):
+Suggested alternatives (keep MultiAgentFailBench as the artifact name):
 - *Recovery on a Budget: Equal-Resource Evaluation of Failure Recovery in Multi-Agent LLM Workflows*
-- *AgentFailBench: Budget-Matched Evaluation of Failure Recovery in Multi-Agent LLM Systems*
+- *MultiAgentFailBench: Budget-Matched Evaluation of Failure Recovery in Multi-Agent LLM Systems*
 
 **Do not write result claims until there is evidence.**

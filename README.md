@@ -1,4 +1,4 @@
-# AgentFailBench
+# MultiAgentFailBench
 
 Research infrastructure for studying how localized failures propagate through multi-agent LLM workflows, and how recovery performs under fixed resource budgets.
 
@@ -15,7 +15,7 @@ make validate-humaneval   # sandbox positive/negative controls
 make dry-run   # plan the smoke experiment; makes no model calls
 make smoke     # run the mock end-to-end experiment into results/raw/ (git-ignored)
 make audit     # check namespace integrity
-uv run agentfailbench doctor
+uv run multiagentfailbench doctor
 ```
 
 For a real vLLM endpoint, copy `.env.example` to `.env` and export the `AFB_*_BASE_URL` variables. Never commit endpoint values.
@@ -34,4 +34,4 @@ For a real vLLM endpoint, copy `.env.example` to `.env` and export the `AFB_*_BA
 | `docs/mast_analysis.md` | MAST observational statistics and operator mapping |
 | `docs/p3_design.md` | Next phase: prompts, baselines B0–B3, E0 pilot |
 | `paper/contributions.md` | Candidate contributions and recommendation |
-# agentfailbench
+# multiagentfailbench

@@ -54,4 +54,4 @@
 - **Kernel boundary.** Docker shares a kernel (here, Docker Desktop's Linux VM) and is not a VM-grade boundary. gVisor/Firecracker would be stronger but were not set up (no host changes without authorization).
 - **No seccomp customization.** Docker's default seccomp profile applies.
 - **Exit 137 attribution.** Exit 137 without our timeout is attributed to the OOM killer. Other SIGKILL sources are not distinguished.
-- **Platform.** Validated on arm64 Docker Desktop. The P3 GPU host may run x86_64 Linux. Confirm that the pinned digest resolves on that platform (it was recorded on arm64; whether it is the multi-arch index digest was not verified), then re-run `pytest -m docker` and `agentfailbench evaluators validate-humaneval` on any new host before scoring.
+- **Platform.** Validated on arm64 Docker Desktop. The P3 GPU host may run x86_64 Linux. Confirm that the pinned digest resolves on that platform (it was recorded on arm64; whether it is the multi-arch index digest was not verified), then re-run `pytest -m docker` and `multiagentfailbench evaluators validate-humaneval` on any new host before scoring.

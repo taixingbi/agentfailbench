@@ -2,9 +2,9 @@ import httpx
 import pytest
 import respx
 
-from agentfailbench.models.client import ChatMessage, SamplingConfig
-from agentfailbench.models.errors import ModelError
-from agentfailbench.models.openai_compat import OpenAICompatClient
+from multiagentfailbench.models.client import ChatMessage, SamplingConfig
+from multiagentfailbench.models.errors import ModelError
+from multiagentfailbench.models.openai_compat import OpenAICompatClient
 
 BASE = "http://vllm.test/v1"
 URL = BASE + "/chat/completions"

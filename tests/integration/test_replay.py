@@ -1,7 +1,7 @@
 """Counterfactual replay hook: identity replay reproduces downstream; a transform changes it."""
 
-from agentfailbench.schemas import PlanContent
-from agentfailbench.tracing.reader import read_trace
+from multiagentfailbench.schemas import PlanContent
+from multiagentfailbench.tracing.reader import read_trace
 
 from ..conftest import chain, make_ctx
 

@@ -1,8 +1,8 @@
 import pytest
 
-from agentfailbench.models.mock_client import MockClient, MockFailure, MockScript
-from agentfailbench.orchestration.termination import Limits
-from agentfailbench.tracing.reader import Trace, read_trace
+from multiagentfailbench.models.mock_client import MockClient, MockFailure, MockScript
+from multiagentfailbench.orchestration.termination import Limits
+from multiagentfailbench.tracing.reader import Trace, read_trace
 
 from ..conftest import chain, make_ctx
 

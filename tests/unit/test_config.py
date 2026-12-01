@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from agentfailbench.config import ConfigError, load_experiment, load_model_config
+from multiagentfailbench.config import ConfigError, load_experiment, load_model_config
 
 from ..conftest import SMOKE_CONFIG
 

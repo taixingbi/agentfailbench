@@ -5,13 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from agentfailbench.agents.base import default_agents
-from agentfailbench.models.client import SamplingConfig
-from agentfailbench.models.mock_client import MockClient, MockScript
-from agentfailbench.orchestration.chain import ChainWorkflow, RunContext
-from agentfailbench.orchestration.termination import Limits
-from agentfailbench.schemas.task import Task
-from agentfailbench.tracing.writer import TraceRecorder
+from multiagentfailbench.agents.base import default_agents
+from multiagentfailbench.models.client import SamplingConfig
+from multiagentfailbench.models.mock_client import MockClient, MockScript
+from multiagentfailbench.orchestration.chain import ChainWorkflow, RunContext
+from multiagentfailbench.orchestration.termination import Limits
+from multiagentfailbench.schemas.task import Task
+from multiagentfailbench.tracing.writer import TraceRecorder
 
 REPO = Path(__file__).resolve().parents[1]
 SMOKE_CONFIG = REPO / "configs/experiments/smoke.yaml"

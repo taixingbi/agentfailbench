@@ -174,3 +174,8 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 ### D-033 · 2026-12-01 · LLM-as-a-Verifier recorded for later evaluation; E0 unchanged — ACCEPTED (G06)
 - At the user's request, "LLM-as-a-Verifier" (arXiv:2607.05391v2) is recorded as a potentially relevant reference for later adaptive verification and continuous verifier scoring. It has **not** been read or verified here. Its relevance is to be assessed before P6 (literature re-run).
 - The E0 protocol (binary verifier decision, B3 as pre-registered) is not modified.
+
+### D-034 · 2026-12-01 · Project renamed to MultiAgentFailBench — ACCEPTED (user request, before G07-B02)
+- Display name `AgentFailBench` → `MultiAgentFailBench`; Python package `src/agentfailbench` → `src/multiagentfailbench`; distribution and CLI command `agentfailbench` → `multiagentfailbench`.
+- Unchanged: the `AFB_*` environment variables, the git remote, the local folder name, the append-only `docs/block_tracking.jsonl` (historical command lines stay as they were run), and the recorded working-directory path in `docs/progress.md`.
+- Config hashes do not depend on the package name. All seven existing namespaces resolve to the same hash after the rename (smoke `4a8be566086c`, smoke_p3 `70c6016d6e1f`, e0_pilot draft `e6bd5e9047fa`, `ca43eb36748c`, `2493fda3c758`, `8a3ea0f24ceb`, `8fc1c1bb0262`), and `audit` passes on p3_smoke_real and smoke_p3. Traces written before the rename record `agentfailbench` in their environment metadata; this is expected and is not an integrity issue.

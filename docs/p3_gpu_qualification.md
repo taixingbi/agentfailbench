@@ -1,7 +1,7 @@
 # P3 GPU qualification report (G00–G06)
 
 Status: **G00–G06 PASS. G07 NOT STARTED. Gate G3 PENDING.**
-Date: 2026-12-01 (UTC). Authorization: "AgentFailBench — GPU Qualification and G01–G06 Authorization" (user, 2026-12-01).
+Date: 2026-12-01 (UTC). Authorization: "MultiAgentFailBench — GPU Qualification and G01–G06 Authorization" (user, 2026-12-01).
 Host: gpu-node-1 only, reached over the dedicated wired network. gpu-node-2 was not touched. The endpoint URL lives only in `AFB_QWEN_BASE_URL` and appears in no file. No `.env` was created, because the CLI reads the variable from the shell.
 
 Nothing on the GPU host was changed: no restart, no config change, no prefix-cache reset, no sudo, no download, no install. Host-side actions were read-only SSH commands and HTTP GETs (`/v1/models`, `/version`, `/metrics`, `/server_info`, `/openapi.json`), plus `/tokenize` for the context measurements. Main-candidate tasks were never used, and held-out pilot tasks were used only for prompt token counts (no generation, no outcomes).

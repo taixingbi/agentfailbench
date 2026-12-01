@@ -5,17 +5,17 @@ from pathlib import Path
 
 import pytest
 
-from agentfailbench.agents.base import default_agents
-from agentfailbench.datasets.prepare import (
+from multiagentfailbench.agents.base import default_agents
+from multiagentfailbench.datasets.prepare import (
     CONTROLLED,
     build_split,
     normalize,
     sample,
 )
-from agentfailbench.datasets.sources import load_source, verify_raw
-from agentfailbench.evaluators.math import numeric_exact_match
-from agentfailbench.evaluators.qa import hotpot_answer_em_f1
-from agentfailbench.schemas import Reference, Task
+from multiagentfailbench.datasets.sources import load_source, verify_raw
+from multiagentfailbench.evaluators.math import numeric_exact_match
+from multiagentfailbench.evaluators.qa import hotpot_answer_em_f1
+from multiagentfailbench.schemas import Reference, Task
 
 
 def _have_data() -> bool:

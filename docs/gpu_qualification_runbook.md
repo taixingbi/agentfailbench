@@ -72,7 +72,7 @@ Each probe is one or two short requests (`max_tokens` ≤ 64), sent to the endpo
 
 | Probe | Request | Pass criterion |
 |---|---|---|
-| P1 reachability | `uv run agentfailbench doctor --probe` | `served_models` contains the configured `model_id` |
+| P1 reachability | `uv run multiagentfailbench doctor --probe` | `served_models` contains the configured `model_id` |
 | P2 model identity | `GET /v1/models` | id and `max_model_len` match §1 |
 | P3 seed | the same prompt twice at temperature 0.7, same `seed`, then once with another seed | identical text for the same seed. If it differs, record "seed not deterministic" (it affects the replay noise floor, D-025, but does not block) |
 | P4 structured output | one request with `response_format` = `AgentSpec.response_format()` for the verifier | HTTP 200 and a schema-valid JSON body means `server_json_schema` is available. A 4xx means it is unavailable, and `strict_json` is the only policy |

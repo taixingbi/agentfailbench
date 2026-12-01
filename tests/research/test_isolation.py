@@ -5,15 +5,15 @@ from pathlib import Path
 
 import yaml
 
-from agentfailbench.config import load_experiment
-from agentfailbench.experiments import runner
-from agentfailbench.models.mock_client import MockClient
-from agentfailbench.schemas import PlanContent
-from agentfailbench.tracing.reader import read_trace
+from multiagentfailbench.config import load_experiment
+from multiagentfailbench.experiments import runner
+from multiagentfailbench.models.mock_client import MockClient
+from multiagentfailbench.schemas import PlanContent
+from multiagentfailbench.tracing.reader import read_trace
 
 from ..conftest import CANARIES, REPO, SMOKE_CONFIG, chain, make_ctx
 
-PKG = REPO / "src/agentfailbench"
+PKG = REPO / "src/multiagentfailbench"
 AGENT_SIDE = ("agents", "orchestration", "models", "schemas", "tracing")
 FORBIDDEN_FOR_AGENT_SIDE = ("evaluators", "experiments", "datasets", "observational")
 
@@ -30,7 +30,7 @@ def test_agent_side_code_never_imports_evaluators():
                     mods = [node.module]
                 for m in mods:
                     for bad in FORBIDDEN_FOR_AGENT_SIDE:
-                        assert f"agentfailbench.{bad}" not in m, f"{py} imports {m}"
+                        assert f"multiagentfailbench.{bad}" not in m, f"{py} imports {m}"
 
 
 async def test_no_reference_data_reaches_any_model_request(tmp_path, monkeypatch):

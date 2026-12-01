@@ -7,7 +7,7 @@ from typing import get_args
 
 import pytest
 
-from agentfailbench.agents.base import (
+from multiagentfailbench.agents.base import (
     _OUTPUT_MODELS,
     ANSWER_FORMAT_SLOT,
     OUTPUT_KEY_ORDER,
@@ -16,12 +16,12 @@ from agentfailbench.agents.base import (
     ParseFailure,
     default_agents,
 )
-from agentfailbench.canonical import canonical_json, sha256_hex
-from agentfailbench.schemas.message import Message, PlanContent
-from agentfailbench.schemas.task import Domain, Task
+from multiagentfailbench.canonical import canonical_json, sha256_hex
+from multiagentfailbench.schemas.message import Message, PlanContent
+from multiagentfailbench.schemas.task import Domain, Task
 
 V1 = "v1-draft.1"
-PROMPTS_DIR = Path("src/agentfailbench/agents/prompts")
+PROMPTS_DIR = Path("src/multiagentfailbench/agents/prompts")
 V1_SPECS = list(PROMPT_SETS[V1].specs.items())
 DOMAINS = get_args(Domain)
 

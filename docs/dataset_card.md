@@ -1,4 +1,4 @@
-# Dataset Card — AgentFailBench task sets (P2)
+# Dataset Card — MultiAgentFailBench task sets (P2)
 
 Status: **pilot = development set; main = CANDIDATE.** The main research manifest is frozen in P6. Nothing here was selected using model outputs.
 
@@ -16,7 +16,7 @@ Status: **pilot = development set; main = CANDIDATE.** The main research manifes
 
 ## Provenance
 
-Pinned in `configs/datasets/*.yaml` and verified by `agentfailbench datasets verify`. Downloaded 2026-11-28T02:24:12Z.
+Pinned in `configs/datasets/*.yaml` and verified by `multiagentfailbench datasets verify`. Downloaded 2026-11-28T02:24:12Z.
 
 | Dataset | Source (pinned) | Revision | Raw file sha256 | License |
 |---|---|---|---|---|

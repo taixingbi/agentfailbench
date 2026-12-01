@@ -1,11 +1,11 @@
 import pytest
 
-from agentfailbench.agents.base import ParseFailure, default_agents
-from agentfailbench.models.client import ChatMessage, make_request_id, parse_request_id
-from agentfailbench.models.errors import ModelError
-from agentfailbench.models.mock_client import MockClient, MockFailure, MockScript
-from agentfailbench.orchestration.termination import BudgetTracker, Limits, Terminate
-from agentfailbench.schemas import CandidateContent, Message, PlanContent
+from multiagentfailbench.agents.base import ParseFailure, default_agents
+from multiagentfailbench.models.client import ChatMessage, make_request_id, parse_request_id
+from multiagentfailbench.models.errors import ModelError
+from multiagentfailbench.models.mock_client import MockClient, MockFailure, MockScript
+from multiagentfailbench.orchestration.termination import BudgetTracker, Limits, Terminate
+from multiagentfailbench.schemas import CandidateContent, Message, PlanContent
 
 MSGS = [ChatMessage(role="user", content="x")]
 

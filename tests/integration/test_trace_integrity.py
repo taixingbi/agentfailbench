@@ -5,11 +5,11 @@ import json
 import pytest
 import yaml
 
-from agentfailbench.canonical import content_hash
-from agentfailbench.config import load_experiment
-from agentfailbench.experiments.audit import audit_namespace
-from agentfailbench.experiments.runner import load_status, run_experiment
-from agentfailbench.tracing.reader import TraceIntegrityError, read_trace
+from multiagentfailbench.canonical import content_hash
+from multiagentfailbench.config import load_experiment
+from multiagentfailbench.experiments.audit import audit_namespace
+from multiagentfailbench.experiments.runner import load_status, run_experiment
+from multiagentfailbench.tracing.reader import TraceIntegrityError, read_trace
 
 from ..conftest import SMOKE_CONFIG, chain, make_ctx
 

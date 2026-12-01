@@ -19,7 +19,7 @@ Verification tags are the same as in `literature_review.md`: [FT] full text, [PF
 | Hallucination Snowball [ABS] | Finance | FinanceBench | 4-agent chain | Injected hallucination | Stage 1 output |
 | Self-Healing Orchestrator [PFT] | Tool use | **Synthetic**, 100 tasks | **Single** orchestrator | Controlled: 7 tool/runtime fault classes | Tool output |
 | ReplayRCA [ABS] | Back-office ops | OpsWorld (synthetic env) | Single agent | Calibrated systematic failures | Action substitution |
-| **AgentFailBench (proposed)** | Math, code, supplied-context QA | Public: GSM8K, HumanEval, HotpotQA | Chain → star/graph | Controlled F1–F2 (core), F3–F5 extensions, placebo | Typed inter-agent message fields (L1, L2); tool; control flow |
+| **MultiAgentFailBench (proposed)** | Math, code, supplied-context QA | Public: GSM8K, HumanEval, HotpotQA | Chain → star/graph | Controlled F1–F2 (core), F3–F5 extensions, placebo | Typed inter-agent message fields (L1, L2); tool; control flow |
 
 ## Table 2: Methodology
 
@@ -37,7 +37,7 @@ Verification tags are the same as in `literature_review.md`: [FT] full text, [PF
 | Snowball | — | **Per-stage** Markov | Verification gates | Gate placement (not measured cost) | End-of-pipeline check | — | — |
 | Self-Healing | n/a (synthetic) | Task success | Retry, replan, self-heal, etc. | Attempts/latency/cost/depth; **proxy cost, simulated latency** | Retry, replan, ReAct-style; **matched attempts** | **No CIs** (summary) | Code, MIT |
 | ReplayRCA | **Paired placebo** | Continuation success | One corrective action | One intervention | 13 models | p-values | — |
-| **AgentFailBench (proposed)** | **Structural + semantic + manual audit; placebo** | Final + **fault-signature propagation** + clean-replay noise floor | R0–R4 + risk-based | **Hard call / output-token / latency budgets, measured on vLLM** | B0–B3 incl. **matched-budget single agent**; equal-budget policies; oracle bound | Task-clustered bootstrap, McNemar / mixed effects, Holm | Manifests, checksums, code |
+| **MultiAgentFailBench (proposed)** | **Structural + semantic + manual audit; placebo** | Final + **fault-signature propagation** + clean-replay noise floor | R0–R4 + risk-based | **Hard call / output-token / latency budgets, measured on vLLM** | B0–B3 incl. **matched-budget single agent**; equal-budget policies; oracle bound | Task-clustered bootstrap, McNemar / mixed effects, Holm | Manifests, checksums, code |
 
 ## Candidate gaps (plan §5.3) vs evidence
 

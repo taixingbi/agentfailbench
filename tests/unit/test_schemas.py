@@ -3,8 +3,8 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from agentfailbench.canonical import canonical_json, content_hash, derive_seed
-from agentfailbench.schemas import (
+from multiagentfailbench.canonical import canonical_json, content_hash, derive_seed
+from multiagentfailbench.schemas import (
     CandidateContent,
     FaultSpec,
     InjectionResult,

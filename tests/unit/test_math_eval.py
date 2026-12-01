@@ -2,8 +2,8 @@ from fractions import Fraction
 
 import pytest
 
-from agentfailbench.evaluators.math import numeric_exact_match, parse_numeric_answer
-from agentfailbench.schemas import Reference
+from multiagentfailbench.evaluators.math import numeric_exact_match, parse_numeric_answer
+from multiagentfailbench.schemas import Reference
 
 
 def ref(ans: str) -> Reference:

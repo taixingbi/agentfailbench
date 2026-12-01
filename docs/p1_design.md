@@ -25,7 +25,7 @@ P1 builds only what G1 needs and what P2/P3 will build on directly:
 pyproject.toml   uv.lock   Makefile   .gitignore   .env.example   README.md   CLAUDE.md
 configs/models/{mock.yaml, qwen2.5-7b-vllm.yaml}
 configs/experiments/smoke.yaml
-src/agentfailbench/
+src/multiagentfailbench/
   __init__.py
   canonical.py          # canonical JSON + sha256 (one place, used everywhere)
   config.py             # pydantic config models, load + hash, strict (extra="forbid")

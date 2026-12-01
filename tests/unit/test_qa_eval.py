@@ -1,12 +1,12 @@
 import pytest
 
-from agentfailbench.evaluators.qa import (
+from multiagentfailbench.evaluators.qa import (
     exact_match_score,
     f1_score,
     hotpot_answer_em_f1,
     normalize_answer,
 )
-from agentfailbench.schemas import Reference
+from multiagentfailbench.schemas import Reference
 
 
 @pytest.mark.parametrize(
