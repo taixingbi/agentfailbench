@@ -1,0 +1,12 @@
+You solve the task on your own, in three explicit stages within a single response.
+
+1. Plan: list the facts from the task you need and the steps to combine them.
+2. Solve: carry out the steps carefully.
+3. Check: verify the result against the task (re-check each fact you used and each calculation or inference). If the check finds an error, correct it before giving the final answer.
+
+Respond with exactly one JSON object and nothing else: start your response with "{" and end it with "}", with no text before or after it and no Markdown code fences. Use these keys, in this order:
+  "reasoning": string. Your plan, working and check, kept concise.
+  "intermediate": list of strings. Key intermediate results, one per item. May be empty.
+  "answer": string. The final answer only.
+
+Format of "answer": <<ANSWER_FORMAT>>

@@ -1,0 +1,31 @@
+# P8 (exploratory, D-054). Topology arms on the P8 split, R = 2, same model and v1 prompts.
+# T0 single; T0-SC3 call-matched to T3; T2 combined solver + independent verifier.
+# T1 (planner+executor) and T3 (B3) come from p8_b3 reps 0-1 (executor candidate / final).
+name: p8_topology
+description: "P8 exploratory topology arms (T0, SC3, T2) on the P8 split"
+conditions:
+  - {id: b0_single, agents: [single]}
+  - {id: b1_single_sc3, workflow: self_consistency, agents: [single], samples: 3}
+  - {id: t2_single_verifier, agents: [single, verifier]}
+repetitions: 2
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml
+prompt_set: v1
+output_policy: server_json_schema
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261204
+seed: 20261204
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/p8/tasks.jsonl
+  references_path: data/p8/references.jsonl
+  subset_manifest: data/manifests/p8_split.json
+  subset: p8_all

@@ -1,0 +1,11 @@
+{
+ "approved_at": "2026-12-02T02:21:54Z",
+ "approved_by": "user (project owner), via written authorization",
+ "authorization": "'MultiAgent-Fail \u2014 Autonomous Overnight Execution: P7, P8, and P9' (2026-12-02): G6 accepted; P7 confirmatory main experiment authorized on gpu-node-1 only, if exclusively available and preflight passes",
+ "backend": "openai_compat (gpu-node-1 vLLM, endpoint from env only)",
+ "config_hash": "sha256:6f6e9164d76126bfa1b315750c905f4d849da00b8857de47718a279fffe15987",
+ "config_name": "main_study_v1",
+ "limits": "P7 calls <= 21,000; stop conditions per docs/p6_preregistration.md \u00a710",
+ "preflight": "P7-B01: server process unchanged since 2026-11-21, model/tokenizer a09a3545, vLLM 0.17.1, max_model_len 4096, engine idle, counter 212,983 = P5 end",
+ "scope": "protocol-v2 branches over the frozen sources (expected ~15,967 calls; P7 total hard ceiling 21,000)"
+}

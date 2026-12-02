@@ -213,6 +213,18 @@ PROMPT_SETS: dict[str, PromptSet] = {
     "v1-draft.2": _v1_family("v1-draft.2", "unqualified"),
     # G07-B02: v1-draft.2 copied byte-for-byte; same prompt hashes (D-035).
     "v1": _v1_family("v1", "qualified"),
+    # P8 (exploratory, D-054): v1 roles unchanged (same files, same hashes) plus a strong
+    # plan-solve-check single agent. Never used by a confirmatory config.
+    "v1-p8x": PromptSet(
+        "v1-p8x",
+        "exploratory",
+        {
+            **{k: v for k, v in _v1_family("v1", "qualified").specs.items() if k != "single"},
+            "single": AgentSpec(
+                "single", "candidate", "single_strong_p8x", (), "answer_formats_v1.json"
+            ),
+        },
+    ),
 }
 _ROLES: tuple[Role, ...] = ("planner", "executor", "verifier", "single")
 

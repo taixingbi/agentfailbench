@@ -1,0 +1,18 @@
+# P8 (exploratory, D-054). Branches over p8_b3 source reps 0-1 (the 400 decision "states").
+# Recovery actions use a FRESH seed and unchanged content; measurement controls use the SOURCE seed.
+name: p8_branches
+source:
+  config: configs/experiments/p8_b3.yaml
+  config_hash: sha256:4ebc163c195ea4fa6b5af7f1cba64fed576270f3e8d8811dde4989e5a4e7e229
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1]
+base_seed: 20261206
+cells:
+  - {id: act_reverify, location: L2, transform: identity, seed_mode: fresh}
+  - {id: act_retry_executor, location: L1, transform: identity, seed_mode: fresh}
+  - {id: ctl_identity_L1, location: L1, transform: identity, seed_mode: source}
+  - {id: ctl_identity_L2, location: L2, transform: identity, seed_mode: source}
+  - {id: ctl_p0a_L1, location: L1, transform: P0a, seed_mode: source}
+  - {id: ctl_p0a_L2, location: L2, transform: P0a, seed_mode: source}
+  - {id: ctl_p0d_L1, location: L1, transform: P0d, seed_mode: source}
+  - {id: ctl_p0d_L2, location: L2, transform: P0d, seed_mode: source}

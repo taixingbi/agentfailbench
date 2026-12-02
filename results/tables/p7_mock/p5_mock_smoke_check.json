@@ -1,0 +1,31 @@
+{
+ "checks": {
+  "E1": 5859,
+  "E2": 3733,
+  "E3": 427,
+  "E4": 8219,
+  "E5": 1200,
+  "E6": 600,
+  "E7": 1
+ },
+ "failures": [],
+ "sessions": [
+  {
+   "executed": 10019,
+   "session": "20261202T023712Z",
+   "traffic": {
+    "clean": true,
+    "counter_delta": 15878,
+    "counter_end": 15878,
+    "counter_start": 0,
+    "max_running": 0.0,
+    "max_waiting": 0.0,
+    "own_calls": 15878,
+    "sample_errors": 0,
+    "samples": 4,
+    "unexplained_requests": 0
+   }
+  }
+ ],
+ "ok": true
+}

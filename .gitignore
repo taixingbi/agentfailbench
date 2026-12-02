@@ -19,6 +19,7 @@ data/raw/
 data/normalized/
 data/pilot/
 data/main/
+data/p8/
 results/raw/
 results/processed/
 *.tmp
