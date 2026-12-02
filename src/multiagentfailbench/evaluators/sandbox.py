@@ -128,10 +128,7 @@ def docker_args(cfg: SandboxConfig, name: str) -> list[str]:
     ]  # fmt: skip
 
 
-def docker_available(cfg: SandboxConfig | None = None) -> bool:
-    cfg = cfg or SandboxConfig()
-    if shutil.which(cfg.docker_bin) is None:
-        return False
+def _image_present(cfg: SandboxConfig) -> bool:
     try:
         r = subprocess.run(
             [cfg.docker_bin, "image", "inspect", cfg.image],
@@ -142,6 +139,27 @@ def docker_available(cfg: SandboxConfig | None = None) -> bool:
     except (OSError, subprocess.TimeoutExpired):
         return False
     return r.returncode == 0
+
+
+def docker_available(cfg: SandboxConfig | None = None) -> bool:
+    """True iff the pinned image is present locally AND the hardened sandbox actually runs it.
+
+    D-037: with Docker Desktop's Resource Saver, the VM is stopped after idling and
+    `docker image inspect` is answered "No such image" without waking the engine, while
+    `docker run` wakes it. A failed inspect is therefore followed by one real sandbox canary
+    (same hardened flags, `--pull never`, pinned digest), and the inspect must then succeed.
+    Nothing is ever pulled, so the requirement is never weakened.
+    """
+    cfg = cfg or SandboxConfig()
+    if shutil.which(cfg.docker_bin) is None:
+        return False
+    if _image_present(cfg):
+        return True
+    try:
+        canary = run_program("pass", cfg)
+    except SandboxUnavailable:
+        return False
+    return canary.status == "passed" and _image_present(cfg)
 
 
 def run_program(program: str, cfg: SandboxConfig | None = None) -> SandboxResult:

@@ -1,0 +1,22 @@
+# P4 development-only injection pilot (docs/p4_fault_protocol.md, frozen at P4-B02).
+# Sources: frozen E0 namespace (pinned hash), B3 runs, prompt_dev tasks, repetition 0.
+# Model / prompts / sampling / output policy / workflow are inherited unchanged from the source.
+name: p4_dev_pilot
+protocol_version: p4-fault-protocol-v1
+source:
+  config: configs/experiments/e0_pilot.yaml
+  config_hash: sha256:99487b39ef440eabb4749547578f08b6bd81d2d5cc95725b19afadbbfe96f692
+  condition: b3_planner_executor_verifier
+  repetition: 0
+tasks:
+  subset_manifest: data/manifests/pilot_prompt_dev_split.json
+  subset: prompt_dev
+grid:
+  operators: [F1, F2]
+  locations: [L1, L2]
+  severities: [S1, S2]
+  controls: [identity, P0]
+max_candidates: 25
+base_seed: 20261128
+output_root: results/raw
+calls_per_s_estimate: 2.45

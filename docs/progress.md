@@ -421,3 +421,33 @@ Active time was about 33 min against an ETA of 33–54 min, excluding the 44 min
 
 ### Next
 P4 (failure injection) needs its own authorization. Proposed blocks are in `docs/p3_g3_report.md` and in the summary to the user. Nothing from P4 has been started.
+
+## P4 COMPLETE: fault operators F1/F2 and development-only injection pilot, Gate G4 PASS
+
+Authorized 2026-12-01 ("MultiAgent-Fail — G3 Acceptance and P4 Authorization").
+- Real-model work ran on gpu-node-1 only, after the user confirmed the reservation. gpu-node-2 was not used. No server, serving or sampling changes.
+- Report: `docs/p4_g4_report.md`. Results: `docs/p4_pilot_results.md`. Protocol: `docs/p4_fault_protocol.md`. Tables: `results/tables/p4/` and `results/tables/p4_mock/`.
+- Local tag `p4-g4-pass`, **not pushed**. (The P3 commits and `p3-g3-pass` were pushed on 2026-12-01 at the user's request.)
+
+| Block | ETA | Actual (UTC) | Status | Evidence |
+|---|---:|---|---|---|
+| P4-B01 Docker discovery + regression | 5–10 min | 22:52:27–23:08:20 (15m53s wall, incl. ~10 min of idle-timer waits for the repro and the regression) | PASS | Resource Saver root cause, reproduced; probe fixed; 261 passed, 0 skipped; docker 14/14 (D-037a) |
+| P4-B02 taxonomy + protocol | 15–30 min | ≈22:54:30–22:59:00 (≈4.5 min, during a B01 wait) | PASS | `p4_fault_protocol.md` frozen; taxonomy and matrix updated (D-038) |
+| P4-B03 operators + validation | 20–40 min | ≈22:59:00–23:08:40 (≈9.7 min, overlapping B01) | PASS | `injection/`, `fault_validation.py`, `experiments/injection.py`, CLI, ~30 tests |
+| P4-B04 mock smoke + audit | 5–10 min | 23:08:51–23:10:03 (1m12s) | PASS | 145/145 branches; audit ok; E1–E5 290 checks; resume no-op |
+| P4-B05 dev real-model pilot | 15–30 min | 23:10:13–23:11:00 and 00:01:47–00:03:37 (≈2.8 min active; ~51 min waiting for the reservation answer) | PASS | 145/145, 216 calls, Δcounter 216, audit ok |
+| P4-B06 analysis + G4 report | 10–20 min | 00:03:37–00:05:32 | PASS | this section, G4 report, D-040 |
+
+- **Injection quality:**
+  - Applicable F1 33/72 and F2 40/72; 36 branches excluded by protocol (HumanEval).
+  - 125 invalid candidates rejected before execution.
+  - Executed injections 73/73 structurally and semantically valid, with manual review 73/73.
+- **Controls:** identity reproduces E0 success 36/36. The placebo changed 5/18 L1 answer texts.
+- **Behaviour (dev, diagnostic):**
+  - F2 paired: identity better 12, injected better 2, equal 26.
+  - F1: 2 / 1 / 30, not reliably measurable under full task context.
+  - F2 L2 S2 (corrupted answer): verifier revised or rejected 9/11; clean-qualified recovery 3/6.
+- **Resources:** 210,706 input / 16,367 output tokens (server_reported); 58 s of GPU wall clock.
+
+### Next
+P5 needs its own authorization. Proposed blocks are in the P4 completion summary to the user. Nothing from P5 has been started.

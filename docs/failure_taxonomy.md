@@ -1,6 +1,14 @@
-# Failure Taxonomy — P0 draft
+# Failure Taxonomy
 
-Status: **design draft**. Operators are not implemented. Severity and validity rules must be frozen in P4, before any downstream response is observed.
+Status:
+- **F1, F2 and P0 are frozen at P4-B02 (2026-12-01).** The binding definitions (units, S1/S2 per operator and location, mutation rules, semantic validators, applicability, outcome definitions) are in `docs/p4_fault_protocol.md`. Where this page and the protocol disagree, the protocol wins.
+- F3–F5, S3 and the P1 paraphrase placebo remain design drafts and are not implemented.
+
+P4 differences from the P0 draft below:
+1. HumanEval F1 (both locations) and HumanEval F2 at L2 are **excluded**: there is no independent semantic validator. HumanEval F2 at L1 is limited to sandbox-validated docstring-example outputs.
+2. P0 placebo changes whitespace **inside** string fields. Agents receive canonical JSON, so a JSON-level whitespace or key-order change would be invisible and identical to the identity control.
+3. L2 F2-S2 corrupts the candidate answer (critical dependency). L2 F1-S2 withholds the whole derivation and keeps the answer.
+4. Operators propose candidates without references. A separate evaluator-side validator accepts or rejects each one, and rejected candidates are counted as invalid mutations.
 
 ## Design principles
 1. **Separate from the agents.** Operators act on typed message payloads between agents (`Message.content`). They never act on prompts, and never act on the task or reference objects.
@@ -29,6 +37,8 @@ Status: **design draft**. Operators are not implemented. Severity and validity r
 | F5 | Premature termination | Control flow (orchestrator) | Force an early stop or a truncated message. Not a message mutation |
 
 ## Severity (operator-specific; not comparable across operators)
+
+P4 uses S1 and S2 only, with the location-specific definitions in `docs/p4_fault_protocol.md` §3. The table below is the P0 draft.
 
 | Level | F1 | F2 |
 |---|---|---|

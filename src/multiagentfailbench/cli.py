@@ -141,6 +141,56 @@ def experiment_replay(
     _echo(summary)
 
 
+def _load_injection(config: Path, backend: str | None):
+    from multiagentfailbench.experiments.injection import load_injection
+
+    if backend not in (None, "mock"):
+        raise typer.BadParameter("--backend supports only 'mock'")
+    try:
+        return load_injection(config, backend)  # type: ignore[arg-type]
+    except (ConfigError, ExperimentError, ValueError) as e:
+        typer.echo(f"INJECTION CONFIG ERROR: {e}", err=True)
+        raise typer.Exit(2) from None
+
+
+@experiment_app.command("inject")
+def experiment_inject(
+    config: Annotated[Path, typer.Option("--config", "-c", help="Injection YAML")],
+    backend: BackendOpt = None,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Plan + estimates only; no model calls")
+    ] = False,
+    limit: Annotated[int | None, typer.Option(help="Execute at most N pending branches")] = None,
+) -> None:
+    """P4 fault-injection branches over frozen source traces (docs/p4_fault_protocol.md)."""
+    from multiagentfailbench.experiments.injection import run_injection
+
+    inj, src, model = _load_injection(config, backend)
+    try:
+        summary = asyncio.run(run_injection(inj, src, model, limit=limit, dry=dry_run))
+    except ExperimentError as e:
+        typer.echo(f"INJECTION ERROR: {e}", err=True)
+        raise typer.Exit(1) from None
+    _echo(summary)
+
+
+@experiment_app.command("inject-audit")
+def experiment_inject_audit(
+    config: Annotated[Path, typer.Option("--config", "-c", help="Injection YAML")],
+    backend: BackendOpt = None,
+) -> None:
+    """Lineage, immutability, determinism and label-isolation audit of an injection namespace."""
+    from multiagentfailbench.canonical import canonical_json
+    from multiagentfailbench.experiments.injection import audit_injection
+
+    inj, src, _ = _load_injection(config, backend)
+    report = audit_injection(inj, src)
+    (inj.namespace_dir / "audit_report.json").write_text(canonical_json(report), encoding="utf-8")
+    _echo(report)
+    if not report["ok"]:
+        raise typer.Exit(1)
+
+
 @experiment_app.command("reevaluate")
 def experiment_reevaluate(config: ConfigOpt, backend: BackendOpt = None) -> None:
     """Score runs that hit an evaluator infrastructure error. Traces are never modified."""

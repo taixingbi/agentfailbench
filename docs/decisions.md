@@ -196,3 +196,51 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - Since G07, `docker_available()` (`docker image inspect <name>@<digest>`) returns False for the pinned sandbox image, although `docker images` lists it with the pinned digest and `docker run --pull never` with the same reference succeeds. It worked in G06 under the same daemon process, and the cause is undetermined. As a result, the 14 `pytest -m docker` tests are skipped (214 passed, 14 skipped).
 - Scoring does not use the probe. `validate-humaneval` passed 164/164 canonical and 0/164 stubs immediately before E0, and E0 had 0 sandbox infrastructure errors.
 - Follow-up (P4 prep, not done here): make the probe fall back to `docker run --pull never … true`, and re-run `pytest -m docker`.
+
+### D-038 · 2026-12-01 · P4 fault protocol v1 frozen (F1, F2, P0 placebo; L1/L2; S1/S2) — ACCEPTED (P4-B02)
+- Binding definitions are in `docs/p4_fault_protocol.md`, frozen before any injected branch ran. Only F1 Information Loss and F2 Factual Corruption are implemented, at L1 planner→executor and L2 executor→verifier, with operator-specific S1 and S2. F3–F5, S3 and a paraphrase placebo are not implemented.
+- Operators are reference-free and deterministic (`injection/`, guarded by the isolation test). Semantic validity is decided by an evaluator-side validator using hidden references, and the sandbox for HumanEval; no LLM judge is involved. Candidates are tried in seed order and the first valid one is used. Rejected candidates are counted as invalid mutations. Selection never depends on any downstream outcome.
+- Excluded, and never forced: HumanEval F1 at L1 and L2, and HumanEval F2 at L2. HumanEval F2 at L1 is limited to docstring-example outputs restated in the plan.
+- The placebo changes whitespace **inside** strings. Agents receive canonical JSON, so a JSON-level whitespace or key-order placebo would be identical to the identity control.
+- P4 runs in its own namespace. The E0 namespace is read-only and pinned by hash. Model, prompts, sampling, output policy, workflow and limits are inherited unchanged.
+
+### D-039 · 2026-12-01 · D-033 status: paper not available in this workspace; still unread — ACCEPTED (P4)
+- The P4 authorization asks to update D-033 "using the actual uploaded paper" (LLM-as-a-Verifier: A General-Purpose Verification Framework, arXiv:2607.05391v2). **No copy of the paper was provided** in this session or found in the workspace, so nothing was read. It was not downloaded, because no download was authorized. D-033 therefore still reads "not read; not verified", and no claim about its content is made anywhere.
+- Recorded for the pre-P6 literature re-run. Sections to review once the paper is supplied: fine-grained reward estimation; verification scaling; repeated evaluation; criteria decomposition; progress estimation; dense rewards for RL; Appendix A (limitations and future work).
+- Candidate extensions, not implemented in P4, with the E0 verifier unchanged:
+  - a non-rewriting continuous verifier (detection-only score, no answer emission);
+  - confidence-based selective verification;
+  - adaptive verification-budget allocation;
+  - failure-aware dense reward for recovery policies.
+- **Candidate E5 protocol (needs a separate protocol and authorization):** same planner/executor and sources; compare (a) the original rewriting verifier (E0 contract), (b) a detection-only verifier (accept/reject, never emits an answer), and (c) a continuous-score verifier (score in [0, 1], thresholds fixed before outcomes). Endpoints:
+  - clean verifier-induced degradation and correction rates (P4 definitions);
+  - detection of P4-validated injected faults;
+  - false acceptance and false rejection under both denominators;
+  - cost per run.
+
+### D-037a · 2026-12-01 · Docker probe false negative: root cause found and fixed — ACCEPTED (P4-B01)
+- **Root cause:** Docker Desktop **Resource Saver**. After 5 min idle, the backend stops the Linux VM (`com.docker.backend.idle … VM stopped`). While the VM is stopped, `docker image inspect` is answered "No such image" by Docker Desktop and does **not** wake the VM, whereas `docker run` does wake it.
+  - Timeline from the Docker Desktop logs: the VM ran during G06 (stopped 03:16:50 UTC) and stayed stopped until 12:31:53, when `validate-humaneval` (`docker run`) woke it. The G07-B01 test run at 12:23 therefore saw a false negative. The image, digest, platform, context and test configuration were never at fault.
+  - **Reproduced deterministically** at 23:02:55: after the VM stopped, inspect failed 3/3 and the VM stayed stopped; `docker run --pull never` succeeded; inspect then passed 2/2.
+- **Fix** (`evaluators/sandbox.py::docker_available`): if inspect fails, run one real sandbox canary through `run_program` (same hardened flags, pinned digest, `--pull never`), then require inspect to succeed. This is stricter than before (it actually executes the pinned image), never pulls, and leaves scoring unchanged. Five offline unit tests are in `tests/unit/test_sandbox_probe.py`.
+- **Regression**, run right after a Resource Saver stop (old inspect rc=1 at 23:08:06): `make test` **261 passed, 0 skipped**; `pytest -m docker` **14/14 passed**. The probe woke the VM (23:08:07).
+- The G07 direct validation evidence stands: canonical HumanEval 164/164; E0 sandbox infrastructure failures 0.
+
+### D-040 · 2026-12-02 · P4 pilot recorded as operator validation; G4 PASS — ACCEPTED (P4-B06)
+- The development-only pilot (18 `prompt_dev` sources, 145 branches, 216 calls) validates F1/F2 operators. Its effect estimates are **not** confirmatory, and the held-out and main-candidate tasks remain unused.
+- F2 faults are observable (signature in 19/40) and degrade paired outcomes (identity better 12, injected better 2, equal 26).
+- F1 under full task context is mostly neutralised by re-derivation and is **not reliably measurable** (signature 2/33). The whitespace placebo is not inert at L1 (5/18 answer-text changes, 1/18 success flips).
+- Carried to P5 as proposals only, each needing a protocol revision and authorization:
+  - a restricted-context F1 variant;
+  - a repair-outcome category in the propagation taxonomy;
+  - placebo replicates;
+  - type-constrained QA distractors;
+  - a sentence-splitter abbreviation guard;
+  - a mutation-testing validator before HumanEval F2 L2.
+- The candidate research questions from the P4 authorization are recorded for P5 planning:
+  1. distinguishing injected faults from natural errors;
+  2. downstream prevention of propagation;
+  3. verification-introduced errors;
+  4. selective, resource-constrained recovery that avoids modifying correct answers.
+
+  Direction C remains the primary direction.

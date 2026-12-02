@@ -1,4 +1,17 @@
-# Failure Injection Applicability Matrix (P2.8)
+# Failure Injection Applicability Matrix (P2.8, updated P4-B02)
+
+## P4 runtime matrix (frozen 2026-12-01; binding)
+
+Domain × operator × location, as implemented in P4. Legend: **A** = run when applicable at runtime; **A\*** = only if the plan restates a docstring example; **N** = excluded, never forced.
+
+| | F1 L1 (plan) | F1 L2 (candidate) | F2 L1 (plan) | F2 L2 (candidate) | P0 placebo L1 / L2 | Identity L1 / L2 |
+|---|---|---|---|---|---|---|
+| GSM8K | A: required quantity removed (reference annotations) | A: required value withheld | A: reference recompute changes the answer | A: S1 recompute; S2 answer scored wrong | A / A | A / A |
+| HotpotQA | A: gold title or answer removed | A: gold unit withheld | A: gold title → distractor title, or answer number | A: S1 gold unit; S2 answer scored wrong | A / A | A / A |
+| HumanEval | **N** (no required-constraint validator) | **N** (derivation not scored) | **A\*** (sandbox: canonical output ≠ corrupted literal) | **N** (needs mutation testing) | A (non-code strings) / A (reasoning only) | A / A |
+
+Runtime applicability and validity rates come from the P4-B05 pilot (`docs/p4_pilot_results.md`). The P2.8 desk analysis below is kept unchanged for the record.
+
 
 **Scope.** This is a desk investigation from dataset structure. No LLM was run.
 

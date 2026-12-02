@@ -14,7 +14,7 @@ from multiagentfailbench.tracing.reader import read_trace
 from ..conftest import CANARIES, REPO, SMOKE_CONFIG, chain, make_ctx
 
 PKG = REPO / "src/multiagentfailbench"
-AGENT_SIDE = ("agents", "orchestration", "models", "schemas", "tracing")
+AGENT_SIDE = ("agents", "orchestration", "models", "schemas", "tracing", "injection")
 FORBIDDEN_FOR_AGENT_SIDE = ("evaluators", "experiments", "datasets", "observational")
 
 
