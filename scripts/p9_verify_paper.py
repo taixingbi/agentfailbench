@@ -117,6 +117,33 @@ CLAIMS = [
     ("reached AUROC .76", ML, ("targets", "f_wrong", "logreg", "eval", "auroc"), lambda v: f"reached AUROC {v:.2f}".replace("0.", ".")),
     ("+6.0 points [2.0, 10.0] at two extra calls", P8, ("b04", "budgets", "B2", "eval", "risk_aware_logreg", "net_gain_vs_keep"),
      lambda v: f"+{pts(v['est'])} points [{pts(v['ci95'][0])}, {pts(v['ci95'][1])}] at two extra calls"),
+    # P10 additions (paper/sections/p10.md, abstract)
+    ("H1:** placebo − fault .109 [.073, .147]", "results/tables/p10/p10_replication.json", ("H1", "mistral"),
+     lambda v: f"H1:** placebo − fault {d3(v['estimate'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}]"),
+    ("H2:** placebo − fault .122 [.086, .158]", "results/tables/p10/p10_replication.json", ("H2", "mistral"),
+     lambda v: f"H2:** placebo − fault {d3(v['estimate'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}]"),
+    ("interaction:** .125 [.038, .211]", "results/tables/p10/p10_replication.json", ("S1", "mistral", "interaction_vs_identity"),
+     lambda v: f"interaction:** {d3(v['estimate'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}]"),
+    ("(difference .155 [.035, .272])", "results/tables/p10/p10_replication.json", ("S1", "qwen_minus_mistral_common_tasks"),
+     lambda v: f"(difference {d3(v['est'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}])"),
+    ("on Mistral: .037 [−.002, .076]", "results/tables/p10/replication/p10_confirmatory.json", ("primary", "H1", "sensitivity", "severity_S1"),
+     lambda v: f"on Mistral: {d3(v['estimate'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}]"),
+    ("(.177 vs .133)", "results/tables/p10/p10_replication.json", ("placebo_churn",),
+     lambda v: f"({d3(v['mistral']['estimate'])} vs {d3(v['qwen']['estimate'])})"),
+    ("| Qwen → Mistral verifier | −.320 [−.395, −.245] |", "results/tables/p10/p10_analysis.json", ("b03", "eval", "M2_qwen_mistralV", "net_verifier_effect"),
+     lambda v: f"| Qwen → Mistral verifier | {d3(v['est'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}] |"),
+    ("| Mistral → Qwen verifier | +.055 [−.005, .115] |", "results/tables/p10/p10_analysis.json", ("b03", "eval", "M3_mistral_qwenV", "net_verifier_effect"),
+     lambda v: f"| Mistral → Qwen verifier | +{d3(v['est'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}] |"),
+    ("(AUROC .890)", "results/tables/p10/p10_analysis.json", ("b03", "eval", "agreement", "m_executor", "auroc_independent_agree_for_correct"),
+     lambda v: f"(AUROC {d3(v)})"),
+    ("from −.095 [−.145, −.045] to −.010 [−.060, .040]", "results/tables/p10/p10_analysis.json", ("b04", "eval"),
+     lambda v: f"from {d3(v['b3_original']['verifier_effect']['est'])} [{d3(v['b3_original']['verifier_effect']['ci95'][0])}, {d3(v['b3_original']['verifier_effect']['ci95'][1])}] to {d3(v['b3_v']['verifier_effect']['est'])} [{d3(v['b3_v']['verifier_effect']['ci95'][0])}, {d3(v['b3_v']['verifier_effect']['ci95'][1])}]"),
+    ("from .203 to .102", "results/tables/p10/p10_analysis.json", ("b04", "eval"),
+     lambda v: f"from {d3(v['b3_original']['harmful_C_to_I']['est'])} to {d3(v['b3_v']['harmful_C_to_I']['est'])}"),
+    ("by **+.060 [.020, .100]**", "results/tables/p10/p10_analysis.json", ("b06", "policies", "eval", "B2:learned_select_exec_verifier_qwen_resample", "minus_no_verifier"),
+     lambda v: f"by **+{d3(v['est'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}]**"),
+    ("+.035 [−.025, .090]", "results/tables/p10/p10_analysis.json", ("b06", "policies", "eval", "B1:ablation_learned_select_exec_vs_qwen_resample(no verifier)", "minus_no_verifier"),
+     lambda v: f"+{d3(v['est'])} [{d3(v['ci95'][0])}, {d3(v['ci95'][1])}]"),
     ("and 46.8% when", P7, ("primary", "H1", "verifier", "F2"), None),  # S1-only figure checked below
 ]
 
@@ -144,8 +171,8 @@ def main() -> None:
                 "ok": ci == 130 and c == 278 and pts(ci / c) == "46.8" and "130 of 278" in text})
     bad = [r for r in res if not r["ok"]]
     out = {"claims": len(res), "ok": len(res) - len(bad), "failed": bad}
-    Path("results/tables/p9").mkdir(parents=True, exist_ok=True)
-    Path("results/tables/p9/paper_claim_check.json").write_text(
+    Path("results/tables/p10").mkdir(parents=True, exist_ok=True)
+    Path("results/tables/p10/paper_claim_check.json").write_text(
         json.dumps({**out, "all": res}, indent=1, ensure_ascii=False) + "\n"
     )
     print(json.dumps({"claims": out["claims"], "ok": out["ok"],

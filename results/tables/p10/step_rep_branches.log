@@ -1,0 +1,20 @@
+{
+  "namespace": "results/raw/p10_mistral_v2/73c871e99035",
+  "planned_branches": 12000,
+  "executable": 9442,
+  "already_completed": 0,
+  "executed": 9442,
+  "remaining": 0,
+  "traffic": {
+    "samples": 419,
+    "sample_errors": 0,
+    "counter_start": 3858,
+    "counter_end": 18627,
+    "counter_delta": 14769,
+    "own_calls": 14769,
+    "unexplained_requests": 0,
+    "max_running": 8.0,
+    "max_waiting": 0.0,
+    "clean": true
+  }
+}

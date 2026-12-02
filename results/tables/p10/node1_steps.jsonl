@@ -1,0 +1,15 @@
+{"node":"gpu-node-1","step":"p10_qwen_b3","start":"2026-12-02T12:40:25Z","end":"2026-12-02T12:58:14Z","rc":0}
+{"node":"gpu-node-1","step":"p10_dev_v_s1","start":"2026-12-02T12:58:14Z","end":"2026-12-02T12:59:15Z","rc":0}
+{"node":"gpu-node-1","step":"p10_dev_pe_s1","start":"2026-12-02T12:59:15Z","end":"2026-12-02T13:00:20Z","rc":0}
+{"node":"gpu-node-1","step":"p10_dev_both_s1","start":"2026-12-02T13:00:20Z","end":"2026-12-02T13:01:26Z","rc":0}
+{"node": "gpu-node-1", "step": "p10_dev_v_s2", "session": "20261202T130301Z", "own_calls": 120, "clean": true, "rc": 0, "note": "run manually (dev revision s2)"}
+{"node": "gpu-node-1", "step": "p10_dev_both_s2", "session": "20261202T130403Z", "own_calls": 120, "clean": true, "rc": 0, "note": "run manually (dev revision s2)"}
+{"node":"gpu-node-1","step":"m3_xverify","start":"2026-12-02T13:05:44Z","end":"2026-12-02T13:07:42Z","rc":0}
+{"node":"gpu-node-1","step":"p10_eval_v_frozen","start":"2026-12-02T13:07:42Z","end":"2026-12-02T13:12:34Z","rc":0}
+{"node":"gpu-node-1","step":"p10_eval_pe_frozen","start":"2026-12-02T13:12:35Z","end":"2026-12-02T13:17:25Z","rc":0}
+{"node":"gpu-node-1","step":"p10_eval_both_frozen","start":"2026-12-02T13:17:25Z","end":"2026-12-02T13:22:35Z","rc":0}
+{"node":"gpu-node-1","step":"p10_single","start":"2026-12-02T13:22:36Z","end":"2026-12-02T13:24:11Z","rc":0}
+{"node":"gpu-node-1","step":"p10_strong_single","start":"2026-12-02T13:24:12Z","end":"2026-12-02T13:25:43Z","rc":0}
+{"node":"gpu-node-1","step":"p10_single_dev","start":"2026-12-02T13:25:46Z","end":"2026-12-02T13:27:17Z","rc":0}
+{"node":"gpu-node-1","step":"pilot_actions","start":"2026-12-02T13:27:18Z","end":"2026-12-02T13:32:58Z","rc":0}
+{"node":"gpu-node-1","step":"pilot_signals","start":"2026-12-02T13:32:58Z","end":"2026-12-02T13:33:43Z","rc":0}

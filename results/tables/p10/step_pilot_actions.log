@@ -1,0 +1,17 @@
+{"namespace": "results/raw/p10_pilot_actions/9e08530dfb3b", "model": "Qwen/Qwen2.5-7B-Instruct"}
+{
+ "executed": 800,
+ "calls": 1200,
+ "traffic": {
+  "samples": 24,
+  "sample_errors": 0,
+  "counter_start": 246850,
+  "counter_end": 248050,
+  "counter_delta": 1200,
+  "own_calls": 1200,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": true
+ }
+}

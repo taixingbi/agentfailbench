@@ -1,0 +1,10 @@
+{"node":"gpu-node-2","step":"m1_b3","start":"2026-12-02T12:39:08Z","end":"2026-12-02T12:52:10Z","rc":0}
+{"node":"gpu-node-2","step":"m_single","start":"2026-12-02T12:52:10Z","end":"2026-12-02T12:56:20Z","rc":0}
+{"node":"gpu-node-2","step":"m2_xverify","start":"2026-12-02T12:56:21Z","end":"2026-12-02T12:59:12Z","rc":0}
+{"node":"gpu-node-2","step":"rep_sources","start":"2026-12-02T12:59:12Z","end":"2026-12-02T13:18:54Z","rc":0}
+{"node":"gpu-node-2","step":"rep_audit_sources","start":"2026-12-02T13:18:54Z","end":"2026-12-02T13:18:55Z","rc":0}
+{"node":"gpu-node-2","step":"rep_dry","start":"2026-12-02T13:18:56Z","end":"2026-12-02T13:19:08Z","rc":0}
+{"replication_plan_calls":14777}
+{"node":"gpu-node-2","step":"rep_branches","start":"2026-12-02T13:19:08Z","end":"2026-12-02T15:03:49Z","rc":0}
+{"node":"gpu-node-2","step":"pilot_mistral_single","start":"2026-12-02T15:03:54Z","end":"2026-12-02T15:08:08Z","rc":0}
+{"node":"gpu-node-2","step":"pilot_xverify","start":"2026-12-02T15:08:08Z","end":"2026-12-02T15:11:01Z","rc":0}

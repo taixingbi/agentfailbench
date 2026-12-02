@@ -196,6 +196,26 @@ def _v1_family(version: str, status: str) -> PromptSet:
     )
 
 
+def _p10_family(
+    rev: str, verifier: bool, planner_executor: bool, pe_rev: str | None = None
+) -> PromptSet:
+    """P10-B04 2x2 (D-058): strengthened verifier and/or planner+executor; other roles are the
+    unchanged v1 files (identical hashes). Revisions s1..s3 are developed on p10_dev only."""
+    v1 = _v1_family("v1", "qualified").specs
+    fmt = "answer_formats_v1.json"
+    specs = dict(v1)
+    if planner_executor:
+        pr = pe_rev or rev
+        specs["planner"] = AgentSpec("planner", "plan", f"planner_{pr}_p10")
+        specs["executor"] = AgentSpec("executor", "candidate", f"executor_{pr}_p10", ("plan",), fmt)
+    if verifier:
+        specs["verifier"] = AgentSpec(
+            "verifier", "verdict", f"verifier_{rev}_p10", ("candidate",), fmt
+        )
+    tag = "both" if verifier and planner_executor else ("v" if verifier else "pe")
+    return PromptSet(f"v1-p10{tag}-{rev}", "exploratory", specs)
+
+
 # Context-visibility protocol from master plan §8.3 (restricted variant), identical across sets.
 PROMPT_SETS: dict[str, PromptSet] = {
     "v0": PromptSet(
@@ -215,6 +235,14 @@ PROMPT_SETS: dict[str, PromptSet] = {
     "v1": _v1_family("v1", "qualified"),
     # P8 (exploratory, D-054): v1 roles unchanged (same files, same hashes) plus a strong
     # plan-solve-check single agent. Never used by a confirmatory config.
+    **{
+        f"v1-p10{tag}-{rev}": _p10_family(rev, v, pe)
+        for rev in ("s1",)
+        for tag, v, pe in (("v", True, False), ("pe", False, True), ("both", True, True))
+    },
+    # s2 (dev revision 2): verifier only; planner/executor stay at s1 (frozen after dev rev 1).
+    "v1-p10v-s2": _p10_family("s2", True, False),
+    "v1-p10both-s2": _p10_family("s2", True, True, pe_rev="s1"),
     "v1-p8x": PromptSet(
         "v1-p8x",
         "exploratory",

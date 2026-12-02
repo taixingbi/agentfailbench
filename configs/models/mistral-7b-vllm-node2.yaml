@@ -1,0 +1,32 @@
+# P10 model config (2026-12-02; D-058). gpu-node-2, started by us at the user's request with the
+# exact command of the deployment guide (taixingbi/vllm-serving-wired gpu-node-2/README.md) plus
+# HF_HUB_OFFLINE=1. Values are verified runtime settings from the server log unless marked.
+# The endpoint URL is env-only (AFB_MISTRAL_BASE_URL); it is never written here.
+name: mistral_7b_instruct_v0_3_node2
+backend: openai_compat
+model_id: mistralai/Mistral-7B-Instruct-v0.3
+model_revision: c170c708c41dac9275d15a8fff4eca08d52bab71  # HF cache refs/main (snapshot served)
+tokenizer_revision: c170c708c41dac9275d15a8fff4eca08d52bab71  # same snapshot
+precision: float16
+serving:
+  engine: vllm
+  engine_version: "0.34.0"  # differs from gpu-node-1 (0.17.1); recorded, not changed
+  engine_core: v1
+  gpu: "NVIDIA GeForce RTX 3090 24GiB"
+  gpu_count: 1
+  driver: "595.99.02"
+  torch_cuda: "2.14.0+cu130"
+  dtype: float16
+  quantization: none
+  max_model_len: 4096
+  gpu_memory_utilization: 0.85
+  tensor_parallel_size: 1
+  kv_cache_tokens: 46080
+  enable_prefix_caching: null  # engine default (not set on the command line)
+  enable_chunked_prefill: null  # engine default
+  generation_config: auto  # model generation_config.json has no sampling defaults; all four pinned per request
+  api_key_required: false
+  server_started: "2026-12-02T12:33Z"
+base_url_env: AFB_MISTRAL_BASE_URL
+request_timeout_s: 180
+transport_retries: 0

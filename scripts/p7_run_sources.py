@@ -58,7 +58,8 @@ def main() -> None:
         sys.exit("preflight failed: serving does not match the pinned model config")
     if a.preflight_only:
         return
-    out = Path("results/tables/p8" if exp.config.name.startswith("p8") else "results/tables/p7")
+    prefix = exp.config.name.split("_")[0]
+    out = Path(f"results/tables/{prefix}" if prefix in ("p8", "p10") else "results/tables/p7")
     ns = exp.namespace_dir
     before = {r.run_id for r in load_status(ns)} if (ns / "run_status.jsonl").exists() else set()
     session = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")

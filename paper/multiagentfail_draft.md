@@ -22,7 +22,7 @@ In exploratory follow-ups on a disjoint task split:
 - a risk-aware selective recovery controller achieved a small net gain (+6.0 points [2.0, 10.0] at two extra calls), mainly by declining to act, but remained below simply removing the verifier;
 - whether a recovery action would damage a correct answer was not predictable from runtime signals (AUROC ≈ 0.5).
 
-We release the protocol, frozen manifests and analysis code.
+In a cross-model replication with Mistral-7B-Instruct-v0.3, run under the same frozen protocol, both primary effects replicate (executor→verifier .109 [.073, .147]; planner→executor .122 [.086, .158]), as does the context interaction (.125). Verifier harm turned out to be prompt-specific: a stricter verifier prompt made the verifier net-neutral (−.010 [−.060, .040]) but not beneficial. A selective-recovery pilot on new tasks beat removing the verifier by +.060 [.020, .100] at two extra calls, mostly by using an independent same-model resample. We release the protocol, frozen manifests and analysis code.
 
 ## 1. Introduction
 
@@ -250,6 +250,46 @@ At matched calls, the three-role chain trailed self-consistency by 21.0 points [
 - **Predicting damage was not possible** with our features: AUROC .43–.62 across actions and models. Predicting whether the current answer is wrong reached AUROC .76.
 - **No recovery policy reached the .655 of simply omitting the verifier,** an option outside the controller's action set here.
 
+## 11b. Cross-Model Replication, Heterogeneous Verification and Prompt Robustness (P10)
+
+**Cross-model replication.** We re-ran the frozen confirmatory study with only the model replaced: Mistral-7B-Instruct-v0.3 on a second node, with the same tasks, prompts, seeds, protocol and analysis plan (9,442 branches; 14,769 calls). Both primary hypotheses replicate under the frozen decision rule (Table 7):
+- **H1:** placebo − fault .109 [.073, .147].
+- **H2:** placebo − fault .122 [.086, .158].
+- **Context-redundancy interaction:** .125 [.038, .211]. This is about half its size on Qwen (difference .155 [.035, .272]).
+
+Three descriptive patterns did **not** replicate:
+- **Location ordering.** Mistral's L1 effect is at least as large as its L2 effect. Corrupting a non-answer value at L2 has no detectable effect on Mistral: .037 [−.002, .076].
+- **Domain pattern.** Mistral's effects are larger in HotpotQA than in GSM8K.
+- **Placebo churn.** It is higher on Mistral (.177 vs .133), though still symmetric.
+
+The two nodes run different vLLM versions, which is a confound for any cross-model difference.
+
+**Heterogeneous verification** (P8 tasks; identical frozen candidates; Table 8). Verifier effects relative to no verifier:
+
+| Configuration | Verifier effect [95% CI] |
+|---|---|
+| Qwen → Qwen | −.115 [−.185, −.050] |
+| Qwen → Mistral verifier | −.320 [−.395, −.245] |
+| Mistral → Mistral | −.145 [−.215, −.080] |
+| Mistral → Qwen verifier | +.055 [−.005, .115] |
+
+Verification helped only when the checker was the stronger model, and even then the chain stayed far below the stronger model alone.
+
+Agreement must be read against the other party's reliability:
+- **Weak model checked by a strong one:** when a strong independent solver agrees with a weak model's answer, that answer is usually right (AUROC .890).
+- **Strong model checked by a weak one:** a weak solver's agreement says little (.578).
+
+Candidate-conditioned acceptance was a weaker signal than independent solving, and showed mild anchoring: 22.6% of wrong candidates were accepted, against 15.3% independently reproduced.
+
+**Prompt robustness** (Table 9). A verifier prompt that requires restating the exact question and quoting evidence before revising cut harmful revision from .203 to .102. It moved the verifier effect from −.095 [−.145, −.045] to −.010 [−.060, .040]: net-neutral, not net-positive. Strengthening the planner and executor prompts did not remove the harm (−.075). The size of verifier-induced degradation is therefore largely **prompt-specific**. No multi-role arm beat the plain single agent (.665).
+
+**Selective recovery pilot** (new tasks; Table 10; Figure 14). When executor and verifier disagree, the executor is usually right (33 vs 10 cases). Only agreement with an independent **same-model resample** discriminated which answer was right (AUROC .85). At two extra calls, a selector fitted on development tasks over {executor, verifier, resample} beat removing the verifier by **+.060 [.020, .100]**, damaging 3.1% of correct executor answers.
+- **Most of the gain comes from the resample:** a post-hoc ablation without the verifier gave +.035 [−.025, .090].
+- **At one extra call, no policy beat removing the verifier.**
+- **Generating new answers was harmful:** retry −.085, replan −.100, reverify −.045.
+
+We found no evidence of a sequential decision problem that would justify RL. The problem is single-step answer selection with a cost on gathering evidence (`docs/p10_rl_feasibility.md`).
+
 ## 12. Discussion
 
 **Placebo controls.**
@@ -263,13 +303,14 @@ At matched calls, the three-role chain trailed self-consistency by 21.0 points [
 - Information loss was masked whenever the receiver could re-derive it from the task. Fault studies that withhold context therefore measure a different, more fragile system.
 
 **Verification and recovery.**
-- For this 7B model and prompt set, verification as implemented was net harmful.
+- For both 7B models with the v1 verifier prompt, verification was net harmful. A stricter verifier prompt removed most of the harm but added no net benefit. Verification helped only when a stronger model checked a weaker one.
 - Selective recovery mostly helps by doing less.
 - The binding problem for budgeted recovery is *predicting damage*, which our runtime signals could not do. This motivates the follow-up (`docs/rl_followup_design.md`): recovery decisions that include reverting the verifier, with explicit damage penalties and broader action coverage.
 
 ## 13. Limitations
 
-- **Scope:** one model (Qwen2.5-7B-Instruct), one homogeneous three-role chain, and two short-answer domains. **Cross-model validation was blocked:** no alternative model was available without downloads.
+- **Scope:** two 7B models, one homogeneous three-role chain, and two short-answer domains. The cross-model replication (Mistral) has a serving confound: the nodes run vLLM 0.17.1 vs 0.34.0. Larger or stronger models were not tested.
+- **Prompts:** the multi-role and verifier prompts are format-qualified v1 prompts. Strengthened variants were developed on 40 dev tasks over two revisions.
 - **Code:** HumanEval was excluded from the fault matrix because there was no independent semantic validator.
 - **Fault types:** only F1 and F2 at two handoffs. F3–F5, other topologies and long-horizon tasks were not studied.
 - **Measurement:** propagation evidence is text-based (coverage .97–.98) and can miss paraphrased propagation. HotpotQA scoring uses EM.

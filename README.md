@@ -3,12 +3,12 @@
 Research infrastructure for studying how localized failures propagate through multi-agent LLM workflows, and how recovery performs under fixed resource budgets.
 
 **Status (2026-12-02):**
-- **P0–P8 complete** (Gates G1–G8 passed). P9 consolidation: see `docs/p9_final_report.md`.
+- **P0–P10 complete** (Gates G1–G10 passed). P9: `docs/p9_final_report.md`; P10: `docs/p10_g10_report.md`.
 - **Confirmatory study (P7, locally preregistered `main-study-v1`):** validated factual corruption of an inter-agent message lowers success vs a meaning-preserving placebo:
   - by .157 at executor→verifier;
   - by .070 at planner→executor (Holm-significant).
 - **Exploratory study (P8):** verifier reliability, topology, budget-constrained selective recovery, risk prediction, placebo robustness.
-- **Scope:** one model (Qwen2.5-7B-Instruct). Cross-model validation is blocked.
+- **Scope:** two 7B models (Qwen2.5-7B-Instruct; Mistral-7B-Instruct-v0.3 replication in P10). P11 (Adaptive Multi-Tier Verification) is design only.
 - See `docs/progress.md`, `PLAN.md` and `docs/p9_reproducibility.md`.
 
 ## Quickstart (offline, no GPU)

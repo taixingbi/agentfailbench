@@ -78,6 +78,9 @@ class P8BranchConfig(FrozenModel):
     base_seed: int
     output_root: Path = Path("results/raw")
     traffic_interval_s: float = Field(default=15.0, gt=0)
+    # P10 (D-058): run the downstream agents on a different model (e.g. a cross-model verifier on
+    # frozen upstream messages). Dropped from the hashed view when unset (P8 hashes unchanged).
+    execution_model: Path | None = None
 
 
 def linebreak_placebo(c: PlanContent | CandidateContent, task) -> PlanContent | CandidateContent:
@@ -118,9 +121,17 @@ def load_p8_branches(path: Path, backend_override: Literal["mock"] | None = None
     src = load_experiment(cfg.source.config, backend_override)
     if backend_override is None and src.config_hash != cfg.source.config_hash:
         raise ExperimentError(f"source hash {src.config_hash} != pinned {cfg.source.config_hash}")
-    model = load_model_config(MOCK_MODEL_CONFIG) if backend_override == "mock" else src.model
+    if backend_override == "mock":
+        model = load_model_config(MOCK_MODEL_CONFIG)
+    elif cfg.execution_model is not None:
+        model = load_model_config(cfg.execution_model)
+    else:
+        model = src.model
+    dumped = cfg.model_dump(mode="json")
+    if dumped.get("execution_model") is None:
+        dumped.pop("execution_model", None)
     resolved = {
-        "p8_branches": cfg.model_dump(mode="json"),
+        "p8_branches": dumped,
         "source_resolved": src.resolved,
         "execution_model": model.model_dump(mode="json"),
         "backend_override": backend_override,

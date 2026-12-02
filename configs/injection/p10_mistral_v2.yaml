@@ -1,0 +1,20 @@
+# P10 (D-058) cross-model replication: frozen P7 injection config (protocol v2 unchanged) over
+# the Mistral sources. Identical to configs/injection/main_study_v1.yaml except name and source.
+# Gated by a hash-bound approval record (D-049).
+name: p10_mistral_v2
+protocol_version: p5-fault-protocol-v2
+requires_execution_approval: true
+source:
+  config: configs/experiments/p10_mistral_sources.yaml
+  config_hash: sha256:654f89849c5584895e00fb0468ec2d47eac8da9630a5169e6d4a06c586f01685
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1, 2]
+domains: [math, qa]
+tasks:
+  subset_manifest: data/manifests/main_study_v1_task_subset.json
+  subset: fault_core
+max_candidates: 25
+base_seed: 20261202
+output_root: results/raw
+calls_per_s_estimate: 2.45
+traffic_interval_s: 15

@@ -1,0 +1,27 @@
+# P10-B06 pilot: Qwen v1 independent single on p10_dev (R=2) (D-058).
+name: p10_single_dev
+description: "P10-B06 pilot: Qwen v1 independent single on p10_dev (R=2)"
+conditions:
+  - {id: b0_single, agents: [single]}
+repetitions: 2
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml
+prompt_set: v1
+output_policy: server_json_schema
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261213
+seed: 20261213
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/p10/tasks.jsonl
+  references_path: data/p10/references.jsonl
+  subset_manifest: data/manifests/p10_split.json
+  subset: p10_dev

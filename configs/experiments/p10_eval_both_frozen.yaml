@@ -1,0 +1,27 @@
+# P10-B04 (D-059): FROZEN 2x2 arm 'both' = v1-p10both-s2, frozen on p10_prompt_dev before any p10_eval run.
+name: p10_eval_both_frozen
+description: "P10-B04 eval arm both: frozen prompt set v1-p10both-s2 on p10_eval (R=2); seed-matched to p10_qwen_b3"
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 2
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml
+prompt_set: v1-p10both-s2
+output_policy: server_json_schema
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261213
+seed: 20261213
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/p10/tasks.jsonl
+  references_path: data/p10/references.jsonl
+  subset_manifest: data/manifests/p10_split.json
+  subset: p10_eval

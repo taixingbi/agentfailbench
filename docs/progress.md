@@ -593,3 +593,35 @@ Authorized 2026-12-02 ("Autonomous Overnight Execution: P7, P8, and P9").
 
 ### Next
 Cross-model validation, prompt-strengthening decisions and the recovery follow-up each need a separate authorization (`docs/p9_final_report.md` §10). Nothing is pushed.
+
+## P10 COMPLETE: cross-model replication, heterogeneous verification, prompt robustness, recovery pilot — Gate G10 PASS
+
+All times are **New York (ET)**, 2026-12-02. Machine logs (`block_tracking.jsonl`) keep UTC.
+- **Report:** `docs/p10_g10_report.md`. Protocol: `docs/p10_protocol.md`. Local tag `p10-g10-pass`, **not pushed**.
+- **GPU:** gpu-node-1 (Qwen) and gpu-node-2 (Mistral; server started with user approval), 7:30–10:11 AM.
+- **CPU-only completion:** 5:23–about 5:35 PM, under the user's window extension. There was an idle gap from 10:11 AM to 5:23 PM after a session restart.
+
+| Block | ETA | Actual (ET) | Status | Calls |
+|---|---:|---|---|---:|
+| B01 preflight + freeze | 10–20 min | 7:30–7:40 AM | PASS | 61 |
+| B02 Mistral replication | 75–150 min | 7:59–10:03 AM (GPU); 5:23:43–5:24:28 PM (finalize) | PASS | 16,569 |
+| B03 heterogeneous verification | 30–60 min | 7:39–8:10 AM | PASS | 2,400 |
+| B04 strengthened prompts 2×2 | 40–80 min | 7:40–8:26 AM (GPU); 5:24–5:26 PM | PASS | 3,400 |
+| B05 signal feasibility | 20–40 min | 8:07–8:10 AM | PASS | 0 |
+| B06 selective-recovery pilot | 30–60 min | 8:25–8:33 AM and 10:03–10:11 AM (GPU); 5:24–5:26 PM | PASS | 4,800 |
+| B07 RL feasibility | 20–40 min | 5:26:10–5:27:20 PM | PASS | 0 |
+| P11 design (design only) | — | 5:27:20–5:28:09 PM | PASS | 0 |
+| B08 analysis, paper, G10 | 30–60 min | 5:28:45 PM to the commit | PASS | 0 |
+
+**Total:** 27,230 calls (ceiling 36,000). All sessions traffic-clean.
+
+**Key results:**
+- **Replication:** H1, H2 and S1 replicate on Mistral.
+- **Verification:** harm is prompt-specific; heterogeneous verification helps only strong-checks-weak.
+- **Recovery:** +.060 [.020, .100] over no verifier at +2 calls, driven by a same-model resample.
+- **RL:** not recommended (single-step selection).
+
+**Completion:** P10 100%.
+
+### Next
+P11 (Adaptive Multi-Tier Verification) is designed but not authorized. It needs its own authorization.

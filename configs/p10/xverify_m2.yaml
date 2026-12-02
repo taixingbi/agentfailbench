@@ -1,0 +1,12 @@
+# P10-B03 M2 (D-058): Qwen planner/executor (frozen p8_b3 reps 0-1) + MISTRAL verifier. L2 replay of
+# the identical frozen Qwen candidate; source seed; only the verifier runs (1 call per state).
+name: p10_xverify_m2
+source:
+  config: configs/experiments/p8_b3.yaml
+  config_hash: sha256:4ebc163c195ea4fa6b5af7f1cba64fed576270f3e8d8811dde4989e5a4e7e229
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1]
+base_seed: 20261211
+execution_model: configs/models/mistral-7b-vllm-node2.yaml
+cells:
+  - {id: xverify, location: L2, transform: identity, seed_mode: source}

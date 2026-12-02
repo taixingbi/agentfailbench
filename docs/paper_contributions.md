@@ -33,3 +33,11 @@ Supersedes `paper/contributions.md` (P0 candidates), which is kept for history.
 - Autonomous or heterogeneous multi-agent systems.
 - Code-domain fault effects.
 - Long-horizon tasks.
+
+## P10 update (2026-12-02)
+
+See `docs/p10_novelty_update.md`. Summary of the changes:
+- **C2–C4** are now replicated across Qwen2.5-7B and Mistral-7B (frozen plan, unchanged).
+- **C5** is qualified as prompt- and pairing-dependent.
+- **Selective recovery** is partially supported: +.060 [.020, .100] over no verifier at +2 calls, driven by a same-model resample.
+- **Cross-model** is no longer blocked: two 7B families, with a serving-version confound.

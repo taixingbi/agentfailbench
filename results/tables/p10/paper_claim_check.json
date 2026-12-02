@@ -1,0 +1,673 @@
+{
+ "claims": 55,
+ "ok": 55,
+ "failed": [],
+ "all": [
+  {
+   "claim": "**15.7 points [11.2, 20.2]**",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H1",
+    "primary_fault_vs_placebo"
+   ],
+   "formatted": "**15.7 points [11.2, 20.2]**",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "**7.0 points [3.1, 10.9]**",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H2",
+    "primary_fault_vs_placebo"
+   ],
+   "formatted": "**7.0 points [3.1, 10.9]**",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(−2.3 [−6.5, 1.9])",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "secondary",
+    "S1_F1_context_interaction",
+    "injection_induced_degradation_full"
+   ],
+   "formatted": "(−2.3 [−6.5, 1.9])",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "cost 24.8 points",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "secondary",
+    "S1_F1_context_interaction",
+    "injection_induced_degradation_restricted"
+   ],
+   "formatted": "cost 24.8 points",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "26.6 [19.3, 34.1]",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "secondary",
+    "S1_F1_context_interaction",
+    "interaction_vs_identity"
+   ],
+   "formatted": "26.6 [19.3, 34.1]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| **H1** executor→verifier (L2) | **.157 [.112, .202]** | .150 [.102, .198] | −.007 [−.031, .016] | 182 | 2.0e-5 |",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H1"
+   ],
+   "formatted": "| **H1** executor→verifier (L2) | **.157 [.112, .202]** | .150 [.102, .198] | −.007 [−.031, .016] | 182 | 2.0e-5 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| **H2** planner→executor (L1) | **.070 [.031, .109]** | .067 [.022, .113] | −.007 [−.031, .018] | 164 | 6.6e-4 |",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H2"
+   ],
+   "formatted": "| **H2** planner→executor (L1) | **.070 [.031, .109]** | .067 [.022, .113] | −.007 [−.031, .018] | 164 | 6.6e-4 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| L2 | .259 | .032 |",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H1",
+    "primary_fault_vs_placebo",
+    "by_domain"
+   ],
+   "formatted": "| L2 | .259 | .032 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| L1 | .113 | .018 |",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H2",
+    "primary_fault_vs_placebo",
+    "by_domain"
+   ],
+   "formatted": "| L1 | .113 | .018 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "larger: .306 at L2 and .176 at L1",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary"
+   ],
+   "formatted": "larger: .306 at L2 and .176 at L1",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "changed correctness in 13.3% [11.5, 15.1]",
+   "source": "results/tables/p7/records/p5_analysis.json",
+   "path": [
+    "placebo",
+    "P0/all",
+    "correctness_change_rate"
+   ],
+   "formatted": "changed correctness in 13.3% [11.5, 15.1]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(1,137/4,190)",
+   "source": "results/tables/p7/records/p5_analysis.json",
+   "path": [
+    "placebo",
+    "P0/all"
+   ],
+   "formatted": "(1,137/4,190)",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(.157 vs .150; .070 vs .067)",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary"
+   ],
+   "formatted": "(.157 vs .150; .070 vs .067)",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "by .248 [.180, .315]",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "secondary",
+    "S1_F1_context_interaction",
+    "injection_induced_degradation_restricted"
+   ],
+   "formatted": "by .248 [.180, .315]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": ".000 [−.038, .040]",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "secondary",
+    "S1_F1_context_interaction",
+    "restriction_induced_degradation_clean"
+   ],
+   "formatted": ".000 [−.038, .040]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "in 448/847 branches at L2 and 411/794 at L1",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary"
+   ],
+   "formatted": "in 448/847 branches at L2 and 411/794 at L1",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "Annotation coverage is .978 and .970",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary"
+   ],
+   "formatted": "Annotation coverage is .978 and .970",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(29 and 10 branches)",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary"
+   ],
+   "formatted": "(29 and 10 branches)",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "turned 22.7% of correct candidates wrong",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H1",
+    "verifier",
+    "identity"
+   ],
+   "formatted": "turned 22.7% of correct candidates wrong",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "It repaired 21 of 213",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H1",
+    "verifier",
+    "identity",
+    "transitions"
+   ],
+   "formatted": "It repaired 21 of 213",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "damaged 22.6% [17.3, 28.1]",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b01",
+    "p8_states",
+    "all",
+    "C_to_I_rate_given_C"
+   ],
+   "formatted": "damaged 22.6% [17.3, 28.1]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "repaired 15.4% [9.2, 22.7]",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b01",
+    "p8_states",
+    "all",
+    "I_to_C_rate_given_I"
+   ],
+   "formatted": "repaired 15.4% [9.2, 22.7]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "revised 43.0% of correct candidates",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b01",
+    "p8_states",
+    "all",
+    "unnecessary_revision_flagged_among_correct"
+   ],
+   "formatted": "revised 43.0% of correct candidates",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| No verifier | **.655** | 2 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b02",
+    "eval",
+    "V0_none"
+   ],
+   "formatted": "| No verifier | **.655** | 2 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Rewriting verifier | .540 | 3 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b02",
+    "eval",
+    "V1_rewriting"
+   ],
+   "formatted": "| Rewriting verifier | .540 | 3 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| .620 | 3.24 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b02",
+    "eval",
+    "V4_selective_revision"
+   ],
+   "formatted": "| .620 | 3.24 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "AUROC .558 and .637",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b02",
+    "eval",
+    "detection"
+   ],
+   "formatted": "AUROC .558 and .637",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "ECE .321 and .345",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b02",
+    "eval",
+    "calibration"
+   ],
+   "formatted": "ECE .321 and .345",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Single agent | .725 | 1 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "b0_single"
+   ],
+   "formatted": "| Single agent | .725 | 1 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Self-consistency over three samples | .750 | 3 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "b1_single_sc3"
+   ],
+   "formatted": "| Self-consistency over three samples | .750 | 3 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Planner + executor | .655 | 2 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "t1_planner_executor"
+   ],
+   "formatted": "| Planner + executor | .655 | 2 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Single + verifier | .595 | 2 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "t2_single_verifier"
+   ],
+   "formatted": "| Single + verifier | .595 | 2 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Planner + executor + verifier | .540 | 3 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "t3_b3"
+   ],
+   "formatted": "| Planner + executor + verifier | .540 | 3 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| .650 | 1 |",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "s0_strong_single"
+   ],
+   "formatted": "| .650 | 1 |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "by 21.0 points [14.5, 28.5]",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "paired_differences",
+    "t3_b3 - b1_single_sc3"
+   ],
+   "formatted": "by 21.0 points [14.5, 28.5]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "**+6.0 points [2.0, 10.0]**",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b04",
+    "budgets",
+    "B2",
+    "eval",
+    "risk_aware_logreg",
+    "net_gain_vs_keep"
+   ],
+   "formatted": "**+6.0 points [2.0, 10.0]**",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "with 2.8% degradation",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b04",
+    "budgets",
+    "B2",
+    "eval",
+    "risk_aware_logreg",
+    "degradation_given_F_correct"
+   ],
+   "formatted": "with 2.8% degradation",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "The oracle bound** was .775",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b04",
+    "budgets",
+    "B3",
+    "eval",
+    "oracle_upper_bound",
+    "success"
+   ],
+   "formatted": "The oracle bound** was .775",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "reached AUROC .76",
+   "source": "results/tables/p8/p8_ml.json",
+   "path": [
+    "targets",
+    "f_wrong",
+    "logreg",
+    "eval",
+    "auroc"
+   ],
+   "formatted": "reached AUROC .76",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "+6.0 points [2.0, 10.0] at two extra calls",
+   "source": "results/tables/p8/p8_analysis.json",
+   "path": [
+    "b04",
+    "budgets",
+    "B2",
+    "eval",
+    "risk_aware_logreg",
+    "net_gain_vs_keep"
+   ],
+   "formatted": "+6.0 points [2.0, 10.0] at two extra calls",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "H1:** placebo − fault .109 [.073, .147]",
+   "source": "results/tables/p10/p10_replication.json",
+   "path": [
+    "H1",
+    "mistral"
+   ],
+   "formatted": "H1:** placebo − fault .109 [.073, .147]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "H2:** placebo − fault .122 [.086, .158]",
+   "source": "results/tables/p10/p10_replication.json",
+   "path": [
+    "H2",
+    "mistral"
+   ],
+   "formatted": "H2:** placebo − fault .122 [.086, .158]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "interaction:** .125 [.038, .211]",
+   "source": "results/tables/p10/p10_replication.json",
+   "path": [
+    "S1",
+    "mistral",
+    "interaction_vs_identity"
+   ],
+   "formatted": "interaction:** .125 [.038, .211]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(difference .155 [.035, .272])",
+   "source": "results/tables/p10/p10_replication.json",
+   "path": [
+    "S1",
+    "qwen_minus_mistral_common_tasks"
+   ],
+   "formatted": "(difference .155 [.035, .272])",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "on Mistral: .037 [−.002, .076]",
+   "source": "results/tables/p10/replication/p10_confirmatory.json",
+   "path": [
+    "primary",
+    "H1",
+    "sensitivity",
+    "severity_S1"
+   ],
+   "formatted": "on Mistral: .037 [−.002, .076]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(.177 vs .133)",
+   "source": "results/tables/p10/p10_replication.json",
+   "path": [
+    "placebo_churn"
+   ],
+   "formatted": "(.177 vs .133)",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Qwen → Mistral verifier | −.320 [−.395, −.245] |",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "M2_qwen_mistralV",
+    "net_verifier_effect"
+   ],
+   "formatted": "| Qwen → Mistral verifier | −.320 [−.395, −.245] |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "| Mistral → Qwen verifier | +.055 [−.005, .115] |",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "M3_mistral_qwenV",
+    "net_verifier_effect"
+   ],
+   "formatted": "| Mistral → Qwen verifier | +.055 [−.005, .115] |",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "(AUROC .890)",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b03",
+    "eval",
+    "agreement",
+    "m_executor",
+    "auroc_independent_agree_for_correct"
+   ],
+   "formatted": "(AUROC .890)",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "from −.095 [−.145, −.045] to −.010 [−.060, .040]",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b04",
+    "eval"
+   ],
+   "formatted": "from −.095 [−.145, −.045] to −.010 [−.060, .040]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "from .203 to .102",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b04",
+    "eval"
+   ],
+   "formatted": "from .203 to .102",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "by **+.060 [.020, .100]**",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b06",
+    "policies",
+    "eval",
+    "B2:learned_select_exec_verifier_qwen_resample",
+    "minus_no_verifier"
+   ],
+   "formatted": "by **+.060 [.020, .100]**",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "+.035 [−.025, .090]",
+   "source": "results/tables/p10/p10_analysis.json",
+   "path": [
+    "b06",
+    "policies",
+    "eval",
+    "B1:ablation_learned_select_exec_vs_qwen_resample(no verifier)",
+    "minus_no_verifier"
+   ],
+   "formatted": "+.035 [−.025, .090]",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "and 46.8% when",
+   "source": "results/tables/p7/p7_confirmatory.json",
+   "path": [
+    "primary",
+    "H1",
+    "verifier",
+    "F2"
+   ],
+   "formatted": "(checked separately)",
+   "present": true,
+   "ok": true
+  },
+  {
+   "claim": "and 46.8% when / 130 of 278",
+   "formatted": "130/278 = 46.8%",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "deterministic_replan": true,
+  "executable": 9442,
+  "traces": 9442,
+  "status_rows": 9442,
+  "sessions": 1,
+  "traffic_clean_sessions": 1,
+  "contexts": 14769,
+  "delivered_seen_by_receiver": 9442,
+  "label_hits": 0,
+  "reference_canary_hits": 0,
+  "lineage_ok": 9442,
+  "restricted_executor_contexts_ok": 1664,
+  "full_contexts_ok": 13105,
+  "errors": []
+}

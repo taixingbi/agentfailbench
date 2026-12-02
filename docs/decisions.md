@@ -383,3 +383,55 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - **Claims removed or qualified:** see `docs/p9_statistical_review.md` §3. In particular, the placebo did not change the conclusions, alternative verifiers did not help, and recovery damage was not predictable.
 - **Tracked records file:** `results/tables/p7/records/p5_analysis.json` (6.5 MB) stays in git. It is a derived branch-level table (no traces, references or secrets) needed to re-run the frozen analysis without raw traces. It has been tracked since the G7 commit.
 - **Fixes:** `p8_analysis.py` (P7 identity-replay agreement split by location and context) and `p9_figures.py` (deduplicated frontier labels). Both outputs were regenerated and checksummed.
+
+### D-058 · 2026-12-02 · P10 setup: gpu-node-2 Mistral server, protocol freeze, wired network — ACCEPTED (P10-B01)
+- **gpu-node-2 server:** it was not running. With the user's explicit approval, it was started using the exact command in the deployment guide (`taixingbi/vllm-serving-wired`, gpu-node-2) plus `HF_HUB_OFFLINE=1`. Nothing was downloaded or reconfigured, and the server is left running.
+- **Engine versions:** node 2 runs vLLM 0.34.0 and node 1 runs 0.17.1. This is a recorded confound for cross-model contrasts.
+- **Network:** P10 uses the dedicated wired network (RTT under 1 ms). P7–P9 had used the Wi-Fi address from the SSH config. Endpoints stay in environment variables only.
+- **Protocol:** `docs/p10_protocol.md`.
+  - The Mistral replication configs are the frozen P7 configs with only the model replaced, and they are approval-gated.
+  - New P10 split, disjoint from pilot, main and P8.
+  - Strengthened prompts in new prompt sets (`v1-p10{v,pe,both}-sN`); v1 files are unchanged.
+  - Branch-runner `execution_model` override and signals `kinds` parameter; both are hash-neutral for P8.
+  - `p_yes` handles SentencePiece "▁" tokens. Stored P8 values are unaffected.
+- **Mistral qualification:** v1 prompts plus `server_json_schema`, invalid output 1.85% (passes the frozen 5% rule).
+
+### D-059 · 2026-12-02 · P10-B04 prompts frozen on p10_prompt_dev — ACCEPTED (P10-B04)
+- **Dev set:** 40 p10_dev tasks, R = 1.
+- **Revision s1** (verifier and planner/executor): did not reduce verifier harm (C→I .25 / .30 vs .21 original).
+- **Revision s2** (verifier only): restate the exact question, revise only with quoted contradicting evidence. On dev: C→I .14 / .13; verifier effect −.025 / −.075 vs −.10 original.
+- **Frozen arms:**
+
+  | Arm | Prompt set |
+  |---|---|
+  | V | `v1-p10v-s2` |
+  | PE | `v1-p10pe-s1` |
+  | BOTH | `v1-p10both-s2` (planner/executor s1 + verifier s2) |
+
+- **Spend:** dev calls 600 (cap 600).
+- **Evaluation:** no p10_eval run happened before the freeze. Eval configs are `p10_eval_{v,pe,both}_frozen`, seed-matched to `p10_qwen_b3`.
+
+### D-060 · 2026-12-02 · Pilot design adjusted after the B05 feasibility review — ACCEPTED (P10-B05)
+- **Review data:** B05, on P8-split data (P8 dev/eval; disjoint from the P10 pilot tasks).
+- **Signals that are informative for executor-vs-verifier selection** (dev rule, CI excluding 0): only agreement with a **same-model independent resample** (Qwen single; AUROC .85–.87 for "verifier correct" among one-correct disagreements). Mistral independent solving, logprob scores and detection-only confidence did not qualify.
+- **Pilot change:**
+  - Add the Qwen independent single on `p10_dev` (`p10_single_dev`, 200 calls). The `p10_eval` resample comes from the B04 baseline `p10_single` (attributed to B04).
+  - Pilot policies are extended with resample-based selection.
+- **Unchanged pilot components:** REVERIFY, RETRY, REPLAN, Mistral independent solve, Mistral verifier, logprob scores.
+- **Pilot budget:** 4,800 ≤ 5,000. This is the sum of:
+  - B3 dev reps 0–1 and REPLAN reps 2–3: 1,800;
+  - recovery branches: 1,200;
+  - scores: 800;
+  - Mistral independent solve: 400;
+  - Mistral verifier: 400;
+  - Qwen dev resample: 200.
+- **No leakage:** the pilot is evaluated on `p10_eval`, which is disjoint from every review dataset.
+
+### D-061 · 2026-12-02 · P10 complete; G10 PASS; P11 design only — ACCEPTED (P10-B08)
+- **Mistral replication** (frozen plan unchanged): H1 .109 [.073, .147] and H2 .122 [.086, .158] replicate; S1 interaction .125 [.038, .211] replicates. Location ordering, domain pattern and L2-S1 do not replicate (descriptive).
+- **Heterogeneous verification:** helps only strong-checks-weak (+.055 [−.005, .115]). Weak-checks-strong −.32.
+- **Strengthened verifier prompt:** harm removed (−.010 [−.060, .040]) but no net benefit, so verifier harm is prompt-specific.
+- **Pilot:** selection among {executor, verifier, same-model resample} beats no verifier by +.060 [.020, .100] at +2 calls, mostly due to the resample (post-hoc ablation +.035 n.s.). Generated recovery actions are harmful. No sequential RL; constrained contextual bandit recommended.
+- **Window extension:** the remaining CPU work ran after the 8-hour window under the user's explicit extension. No model calls after 10:11 AM ET.
+- **P9 claim-check result:** accidentally overwritten by a re-run, then restored from `p9-g9-pass`. P10 checks write to `results/tables/p10/`.
+- **P11 (Adaptive Multi-Tier Verification):** design only (`docs/p11_design_adaptive_multitier_verification.md`); not implemented or executed.

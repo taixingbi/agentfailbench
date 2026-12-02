@@ -1,0 +1,11 @@
+# P10-B06 pilot (D-058): fresh-seed recovery actions over p10_qwen_b3 reps 0-1 (Qwen).
+name: p10_pilot_actions
+source:
+  config: configs/experiments/p10_qwen_b3.yaml
+  config_hash: sha256:c1fe93e88a7f02c1d7e29022131ee6715523f5e782d9298fdaf1e71018c50ee7
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1]
+base_seed: 20261214
+cells:
+  - {id: act_reverify, location: L2, transform: identity, seed_mode: fresh}
+  - {id: act_retry_executor, location: L1, transform: identity, seed_mode: fresh}

@@ -1,0 +1,27 @@
+# P10-B04 prompt development (D-058): prompt set v1-p10both-s2, 40 p10_dev tasks, R = 1.
+name: p10_dev_both_s2
+description: "P10-B04 prompt dev: v1-p10both-s2 B3 on p10_prompt_dev (R=1)"
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 1
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml
+prompt_set: v1-p10both-s2
+output_policy: server_json_schema
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261213
+seed: 20261213
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/p10/tasks.jsonl
+  references_path: data/p10/references.jsonl
+  subset_manifest: data/manifests/p10_prompt_dev.json
+  subset: prompt_dev

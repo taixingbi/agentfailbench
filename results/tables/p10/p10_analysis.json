@@ -1,0 +1,3980 @@
+{
+ "b03": {
+  "dev": {
+   "M0_qwen_qwen": {
+    "accuracy_final": {
+     "ci95": [
+      0.515,
+      0.685
+     ],
+     "est": 0.605,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.615,
+      0.77
+     ],
+     "est": 0.695,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0758,
+      0.2698
+     ],
+     "est": 0.1639,
+     "n": 61,
+     "tasks": 39
+    },
+    "decisions": {
+     "accept": 113,
+     "reject": 1,
+     "revise": 86
+    },
+    "detection_auroc_flag": 0.5645,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.1593,
+      0.367
+     ],
+     "est": 0.2566,
+     "n": 113,
+     "tasks": 74
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1333,
+      0.2766
+     ],
+     "est": 0.2014,
+     "n": 139,
+     "tasks": 78
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.3182,
+      0.6176
+     ],
+     "est": 0.4754,
+     "n": 61,
+     "tasks": 39
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.15,
+      -0.035
+     ],
+     "est": -0.09,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 111,
+     "C->I": 28,
+     "I->C": 10,
+     "I->I": 51
+    }
+   },
+   "M1_mistral_mistral": {
+    "accuracy_final": {
+     "ci95": [
+      0.15,
+      0.27
+     ],
+     "est": 0.21,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.285,
+      0.45
+     ],
+     "est": 0.365,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.0244
+     ],
+     "est": 0.0079,
+     "n": 127,
+     "tasks": 73
+    },
+    "decisions": {
+     "accept": 66,
+     "none": 4,
+     "reject": 32,
+     "revise": 98
+    },
+    "detection_auroc_flag": 0.5745,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.3846,
+      0.6716
+     ],
+     "est": 0.5303,
+     "n": 66,
+     "tasks": 45
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.3239,
+      0.5556
+     ],
+     "est": 0.4384,
+     "n": 73,
+     "tasks": 46
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.1825,
+      0.3692
+     ],
+     "est": 0.2756,
+     "n": 127,
+     "tasks": 73
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.215,
+      -0.105
+     ],
+     "est": -0.155,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 41,
+     "C->I": 32,
+     "I->C": 1,
+     "I->I": 126
+    }
+   },
+   "M2_qwen_mistralV": {
+    "accuracy_final": {
+     "ci95": [
+      0.32,
+      0.485
+     ],
+     "est": 0.4,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.615,
+      0.77
+     ],
+     "est": 0.695,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0161,
+      0.1667
+     ],
+     "est": 0.082,
+     "n": 61,
+     "tasks": 39
+    },
+    "decisions": {
+     "accept": 70,
+     "none": 1,
+     "reject": 33,
+     "revise": 96
+    },
+    "detection_auroc_flag": 0.5513,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.1216,
+      0.3662
+     ],
+     "est": 0.2429,
+     "n": 70,
+     "tasks": 49
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.3655,
+      0.5573
+     ],
+     "est": 0.4604,
+     "n": 139,
+     "tasks": 78
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.1579,
+      0.4062
+     ],
+     "est": 0.2787,
+     "n": 61,
+     "tasks": 39
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.375,
+      -0.22
+     ],
+     "est": -0.295,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 75,
+     "C->I": 64,
+     "I->C": 5,
+     "I->I": 56
+    }
+   },
+   "M3_mistral_qwenV": {
+    "accuracy_final": {
+     "ci95": [
+      0.34,
+      0.505
+     ],
+     "est": 0.425,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.285,
+      0.45
+     ],
+     "est": 0.365,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0873,
+      0.2171
+     ],
+     "est": 0.1496,
+     "n": 127,
+     "tasks": 73
+    },
+    "decisions": {
+     "accept": 85,
+     "none": 1,
+     "reject": 1,
+     "revise": 113
+    },
+    "detection_auroc_flag": 0.6723,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.3293,
+      0.5698
+     ],
+     "est": 0.4471,
+     "n": 85,
+     "tasks": 57
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.027,
+      0.1795
+     ],
+     "est": 0.0959,
+     "n": 73,
+     "tasks": 46
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.203,
+      0.3967
+     ],
+     "est": 0.2992,
+     "n": 127,
+     "tasks": 73
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      0.01,
+      0.11
+     ],
+     "est": 0.06,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 66,
+     "C->I": 7,
+     "I->C": 19,
+     "I->I": 108
+    }
+   },
+   "agreement": {
+    "m_executor": {
+     "P_correct_given_cross_accept": {
+      "ci95": [
+       0.4286,
+       0.6707
+      ],
+      "est": 0.5529,
+      "n": 85,
+      "tasks": 57
+     },
+     "P_correct_given_cross_flag": {
+      "ci95": [
+       0.1441,
+       0.3103
+      ],
+      "est": 0.2261,
+      "n": 115,
+      "tasks": 72
+     },
+     "P_correct_given_independent_agree": {
+      "ci95": [
+       0.6897,
+       0.9048
+      ],
+      "est": 0.8023,
+      "n": 86,
+      "tasks": 56
+     },
+     "P_correct_given_independent_disagree": {
+      "ci95": [
+       0.0084,
+       0.0727
+      ],
+      "est": 0.0351,
+      "n": 114,
+      "tasks": 70
+     },
+     "auroc_cross_accept_for_correct": 0.6723,
+     "auroc_independent_agree_for_correct": 0.9057,
+     "base_rate_candidate_correct": {
+      "ci95": [
+       0.285,
+       0.45
+      ],
+      "est": 0.365,
+      "n": 200,
+      "tasks": 100
+     },
+     "candidate_conditioned_accept_rate": {
+      "ci95": [
+       0.345,
+       0.51
+      ],
+      "est": 0.425,
+      "n": 200,
+      "tasks": 100
+     },
+     "independent_agreement_rate": {
+      "ci95": [
+       0.35,
+       0.51
+      ],
+      "est": 0.43,
+      "n": 200,
+      "tasks": 100
+     },
+     "wrong_cand_accepted_by_cross_verifier": {
+      "ci95": [
+       0.203,
+       0.3967
+      ],
+      "est": 0.2992,
+      "n": 127,
+      "tasks": 73
+     },
+     "wrong_cand_reproduced_by_independent_solver": {
+      "ci95": [
+       0.0606,
+       0.2109
+      ],
+      "est": 0.1339,
+      "n": 127,
+      "tasks": 73
+     }
+    },
+    "q_executor": {
+     "P_correct_given_cross_accept": {
+      "ci95": [
+       0.6338,
+       0.8769
+      ],
+      "est": 0.7571,
+      "n": 70,
+      "tasks": 49
+     },
+     "P_correct_given_cross_flag": {
+      "ci95": [
+       0.5659,
+       0.7557
+      ],
+      "est": 0.6615,
+      "n": 130,
+      "tasks": 79
+     },
+     "P_correct_given_independent_agree": {
+      "ci95": [
+       0.6471,
+       0.878
+      ],
+      "est": 0.7654,
+      "n": 81,
+      "tasks": 55
+     },
+     "P_correct_given_independent_disagree": {
+      "ci95": [
+       0.5397,
+       0.748
+      ],
+      "est": 0.6471,
+      "n": 119,
+      "tasks": 74
+     },
+     "auroc_cross_accept_for_correct": 0.5513,
+     "auroc_independent_agree_for_correct": 0.5673,
+     "base_rate_candidate_correct": {
+      "ci95": [
+       0.615,
+       0.77
+      ],
+      "est": 0.695,
+      "n": 200,
+      "tasks": 100
+     },
+     "candidate_conditioned_accept_rate": {
+      "ci95": [
+       0.28,
+       0.43
+      ],
+      "est": 0.35,
+      "n": 200,
+      "tasks": 100
+     },
+     "independent_agreement_rate": {
+      "ci95": [
+       0.325,
+       0.485
+      ],
+      "est": 0.405,
+      "n": 200,
+      "tasks": 100
+     },
+     "wrong_cand_accepted_by_cross_verifier": {
+      "ci95": [
+       0.1579,
+       0.4062
+      ],
+      "est": 0.2787,
+      "n": 61,
+      "tasks": 39
+     },
+     "wrong_cand_reproduced_by_independent_solver": {
+      "ci95": [
+       0.1746,
+       0.4576
+      ],
+      "est": 0.3115,
+      "n": 61,
+      "tasks": 39
+     }
+    }
+   },
+   "calibration_qwen_logprob_p_cand": {
+    "brier": 0.2771,
+    "ece": 0.2786,
+    "n": 200
+   },
+   "independent_single_mistral": {
+    "ci95": [
+     0.255,
+     0.415
+    ],
+    "est": 0.335,
+    "n": 200,
+    "tasks": 100
+   },
+   "independent_single_qwen": {
+    "ci95": [
+     0.63,
+     0.79
+    ],
+    "est": 0.71,
+    "n": 200,
+    "tasks": 100
+   },
+   "overhead_latency_ms_mean": {
+    "cost_ind_m": 5113.4,
+    "cost_ind_q": 3623.7,
+    "cost_m_chain": 15591.7,
+    "cost_m_qv": 2319.4,
+    "cost_q_chain": 10456.4,
+    "cost_q_mv": 3463.0
+   },
+   "overhead_tokens_mean": {
+    "cost_ind_m": 1181.4,
+    "cost_ind_q": 1045.3,
+    "cost_m_chain": 4065.3,
+    "cost_m_qv": 1249.5,
+    "cost_q_chain": 3440.9,
+    "cost_q_mv": 1335.5
+   }
+  },
+  "eval": {
+   "M0_qwen_qwen": {
+    "accuracy_final": {
+     "ci95": [
+      0.46,
+      0.625
+     ],
+     "est": 0.54,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.57,
+      0.735
+     ],
+     "est": 0.655,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0676,
+      0.2429
+     ],
+     "est": 0.1449,
+     "n": 69,
+     "tasks": 45
+    },
+    "decisions": {
+     "accept": 99,
+     "revise": 101
+    },
+    "detection_auroc_flag": 0.557,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.1881,
+      0.404
+     ],
+     "est": 0.2929,
+     "n": 99,
+     "tasks": 66
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1729,
+      0.3361
+     ],
+     "est": 0.2519,
+     "n": 131,
+     "tasks": 76
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.2899,
+      0.5507
+     ],
+     "est": 0.4203,
+     "n": 69,
+     "tasks": 45
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.185,
+      -0.05
+     ],
+     "est": -0.115,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 98,
+     "C->I": 33,
+     "I->C": 10,
+     "I->I": 59
+    }
+   },
+   "M1_mistral_mistral": {
+    "accuracy_final": {
+     "ci95": [
+      0.17,
+      0.305
+     ],
+     "est": 0.235,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.3,
+      0.465
+     ],
+     "est": 0.38,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0315,
+      0.122
+     ],
+     "est": 0.0726,
+     "n": 124,
+     "tasks": 73
+    },
+    "decisions": {
+     "accept": 57,
+     "none": 3,
+     "reject": 44,
+     "revise": 96
+    },
+    "detection_auroc_flag": 0.5673,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.3571,
+      0.6667
+     ],
+     "est": 0.5088,
+     "n": 57,
+     "tasks": 43
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.3766,
+      0.6184
+     ],
+     "est": 0.5,
+     "n": 76,
+     "tasks": 49
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.1557,
+      0.312
+     ],
+     "est": 0.2339,
+     "n": 124,
+     "tasks": 73
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.215,
+      -0.08
+     ],
+     "est": -0.145,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 38,
+     "C->I": 38,
+     "I->C": 9,
+     "I->I": 115
+    }
+   },
+   "M2_qwen_mistralV": {
+    "accuracy_final": {
+     "ci95": [
+      0.26,
+      0.415
+     ],
+     "est": 0.335,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.57,
+      0.735
+     ],
+     "est": 0.655,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.0769
+     ],
+     "est": 0.029,
+     "n": 69,
+     "tasks": 45
+    },
+    "decisions": {
+     "accept": 67,
+     "none": 1,
+     "reject": 33,
+     "revise": 99
+    },
+    "detection_auroc_flag": 0.4902,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.2154,
+      0.5
+     ],
+     "est": 0.3582,
+     "n": 67,
+     "tasks": 49
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.4074,
+      0.5956
+     ],
+     "est": 0.5038,
+     "n": 131,
+     "tasks": 76
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.2154,
+      0.4848
+     ],
+     "est": 0.3478,
+     "n": 69,
+     "tasks": 45
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.395,
+      -0.245
+     ],
+     "est": -0.32,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 65,
+     "C->I": 66,
+     "I->C": 2,
+     "I->I": 67
+    }
+   },
+   "M3_mistral_qwenV": {
+    "accuracy_final": {
+     "ci95": [
+      0.35,
+      0.515
+     ],
+     "est": 0.435,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.3,
+      0.465
+     ],
+     "est": 0.38,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.125,
+      0.2869
+     ],
+     "est": 0.2016,
+     "n": 124,
+     "tasks": 73
+    },
+    "decisions": {
+     "accept": 72,
+     "revise": 128
+    },
+    "detection_auroc_flag": 0.6766,
+    "false_acceptance_wrong_among_accepted": {
+     "ci95": [
+      0.2603,
+      0.5333
+     ],
+     "est": 0.3889,
+     "n": 72,
+     "tasks": 50
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1053,
+      0.2727
+     ],
+     "est": 0.1842,
+     "n": 76,
+     "tasks": 49
+    },
+    "miss_accepted_among_wrong": {
+     "ci95": [
+      0.1382,
+      0.3145
+     ],
+     "est": 0.2258,
+     "n": 124,
+     "tasks": 73
+    },
+    "n": 200,
+    "net_verifier_effect": {
+     "ci95": [
+      -0.005,
+      0.115
+     ],
+     "est": 0.055,
+     "n": 200,
+     "tasks": 100
+    },
+    "transitions": {
+     "C->C": 62,
+     "C->I": 14,
+     "I->C": 25,
+     "I->I": 99
+    }
+   },
+   "agreement": {
+    "m_executor": {
+     "P_correct_given_cross_accept": {
+      "ci95": [
+       0.4667,
+       0.7397
+      ],
+      "est": 0.6111,
+      "n": 72,
+      "tasks": 50
+     },
+     "P_correct_given_cross_flag": {
+      "ci95": [
+       0.175,
+       0.3333
+      ],
+      "est": 0.25,
+      "n": 128,
+      "tasks": 78
+     },
+     "P_correct_given_independent_agree": {
+      "ci95": [
+       0.6813,
+       0.8929
+      ],
+      "est": 0.7889,
+      "n": 90,
+      "tasks": 58
+     },
+     "P_correct_given_independent_disagree": {
+      "ci95": [
+       0.009,
+       0.0893
+      ],
+      "est": 0.0455,
+      "n": 110,
+      "tasks": 68
+     },
+     "auroc_cross_accept_for_correct": 0.6766,
+     "auroc_independent_agree_for_correct": 0.8905,
+     "base_rate_candidate_correct": {
+      "ci95": [
+       0.3,
+       0.465
+      ],
+      "est": 0.38,
+      "n": 200,
+      "tasks": 100
+     },
+     "candidate_conditioned_accept_rate": {
+      "ci95": [
+       0.285,
+       0.44
+      ],
+      "est": 0.36,
+      "n": 200,
+      "tasks": 100
+     },
+     "independent_agreement_rate": {
+      "ci95": [
+       0.37,
+       0.535
+      ],
+      "est": 0.45,
+      "n": 200,
+      "tasks": 100
+     },
+     "wrong_cand_accepted_by_cross_verifier": {
+      "ci95": [
+       0.1382,
+       0.3145
+      ],
+      "est": 0.2258,
+      "n": 124,
+      "tasks": 73
+     },
+     "wrong_cand_reproduced_by_independent_solver": {
+      "ci95": [
+       0.0787,
+       0.2339
+      ],
+      "est": 0.1532,
+      "n": 124,
+      "tasks": 73
+     }
+    },
+    "q_executor": {
+     "P_correct_given_cross_accept": {
+      "ci95": [
+       0.5,
+       0.7826
+      ],
+      "est": 0.6418,
+      "n": 67,
+      "tasks": 49
+     },
+     "P_correct_given_cross_flag": {
+      "ci95": [
+       0.5714,
+       0.75
+      ],
+      "est": 0.6617,
+      "n": 133,
+      "tasks": 82
+     },
+     "P_correct_given_independent_agree": {
+      "ci95": [
+       0.6163,
+       0.8367
+      ],
+      "est": 0.7312,
+      "n": 93,
+      "tasks": 60
+     },
+     "P_correct_given_independent_disagree": {
+      "ci95": [
+       0.4821,
+       0.6991
+      ],
+      "est": 0.5888,
+      "n": 107,
+      "tasks": 67
+     },
+     "auroc_cross_accept_for_correct": 0.4902,
+     "auroc_independent_agree_for_correct": 0.5784,
+     "base_rate_candidate_correct": {
+      "ci95": [
+       0.57,
+       0.735
+      ],
+      "est": 0.655,
+      "n": 200,
+      "tasks": 100
+     },
+     "candidate_conditioned_accept_rate": {
+      "ci95": [
+       0.26,
+       0.405
+      ],
+      "est": 0.335,
+      "n": 200,
+      "tasks": 100
+     },
+     "independent_agreement_rate": {
+      "ci95": [
+       0.38,
+       0.55
+      ],
+      "est": 0.465,
+      "n": 200,
+      "tasks": 100
+     },
+     "wrong_cand_accepted_by_cross_verifier": {
+      "ci95": [
+       0.2154,
+       0.4848
+      ],
+      "est": 0.3478,
+      "n": 69,
+      "tasks": 45
+     },
+     "wrong_cand_reproduced_by_independent_solver": {
+      "ci95": [
+       0.2273,
+       0.5
+      ],
+      "est": 0.3623,
+      "n": 69,
+      "tasks": 45
+     }
+    }
+   },
+   "calibration_qwen_logprob_p_cand": {
+    "brier": 0.3401,
+    "ece": 0.345,
+    "n": 200
+   },
+   "independent_single_mistral": {
+    "ci95": [
+     0.31,
+     0.485
+    ],
+    "est": 0.395,
+    "n": 200,
+    "tasks": 100
+   },
+   "independent_single_qwen": {
+    "ci95": [
+     0.64,
+     0.805
+    ],
+    "est": 0.725,
+    "n": 200,
+    "tasks": 100
+   },
+   "overhead_latency_ms_mean": {
+    "cost_ind_m": 4667.9,
+    "cost_ind_q": 3683.3,
+    "cost_m_chain": 15320.2,
+    "cost_m_qv": 2299.3,
+    "cost_q_chain": 10637.8,
+    "cost_q_mv": 3270.4
+   },
+   "overhead_tokens_mean": {
+    "cost_ind_m": 1144.8,
+    "cost_ind_q": 1025.8,
+    "cost_m_chain": 3975.1,
+    "cost_m_qv": 1215.9,
+    "cost_q_chain": 3375.8,
+    "cost_q_mv": 1308.3
+   }
+  },
+  "label": "B03 heterogeneous verification (EXPLORATORY; P8 split)"
+ },
+ "b04": {
+  "dev": {
+   "b3_both_s1": {
+    "accuracy": {
+     "ci95": [
+      0.35,
+      0.675
+     ],
+     "est": 0.525,
+     "n": 40,
+     "tasks": 40
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.6,
+      0.875
+     ],
+     "est": 0.75,
+     "n": 40,
+     "tasks": 40
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 10,
+     "tasks": 10
+    },
+    "decisions": {
+     "accept": 19,
+     "revise": 21
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1333,
+      0.4667
+     ],
+     "est": 0.3,
+     "n": 30,
+     "tasks": 30
+    },
+    "invalid_or_rejected": 0,
+    "mean_tokens": 3962.4,
+    "n": 40,
+    "verifier_effect": {
+     "ci95": [
+      -0.375,
+      -0.1
+     ],
+     "est": -0.225,
+     "n": 40,
+     "tasks": 40
+    }
+   },
+   "b3_both_s2": {
+    "accuracy": {
+     "ci95": [
+      0.525,
+      0.825
+     ],
+     "est": 0.675,
+     "n": 40,
+     "tasks": 40
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.6,
+      0.875
+     ],
+     "est": 0.75,
+     "n": 40,
+     "tasks": 40
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.3
+     ],
+     "est": 0.1,
+     "n": 10,
+     "tasks": 10
+    },
+    "decisions": {
+     "accept": 25,
+     "none": 1,
+     "revise": 14
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.0333,
+      0.2667
+     ],
+     "est": 0.1333,
+     "n": 30,
+     "tasks": 30
+    },
+    "invalid_or_rejected": 1,
+    "mean_tokens": 4074.3,
+    "n": 40,
+    "verifier_effect": {
+     "ci95": [
+      -0.2,
+      0.025
+     ],
+     "est": -0.075,
+     "n": 40,
+     "tasks": 40
+    }
+   },
+   "b3_original": {
+    "accuracy": {
+     "ci95": [
+      0.45,
+      0.75
+     ],
+     "est": 0.6,
+     "n": 40,
+     "tasks": 40
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.55,
+      0.825
+     ],
+     "est": 0.7,
+     "n": 40,
+     "tasks": 40
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.4167
+     ],
+     "est": 0.1667,
+     "n": 12,
+     "tasks": 12
+    },
+    "decisions": {
+     "accept": 20,
+     "none": 1,
+     "revise": 19
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.0714,
+      0.3929
+     ],
+     "est": 0.2143,
+     "n": 28,
+     "tasks": 28
+    },
+    "invalid_or_rejected": 1,
+    "mean_tokens": 3559.1,
+    "n": 40,
+    "verifier_effect": {
+     "ci95": [
+      -0.25,
+      0.025
+     ],
+     "est": -0.1,
+     "n": 40,
+     "tasks": 40
+    }
+   },
+   "b3_pe_s1": {
+    "accuracy": {
+     "ci95": [
+      0.45,
+      0.75
+     ],
+     "est": 0.6,
+     "n": 40,
+     "tasks": 40
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.6,
+      0.875
+     ],
+     "est": 0.75,
+     "n": 40,
+     "tasks": 40
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.3
+     ],
+     "est": 0.1,
+     "n": 10,
+     "tasks": 10
+    },
+    "decisions": {
+     "accept": 23,
+     "revise": 17
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1,
+      0.4
+     ],
+     "est": 0.2333,
+     "n": 30,
+     "tasks": 30
+    },
+    "invalid_or_rejected": 0,
+    "mean_tokens": 3786.4,
+    "n": 40,
+    "verifier_effect": {
+     "ci95": [
+      -0.3,
+      -0.025
+     ],
+     "est": -0.15,
+     "n": 40,
+     "tasks": 40
+    }
+   },
+   "b3_v_s1": {
+    "accuracy": {
+     "ci95": [
+      0.4,
+      0.7
+     ],
+     "est": 0.55,
+     "n": 40,
+     "tasks": 40
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.55,
+      0.825
+     ],
+     "est": 0.7,
+     "n": 40,
+     "tasks": 40
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.25
+     ],
+     "est": 0.0833,
+     "n": 12,
+     "tasks": 12
+    },
+    "decisions": {
+     "accept": 20,
+     "reject": 1,
+     "revise": 19
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1071,
+      0.4286
+     ],
+     "est": 0.25,
+     "n": 28,
+     "tasks": 28
+    },
+    "invalid_or_rejected": 1,
+    "mean_tokens": 3741.2,
+    "n": 40,
+    "verifier_effect": {
+     "ci95": [
+      -0.275,
+      -0.025
+     ],
+     "est": -0.15,
+     "n": 40,
+     "tasks": 40
+    }
+   },
+   "b3_v_s2": {
+    "accuracy": {
+     "ci95": [
+      0.525,
+      0.825
+     ],
+     "est": 0.675,
+     "n": 40,
+     "tasks": 40
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.55,
+      0.825
+     ],
+     "est": 0.7,
+     "n": 40,
+     "tasks": 40
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.5
+     ],
+     "est": 0.25,
+     "n": 12,
+     "tasks": 12
+    },
+    "decisions": {
+     "accept": 24,
+     "revise": 16
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.0357,
+      0.2857
+     ],
+     "est": 0.1429,
+     "n": 28,
+     "tasks": 28
+    },
+    "invalid_or_rejected": 0,
+    "mean_tokens": 3832.4,
+    "n": 40,
+    "verifier_effect": {
+     "ci95": [
+      -0.15,
+      0.1
+     ],
+     "est": -0.025,
+     "n": 40,
+     "tasks": 40
+    }
+   },
+   "paired": {
+    "b3_both_s1 - b3_original": {
+     "ci95": [
+      -0.25,
+      0.1
+     ],
+     "est": -0.075,
+     "n": 40,
+     "tasks": 40
+    },
+    "b3_both_s2 - b3_original": {
+     "ci95": [
+      -0.125,
+      0.275
+     ],
+     "est": 0.075,
+     "n": 40,
+     "tasks": 40
+    },
+    "b3_pe_s1 - b3_original": {
+     "ci95": [
+      -0.2,
+      0.2
+     ],
+     "est": 0.0,
+     "n": 40,
+     "tasks": 40
+    },
+    "b3_v_s1 - b3_original": {
+     "ci95": [
+      -0.2,
+      0.1
+     ],
+     "est": -0.05,
+     "n": 40,
+     "tasks": 40
+    },
+    "b3_v_s2 - b3_original": {
+     "ci95": [
+      -0.075,
+      0.225
+     ],
+     "est": 0.075,
+     "n": 40,
+     "tasks": 40
+    }
+   }
+  },
+  "eval": {
+   "b3_both": {
+    "accuracy": {
+     "ci95": [
+      0.515,
+      0.685
+     ],
+     "est": 0.6,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.59,
+      0.755
+     ],
+     "est": 0.675,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0294,
+      0.2034
+     ],
+     "est": 0.1077,
+     "n": 65,
+     "tasks": 41
+    },
+    "decisions": {
+     "accept": 139,
+     "revise": 61
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1022,
+      0.2308
+     ],
+     "est": 0.163,
+     "n": 135,
+     "tasks": 76
+    },
+    "invalid_or_rejected": 0,
+    "mean_tokens": 3971.4,
+    "n": 200,
+    "verifier_effect": {
+     "ci95": [
+      -0.13,
+      -0.02
+     ],
+     "est": -0.075,
+     "n": 200,
+     "tasks": 100
+    }
+   },
+   "b3_original": {
+    "accuracy": {
+     "ci95": [
+      0.465,
+      0.625
+     ],
+     "est": 0.545,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.555,
+      0.725
+     ],
+     "est": 0.64,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.039,
+      0.1692
+     ],
+     "est": 0.0972,
+     "n": 72,
+     "tasks": 44
+    },
+    "decisions": {
+     "accept": 102,
+     "reject": 2,
+     "revise": 96
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.1349,
+      0.272
+     ],
+     "est": 0.2031,
+     "n": 128,
+     "tasks": 72
+    },
+    "invalid_or_rejected": 2,
+    "mean_tokens": 3494.0,
+    "n": 200,
+    "verifier_effect": {
+     "ci95": [
+      -0.145,
+      -0.045
+     ],
+     "est": -0.095,
+     "n": 200,
+     "tasks": 100
+    }
+   },
+   "b3_pe": {
+    "accuracy": {
+     "ci95": [
+      0.505,
+      0.67
+     ],
+     "est": 0.585,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.58,
+      0.74
+     ],
+     "est": 0.66,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0,
+      0.0972
+     ],
+     "est": 0.0441,
+     "n": 68,
+     "tasks": 42
+    },
+    "decisions": {
+     "accept": 119,
+     "revise": 81
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.0758,
+      0.2015
+     ],
+     "est": 0.1364,
+     "n": 132,
+     "tasks": 74
+    },
+    "invalid_or_rejected": 0,
+    "mean_tokens": 3697.1,
+    "n": 200,
+    "verifier_effect": {
+     "ci95": [
+      -0.12,
+      -0.03
+     ],
+     "est": -0.075,
+     "n": 200,
+     "tasks": 100
+    }
+   },
+   "b3_v": {
+    "accuracy": {
+     "ci95": [
+      0.545,
+      0.715
+     ],
+     "est": 0.63,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": {
+     "ci95": [
+      0.555,
+      0.725
+     ],
+     "est": 0.64,
+     "n": 200,
+     "tasks": 100
+    },
+    "correction_I_to_C": {
+     "ci95": [
+      0.0676,
+      0.2535
+     ],
+     "est": 0.1528,
+     "n": 72,
+     "tasks": 45
+    },
+    "decisions": {
+     "accept": 130,
+     "none": 1,
+     "revise": 69
+    },
+    "harmful_C_to_I": {
+     "ci95": [
+      0.048,
+      0.1587
+     ],
+     "est": 0.1016,
+     "n": 128,
+     "tasks": 73
+    },
+    "invalid_or_rejected": 1,
+    "mean_tokens": 3770.8,
+    "n": 200,
+    "verifier_effect": {
+     "ci95": [
+      -0.06,
+      0.04
+     ],
+     "est": -0.01,
+     "n": 200,
+     "tasks": 100
+    }
+   },
+   "paired": {
+    "b3_both - b3_original": {
+     "ci95": [
+      -0.015,
+      0.125
+     ],
+     "est": 0.055,
+     "n": 200,
+     "tasks": 100
+    },
+    "b3_pe - b3_original": {
+     "ci95": [
+      -0.035,
+      0.11
+     ],
+     "est": 0.04,
+     "n": 200,
+     "tasks": 100
+    },
+    "b3_v - b3_original": {
+     "ci95": [
+      0.02,
+      0.145
+     ],
+     "est": 0.085,
+     "n": 200,
+     "tasks": 100
+    },
+    "single - b3_original": {
+     "ci95": [
+      0.04,
+      0.19
+     ],
+     "est": 0.12,
+     "n": 200,
+     "tasks": 100
+    },
+    "strong_single - b3_original": {
+     "ci95": [
+      0.0,
+      0.14
+     ],
+     "est": 0.07,
+     "n": 200,
+     "tasks": 100
+    }
+   },
+   "single": {
+    "accuracy": {
+     "ci95": [
+      0.58,
+      0.745
+     ],
+     "est": 0.665,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": null,
+    "correction_I_to_C": null,
+    "decisions": {
+     "none": 200
+    },
+    "harmful_C_to_I": null,
+    "invalid_or_rejected": 0,
+    "mean_tokens": 1070.2,
+    "n": 200,
+    "verifier_effect": null
+   },
+   "strong_single": {
+    "accuracy": {
+     "ci95": [
+      0.53,
+      0.695
+     ],
+     "est": 0.615,
+     "n": 200,
+     "tasks": 100
+    },
+    "accuracy_no_verifier": null,
+    "correction_I_to_C": null,
+    "decisions": {
+     "none": 200
+    },
+    "harmful_C_to_I": null,
+    "invalid_or_rejected": 0,
+    "mean_tokens": 1126.2,
+    "n": 200,
+    "verifier_effect": null
+   }
+  },
+  "label": "B04 strengthened prompts 2x2 (EXPLORATORY; prompts frozen on dev)"
+ },
+ "b05": {
+  "label": "B05 recovery-signal feasibility (EXPLORATORY)",
+  "mistral_verifier": {
+   "dev": {
+    "auroc_for_verifier_correct": {
+     "indep_mistral_agrees_with_verifier_minus_executor": 0.6984,
+     "indep_qwen_agrees_with_verifier_minus_executor": 0.8844,
+     "logprob_p_final_minus_p_cand": 0.6781,
+     "neg_det_confidence": 0.8047
+    },
+    "classification": {
+     "exec_correct/ver_wrong": 64,
+     "exec_wrong/ver_correct": 5,
+     "exec_wrong/ver_wrong": 36
+    },
+    "disagreement_rate": {
+     "ci95": [
+      0.445,
+      0.605
+     ],
+     "est": 0.525,
+     "n": 200,
+     "tasks": 100
+    },
+    "disagreement_states": 105,
+    "one_correct_states": 69,
+    "selection_accuracy_on_disagreement": {
+     "always_executor": {
+      "ci95": [
+       0.5047,
+       0.7059
+      ],
+      "est": 0.6095,
+      "n": 105,
+      "tasks": 69
+     },
+     "always_verifier": {
+      "ci95": [
+       0.0094,
+       0.0952
+      ],
+      "est": 0.0476,
+      "n": 105,
+      "tasks": 69
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       0.4909,
+       0.7
+      ],
+      "est": 0.6,
+      "n": 105,
+      "tasks": 69
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       0.5408,
+       0.7453
+      ],
+      "est": 0.6476,
+      "n": 105,
+      "tasks": 69
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       0.4141,
+       0.6275
+      ],
+      "est": 0.5238,
+      "n": 105,
+      "tasks": 69
+     },
+     "oracle": {
+      "ci95": [
+       0.5524,
+       0.7547
+      ],
+      "est": 0.6571,
+      "n": 105,
+      "tasks": 69
+     }
+    },
+    "selection_minus_always_executor": {
+     "always_verifier": {
+      "ci95": [
+       -0.6757,
+       -0.4352
+      ],
+      "est": -0.5619,
+      "n": 105,
+      "tasks": 69
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       -0.049,
+       0.0297
+      ],
+      "est": -0.0095,
+      "n": 105,
+      "tasks": 69
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       0.009,
+       0.0792
+      ],
+      "est": 0.0381,
+      "n": 105,
+      "tasks": 69
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       -0.1683,
+       -0.0098
+      ],
+      "est": -0.0857,
+      "n": 105,
+      "tasks": 69
+     }
+    },
+    "states": 200
+   },
+   "eval": {
+    "auroc_for_verifier_correct": {
+     "indep_mistral_agrees_with_verifier_minus_executor": 0.9773,
+     "indep_qwen_agrees_with_verifier_minus_executor": 0.9924,
+     "logprob_p_final_minus_p_cand": 0.9848,
+     "neg_det_confidence": 0.678
+    },
+    "classification": {
+     "exec_correct/ver_wrong": 66,
+     "exec_wrong/ver_correct": 2,
+     "exec_wrong/ver_wrong": 37
+    },
+    "disagreement_rate": {
+     "ci95": [
+      0.445,
+      0.605
+     ],
+     "est": 0.525,
+     "n": 200,
+     "tasks": 100
+    },
+    "disagreement_states": 105,
+    "one_correct_states": 68,
+    "selection_accuracy_on_disagreement": {
+     "always_executor": {
+      "ci95": [
+       0.5278,
+       0.7333
+      ],
+      "est": 0.6286,
+      "n": 105,
+      "tasks": 68
+     },
+     "always_verifier": {
+      "ci95": [
+       0.0,
+       0.0476
+      ],
+      "est": 0.019,
+      "n": 105,
+      "tasks": 68
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       0.5096,
+       0.7273
+      ],
+      "est": 0.619,
+      "n": 105,
+      "tasks": 68
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       0.5288,
+       0.7453
+      ],
+      "est": 0.6381,
+      "n": 105,
+      "tasks": 68
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       0.4078,
+       0.6263
+      ],
+      "est": 0.5143,
+      "n": 105,
+      "tasks": 68
+     },
+     "oracle": {
+      "ci95": [
+       0.5429,
+       0.7547
+      ],
+      "est": 0.6476,
+      "n": 105,
+      "tasks": 68
+     }
+    },
+    "selection_minus_always_executor": {
+     "always_verifier": {
+      "ci95": [
+       -0.7222,
+       -0.5
+      ],
+      "est": -0.6095,
+      "n": 105,
+      "tasks": 68
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       -0.0526,
+       0.0291
+      ],
+      "est": -0.0095,
+      "n": 105,
+      "tasks": 68
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       -0.0196,
+       0.04
+      ],
+      "est": 0.0095,
+      "n": 105,
+      "tasks": 68
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       -0.2039,
+       -0.0381
+      ],
+      "est": -0.1143,
+      "n": 105,
+      "tasks": 68
+     }
+    },
+    "states": 200
+   },
+   "informative_rules_dev": [
+    "indep_qwen_agree"
+   ]
+  },
+  "qwen_verifier": {
+   "dev": {
+    "auroc_for_verifier_correct": {
+     "indep_mistral_agrees_with_verifier_minus_executor": 0.6536,
+     "indep_qwen_agrees_with_verifier_minus_executor": 0.8714,
+     "logprob_p_final_minus_p_cand": 0.6464,
+     "neg_det_confidence": 0.7304
+    },
+    "classification": {
+     "exec_correct/ver_wrong": 28,
+     "exec_wrong/ver_correct": 10,
+     "exec_wrong/ver_wrong": 12
+    },
+    "disagreement_rate": {
+     "ci95": [
+      0.185,
+      0.315
+     ],
+     "est": 0.25,
+     "n": 200,
+     "tasks": 100
+    },
+    "disagreement_states": 50,
+    "one_correct_states": 38,
+    "selection_accuracy_on_disagreement": {
+     "always_executor": {
+      "ci95": [
+       0.4118,
+       0.6939
+      ],
+      "est": 0.56,
+      "n": 50,
+      "tasks": 40
+     },
+     "always_verifier": {
+      "ci95": [
+       0.102,
+       0.3077
+      ],
+      "est": 0.2,
+      "n": 50,
+      "tasks": 40
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       0.3774,
+       0.68
+      ],
+      "est": 0.54,
+      "n": 50,
+      "tasks": 40
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       0.5455,
+       0.8367
+      ],
+      "est": 0.7,
+      "n": 50,
+      "tasks": 40
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       0.3469,
+       0.6596
+      ],
+      "est": 0.5,
+      "n": 50,
+      "tasks": 40
+     },
+     "oracle": {
+      "ci95": [
+       0.6111,
+       0.8846
+      ],
+      "est": 0.76,
+      "n": 50,
+      "tasks": 40
+     }
+    },
+    "selection_minus_always_executor": {
+     "always_verifier": {
+      "ci95": [
+       -0.5625,
+       -0.1429
+      ],
+      "est": -0.36,
+      "n": 50,
+      "tasks": 40
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       -0.1304,
+       0.08
+      ],
+      "est": -0.02,
+      "n": 50,
+      "tasks": 40
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       0.0385,
+       0.2549
+      ],
+      "est": 0.14,
+      "n": 50,
+      "tasks": 40
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       -0.18,
+       0.0625
+      ],
+      "est": -0.06,
+      "n": 50,
+      "tasks": 40
+     }
+    },
+    "states": 200
+   },
+   "eval": {
+    "auroc_for_verifier_correct": {
+     "indep_mistral_agrees_with_verifier_minus_executor": 0.6818,
+     "indep_qwen_agrees_with_verifier_minus_executor": 0.8455,
+     "logprob_p_final_minus_p_cand": 0.6212,
+     "neg_det_confidence": 0.553
+    },
+    "classification": {
+     "exec_correct/ver_wrong": 33,
+     "exec_wrong/ver_correct": 10,
+     "exec_wrong/ver_wrong": 18
+    },
+    "disagreement_rate": {
+     "ci95": [
+      0.235,
+      0.38
+     ],
+     "est": 0.305,
+     "n": 200,
+     "tasks": 100
+    },
+    "disagreement_states": 61,
+    "one_correct_states": 43,
+    "selection_accuracy_on_disagreement": {
+     "always_executor": {
+      "ci95": [
+       0.4,
+       0.6885
+      ],
+      "est": 0.541,
+      "n": 61,
+      "tasks": 46
+     },
+     "always_verifier": {
+      "ci95": [
+       0.0678,
+       0.2712
+      ],
+      "est": 0.1639,
+      "n": 61,
+      "tasks": 46
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       0.4179,
+       0.7018
+      ],
+      "est": 0.5574,
+      "n": 61,
+      "tasks": 46
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       0.4667,
+       0.746
+      ],
+      "est": 0.6066,
+      "n": 61,
+      "tasks": 46
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       0.377,
+       0.6452
+      ],
+      "est": 0.5082,
+      "n": 61,
+      "tasks": 46
+     },
+     "oracle": {
+      "ci95": [
+       0.5789,
+       0.8361
+      ],
+      "est": 0.7049,
+      "n": 61,
+      "tasks": 46
+     }
+    },
+    "selection_minus_always_executor": {
+     "always_verifier": {
+      "ci95": [
+       -0.5893,
+       -0.1613
+      ],
+      "est": -0.377,
+      "n": 61,
+      "tasks": 46
+     },
+     "indep_mistral_agree": {
+      "ci95": [
+       -0.0333,
+       0.0806
+      ],
+      "est": 0.0164,
+      "n": 61,
+      "tasks": 46
+     },
+     "indep_qwen_agree": {
+      "ci95": [
+       -0.0312,
+       0.1724
+      ],
+      "est": 0.0656,
+      "n": 61,
+      "tasks": 46
+     },
+     "logprob_final_ge_cand": {
+      "ci95": [
+       -0.1613,
+       0.0877
+      ],
+      "est": -0.0328,
+      "n": 61,
+      "tasks": 46
+     }
+    },
+    "states": 200
+   },
+   "informative_rules_dev": [
+    "indep_qwen_agree"
+   ]
+  }
+ },
+ "b06": {
+  "best_non_oracle_chosen_on_dev": {
+   "B1": {
+    "chosen_on_dev": "B1:qwen_independent_resample_only",
+    "eval": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0597,
+       0.2
+      ],
+      "est": 0.125,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.04,
+       0.085
+      ],
+      "est": 0.025,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1806,
+       0.4167
+      ],
+      "est": 0.2917,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.58,
+       0.745
+      ],
+      "est": 0.665,
+      "n": 200,
+      "tasks": 100
+     }
+    }
+   },
+   "B2": {
+    "chosen_on_dev": "B2:learned_select_exec_verifier_qwen_resample",
+    "eval": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0075,
+       0.064
+      ],
+      "est": 0.0312,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.02,
+       0.1
+      ],
+      "est": 0.06,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1282,
+       0.3382
+      ],
+      "est": 0.2222,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.615,
+       0.785
+      ],
+      "est": 0.7,
+      "n": 200,
+      "tasks": 100
+     }
+    }
+   },
+   "B3": {
+    "chosen_on_dev": "B3:learned_select_exec_verifier_qwen_resample_mistral",
+    "eval": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0075,
+       0.064
+      ],
+      "est": 0.0312,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.02,
+       0.1
+      ],
+      "est": 0.06,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1282,
+       0.3382
+      ],
+      "est": 0.2222,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.615,
+       0.785
+      ],
+      "est": 0.7,
+      "n": 200,
+      "tasks": 100
+     }
+    }
+   }
+  },
+  "complete_case_states": {
+   "total": 400,
+   "used": 400
+  },
+  "label": "B06 selective-recovery pilot (EXPLORATORY; fit on dev, scored on eval)",
+  "main_question": "Does any non-oracle policy (chosen on dev) beat no verifier (KEEP_EXECUTOR) on eval? See best_non_oracle_chosen_on_dev[*].eval.minus_no_verifier (CI excluding 0 => yes).",
+  "policies": {
+   "dev": {
+    "B0:no_verifier_KEEP_EXECUTOR": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 0.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.595,
+       0.76
+      ],
+      "est": 0.68,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:REVERT_TO_EXECUTOR(always; same answer as B0)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.595,
+       0.76
+      ],
+      "est": 0.68,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:ablation_learned_select_exec_vs_qwen_resample(no verifier)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.042,
+       0.1439
+      ],
+      "est": 0.0882,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.015,
+       0.1
+      ],
+      "est": 0.04,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.194,
+       0.4462
+      ],
+      "est": 0.3125,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.64,
+       0.795
+      ],
+      "est": 0.72,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:always_ACCEPT_VERIFIER": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.1579,
+       0.3015
+      ],
+      "est": 0.2279,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.18,
+       -0.065
+      ],
+      "est": -0.12,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0435,
+       0.1967
+      ],
+      "est": 0.1094,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.475,
+       0.64
+      ],
+      "est": 0.56,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:learned_select_exec_vs_verifier": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.595,
+       0.76
+      ],
+      "est": 0.68,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:mistral_independent_only": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.4091,
+       0.6058
+      ],
+      "est": 0.5074,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.39,
+       -0.215
+      ],
+      "est": -0.305,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0462,
+       0.2222
+      ],
+      "est": 0.125,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.3,
+       0.45
+      ],
+      "est": 0.375,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:mistral_verifier_only": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.4101,
+       0.6197
+      ],
+      "est": 0.5147,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.425,
+       -0.25
+      ],
+      "est": -0.335,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.1029
+      ],
+      "est": 0.0469,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.26,
+       0.43
+      ],
+      "est": 0.345,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:oracle(exec|verifier)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.015,
+       0.065
+      ],
+      "est": 0.035,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0435,
+       0.1967
+      ],
+      "est": 0.1094,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.63,
+       0.795
+      ],
+      "est": 0.715,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:qwen_independent_resample_only": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0704,
+       0.2015
+      ],
+      "est": 0.1324,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.045,
+       0.09
+      ],
+      "est": 0.02,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.2154,
+       0.4848
+      ],
+      "est": 0.3438,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.62,
+       0.775
+      ],
+      "est": 0.7,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:random_exec_or_verifier(expected)": {
+     "extra_calls": 1,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.09,
+       -0.0325
+      ],
+      "est": -0.06,
+      "n": 200,
+      "tasks": 100
+     },
+     "success": {
+      "ci95": [
+       0.54,
+       0.695
+      ],
+      "est": 0.62,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:REVERIFY(second verifier draw if first changed answer)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0465,
+       0.1522
+      ],
+      "est": 0.0956,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.08,
+       0.015
+      ],
+      "est": -0.03,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0448,
+       0.1935
+      ],
+      "est": 0.1094,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.565,
+       0.73
+      ],
+      "est": 0.65,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:always_RETRY_EXECUTOR": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.1871,
+       0.3435
+      ],
+      "est": 0.2647,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.19,
+       -0.055
+      ],
+      "est": -0.12,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0923,
+       0.2923
+      ],
+      "est": 0.1875,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.475,
+       0.645
+      ],
+      "est": 0.56,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:disagreement_select_by_mistral_independent": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.015
+      ],
+      "est": 0.005,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0508
+      ],
+      "est": 0.0156,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.6,
+       0.765
+      ],
+      "est": 0.685,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:disagreement_select_by_qwen_resample": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0379
+      ],
+      "est": 0.0147,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.005,
+       0.05
+      ],
+      "est": 0.02,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0299,
+       0.1786
+      ],
+      "est": 0.0938,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.615,
+       0.78
+      ],
+      "est": 0.7,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:learned_select_exec_verifier_qwen_resample": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0208,
+       0.0909
+      ],
+      "est": 0.0515,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.005,
+       0.09
+      ],
+      "est": 0.04,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.127,
+       0.3607
+      ],
+      "est": 0.2344,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.635,
+       0.795
+      ],
+      "est": 0.72,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:oracle(exec|verifier|qwen_resample)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.07,
+       0.17
+      ],
+      "est": 0.115,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.2258,
+       0.5082
+      ],
+      "est": 0.3594,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.72,
+       0.865
+      ],
+      "est": 0.795,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:always_REPLAN": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.2113,
+       0.3881
+      ],
+      "est": 0.3015,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.22,
+       -0.065
+      ],
+      "est": -0.14,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0986,
+       0.3279
+      ],
+      "est": 0.2031,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.45,
+       0.625
+      ],
+      "est": 0.54,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:confidence_select_logprob(verifier+2 scores)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0355,
+       0.1185
+      ],
+      "est": 0.0735,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.06,
+       0.01
+      ],
+      "est": -0.025,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0156,
+       0.1538
+      ],
+      "est": 0.0781,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.57,
+       0.735
+      ],
+      "est": 0.655,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:learned_select_exec_verifier_qwen_resample_mistral": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0208,
+       0.0909
+      ],
+      "est": 0.0515,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.005,
+       0.09
+      ],
+      "est": 0.04,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.127,
+       0.3607
+      ],
+      "est": 0.2344,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.635,
+       0.795
+      ],
+      "est": 0.72,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:majority(exec,verifier,qwen_resample,retry)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0507
+      ],
+      "est": 0.0221,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.005,
+       0.07
+      ],
+      "est": 0.03,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0597,
+       0.2419
+      ],
+      "est": 0.1406,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.625,
+       0.79
+      ],
+      "est": 0.71,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:oracle(exec|verifier|qwen_resample|mistral)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 136,
+      "tasks": 77
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.08,
+       0.185
+      ],
+      "est": 0.13,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.2656,
+       0.5606
+      ],
+      "est": 0.4062,
+      "n": 64,
+      "tasks": 41
+     },
+     "success": {
+      "ci95": [
+       0.735,
+       0.875
+      ],
+      "est": 0.81,
+      "n": 200,
+      "tasks": 100
+     }
+    }
+   },
+   "eval": {
+    "B0:no_verifier_KEEP_EXECUTOR": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 0.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.555,
+       0.725
+      ],
+      "est": 0.64,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:REVERT_TO_EXECUTOR(always; same answer as B0)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.555,
+       0.725
+      ],
+      "est": 0.64,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:ablation_learned_select_exec_vs_qwen_resample(no verifier)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0458,
+       0.168
+      ],
+      "est": 0.1016,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.025,
+       0.09
+      ],
+      "est": 0.035,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1688,
+       0.403
+      ],
+      "est": 0.2778,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.59,
+       0.755
+      ],
+      "est": 0.675,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:always_ACCEPT_VERIFIER": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.1349,
+       0.272
+      ],
+      "est": 0.2031,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.145,
+       -0.045
+      ],
+      "est": -0.095,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.039,
+       0.1692
+      ],
+      "est": 0.0972,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.465,
+       0.625
+      ],
+      "est": 0.545,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:learned_select_exec_vs_verifier": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.555,
+       0.725
+      ],
+      "est": 0.64,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:mistral_independent_only": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.4297,
+       0.6288
+      ],
+      "est": 0.5312,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.385,
+       -0.215
+      ],
+      "est": -0.3,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0395,
+       0.1948
+      ],
+      "est": 0.1111,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.265,
+       0.42
+      ],
+      "est": 0.34,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:mistral_verifier_only": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.4809,
+       0.6641
+      ],
+      "est": 0.5703,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.435,
+       -0.28
+      ],
+      "est": -0.355,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0735
+      ],
+      "est": 0.0278,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.215,
+       0.36
+      ],
+      "est": 0.285,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:oracle(exec|verifier)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.015,
+       0.06
+      ],
+      "est": 0.035,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.039,
+       0.1692
+      ],
+      "est": 0.0972,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.59,
+       0.76
+      ],
+      "est": 0.675,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:qwen_independent_resample_only": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0597,
+       0.2
+      ],
+      "est": 0.125,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 1.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.04,
+       0.085
+      ],
+      "est": 0.025,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1806,
+       0.4167
+      ],
+      "est": 0.2917,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.58,
+       0.745
+      ],
+      "est": 0.665,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B1:random_exec_or_verifier(expected)": {
+     "extra_calls": 1,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.0725,
+       -0.0225
+      ],
+      "est": -0.0475,
+      "n": 200,
+      "tasks": 100
+     },
+     "success": {
+      "ci95": [
+       0.5125,
+       0.6725
+      ],
+      "est": 0.5925,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:REVERIFY(second verifier draw if first changed answer)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0551,
+       0.1545
+      ],
+      "est": 0.1016,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.075,
+       -0.015
+      ],
+      "est": -0.045,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.013,
+       0.1159
+      ],
+      "est": 0.0556,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.515,
+       0.675
+      ],
+      "est": 0.595,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:always_RETRY_EXECUTOR": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.1667,
+       0.3252
+      ],
+      "est": 0.2422,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.155,
+       -0.02
+      ],
+      "est": -0.085,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1067,
+       0.2941
+      ],
+      "est": 0.1944,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.47,
+       0.64
+      ],
+      "est": 0.555,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:disagreement_select_by_mistral_independent": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.053
+      ],
+      "est": 0.0234,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.03,
+       0.01
+      ],
+      "est": -0.01,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0448
+      ],
+      "est": 0.0139,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.545,
+       0.715
+      ],
+      "est": 0.63,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:disagreement_select_by_qwen_resample": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.005,
+       0.04
+      ],
+      "est": 0.02,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0132,
+       0.1176
+      ],
+      "est": 0.0556,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.575,
+       0.745
+      ],
+      "est": 0.66,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:learned_select_exec_verifier_qwen_resample": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0075,
+       0.064
+      ],
+      "est": 0.0312,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.02,
+       0.1
+      ],
+      "est": 0.06,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1282,
+       0.3382
+      ],
+      "est": 0.2222,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.615,
+       0.785
+      ],
+      "est": 0.7,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B2:oracle(exec|verifier|qwen_resample)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 2.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.075,
+       0.17
+      ],
+      "est": 0.12,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.2162,
+       0.4638
+      ],
+      "est": 0.3333,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.68,
+       0.835
+      ],
+      "est": 0.76,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:always_REPLAN": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.1628,
+       0.328
+      ],
+      "est": 0.2422,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.165,
+       -0.035
+      ],
+      "est": -0.1,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0694,
+       0.2429
+      ],
+      "est": 0.1528,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.455,
+       0.625
+      ],
+      "est": 0.54,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:confidence_select_logprob(verifier+2 scores)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0305,
+       0.1148
+      ],
+      "est": 0.0703,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.065,
+       -0.005
+      ],
+      "est": -0.035,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0,
+       0.0735
+      ],
+      "est": 0.0278,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.515,
+       0.69
+      ],
+      "est": 0.605,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:learned_select_exec_verifier_qwen_resample_mistral": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0075,
+       0.064
+      ],
+      "est": 0.0312,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.02,
+       0.1
+      ],
+      "est": 0.06,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.1282,
+       0.3382
+      ],
+      "est": 0.2222,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.615,
+       0.785
+      ],
+      "est": 0.7,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:majority(exec,verifier,qwen_resample,retry)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0242
+      ],
+      "est": 0.0078,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       -0.005,
+       0.04
+      ],
+      "est": 0.015,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.0132,
+       0.1176
+      ],
+      "est": 0.0556,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.57,
+       0.74
+      ],
+      "est": 0.655,
+      "n": 200,
+      "tasks": 100
+     }
+    },
+    "B3:oracle(exec|verifier|qwen_resample|mistral)": {
+     "degradation_given_exec_correct": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "est": 0.0,
+      "n": 128,
+      "tasks": 72
+     },
+     "extra_calls": 3.0,
+     "minus_no_verifier": {
+      "ci95": [
+       0.085,
+       0.18
+      ],
+      "est": 0.13,
+      "n": 200,
+      "tasks": 100
+     },
+     "recovery_given_exec_wrong": {
+      "ci95": [
+       0.2436,
+       0.4923
+      ],
+      "est": 0.3611,
+      "n": 72,
+      "tasks": 44
+     },
+     "success": {
+      "ci95": [
+       0.69,
+       0.845
+      ],
+      "est": 0.77,
+      "n": 200,
+      "tasks": 100
+     }
+    }
+   }
+  }
+ },
+ "label": "P10 records (EXPLORATORY)"
+}

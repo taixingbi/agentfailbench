@@ -1,0 +1,11 @@
+{
+ "approved_at": "2026-12-02T12:38:35Z",
+ "approved_by": "user (project owner), via written authorization",
+ "authorization": "'P10 \u2014 Revised Execution Guide' (2026-12-02): both GPUs authorized subject to clean preflight; Mistral cross-model replication of the frozen P7 methodology; gpu-node-2 server start approved by the user in-session",
+ "backend": "openai_compat (gpu-node-2 vLLM 0.34.0, Mistral-7B-Instruct-v0.3, endpoint from env only)",
+ "config_hash": "sha256:73c871e990355caee27ed8c4eb54eda443dae380aa682424c466caa1e16ac992",
+ "config_name": "p10_mistral_v2",
+ "limits": "P10 global <= 36,000 calls; replication <= 21,000; stop conditions per docs/p10_protocol.md \u00a78",
+ "preflight": "P10-B01: node-2 server started with the documented command (+HF_HUB_OFFLINE=1); model rev c170c708; max_model_len 4096; idle; qualification invalid 1.85%",
+ "scope": "protocol-v2 branches over the Mistral sources (P10 replication; <= 21,000 calls incl. sources)"
+}

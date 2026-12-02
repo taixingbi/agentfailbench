@@ -48,3 +48,11 @@ def test_p_yes_normalises_yes_no_mass():
     ]
     assert abs(p_yes(top) - 0.7) < 1e-9
     assert p_yes([{"token": "Maybe", "logprob": 0.0}]) is None
+
+
+def test_p_yes_handles_sentencepiece_prefix():
+    top = [
+        {"token": "\u2581Yes", "logprob": math.log(0.2)},
+        {"token": "\u2581No", "logprob": math.log(0.8)},
+    ]
+    assert abs(p_yes(top) - 0.2) < 1e-9

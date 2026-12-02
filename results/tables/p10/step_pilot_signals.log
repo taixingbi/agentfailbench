@@ -1,0 +1,17 @@
+{
+ "namespace": "results/raw/p10_signals/b4c1b20cb77e",
+ "jobs": 800,
+ "calls": 800,
+ "traffic": {
+  "samples": 4,
+  "sample_errors": 0,
+  "counter_start": 248050,
+  "counter_end": 248850,
+  "counter_delta": 800,
+  "own_calls": 800,
+  "unexplained_requests": 0,
+  "max_running": 6.0,
+  "max_waiting": 0.0,
+  "clean": true
+ }
+}

@@ -1,0 +1,31 @@
+{"preflight": {"ok": true, "checks": {"engine_version": true, "model_served": true, "max_model_len": true}, "engine_version": "0.34.0"}}
+{
+ "session": "20261202T123908Z",
+ "config_hash": "sha256:7c9693e9e2600ffed803fa97ec45a0ce64d153f5f528e946e26dd57fa64a44e7",
+ "executed": 400,
+ "own_calls": 1200,
+ "input_tokens_server_reported": 1416681,
+ "output_tokens_server_reported": 191400,
+ "calls_server_reported": 1200,
+ "calls_usage_unavailable": 0,
+ "traffic": {
+  "samples": 54,
+  "sample_errors": 0,
+  "counter_start": 58,
+  "counter_end": 1258,
+  "counter_delta": 1200,
+  "own_calls": 1200,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": true
+ },
+ "error": null,
+ "summary": {
+  "namespace_dir": "results/raw/p10_mistral_p8_b3/7c9693e9e260",
+  "planned": 400,
+  "already_completed": 0,
+  "executed": 400,
+  "remaining": 0
+ }
+}

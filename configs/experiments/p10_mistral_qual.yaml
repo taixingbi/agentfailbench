@@ -1,0 +1,29 @@
+# P10-B01 (D-058) dev qualification of Mistral with the frozen v1 prompts and server_json_schema:
+# B3 on the 18 pilot prompt_dev tasks, R = 1 (54 calls). Measures invalid-output rate before the
+# replication (frozen stop rule: > 5% invalid). Never uses held-out, main, P8 or P10 tasks.
+name: p10_mistral_qual
+description: "P10 Mistral qualification: B3 on pilot prompt_dev tasks, R=1"
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 1
+model: configs/models/mistral-7b-vllm-node2.yaml
+prompt_set: v1
+output_policy: server_json_schema
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261210
+seed: 20261210
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/pilot/tasks.jsonl
+  references_path: data/pilot/references.jsonl
+  subset_manifest: data/manifests/pilot_prompt_dev_split.json
+  subset: prompt_dev

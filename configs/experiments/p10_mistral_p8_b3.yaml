@@ -1,0 +1,28 @@
+# P10-B03 (D-058). M1 = all-Mistral B3 chain on the P8 split, R = 2. Identical to p8_b3 except
+# name, description, model and repetitions (2).
+name: p10_mistral_p8_b3
+description: "P10 M1: Mistral B3 chain on the P8 split (R=2)"
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 2
+model: configs/models/mistral-7b-vllm-node2.yaml
+prompt_set: v1
+output_policy: server_json_schema
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261203
+seed: 20261203
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/p8/tasks.jsonl
+  references_path: data/p8/references.jsonl
+  subset_manifest: data/manifests/p8_split.json
+  subset: p8_all

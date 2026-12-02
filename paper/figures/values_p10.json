@@ -1,0 +1,469 @@
+{
+ "fig11_replication": {
+  "H1": {
+   "mistral": {
+    "ci95": [
+     0.072643,
+     0.146847
+    ],
+    "estimate": 0.108949,
+    "holm_p": 2e-05,
+    "pairs": 853,
+    "supported": true,
+    "tasks": 185
+   },
+   "mistral_by_domain": {
+    "math": {
+     "estimate": 0.084833,
+     "pairs": 546,
+     "tasks": 100
+    },
+    "qa": {
+     "estimate": 0.13732,
+     "pairs": 307,
+     "tasks": 85
+    }
+   },
+   "mistral_clean_vs_fault": 0.091351,
+   "mistral_clean_vs_placebo": {
+    "ci95": [
+     -0.038889,
+     0.01
+    ],
+    "estimate": -0.014444
+   },
+   "mistral_propagation": {
+    "annotation_coverage": 0.9508,
+    "branches": 853,
+    "categories": {
+     "correct_recovery": 53,
+     "indeterminate": 42,
+     "no_observable_propagation": 40,
+     "recovery_attempted_incorrect": 259,
+     "reproduced": 379,
+     "transformed": 8,
+     "unrelated_downstream_error": 55,
+     "verifier_induced_degradation": 17
+    },
+    "indeterminate": 42,
+    "note": "absence of observed propagation is not evidence that propagation did not occur"
+   },
+   "qwen": {
+    "ci95": [
+     0.111569,
+     0.20235
+    ],
+    "estimate": 0.156654,
+    "holm_p": 2e-05,
+    "pairs": 847,
+    "supported": true,
+    "tasks": 182
+   },
+   "qwen_minus_mistral_common_tasks": {
+    "ci95": [
+     -0.0132,
+     0.1055
+    ],
+    "est": 0.0462,
+    "tasks": 181
+   },
+   "replicates_frozen_rule": true
+  },
+  "H2": {
+   "mistral": {
+    "ci95": [
+     0.085738,
+     0.157893
+    ],
+    "estimate": 0.121612,
+    "holm_p": 2e-05,
+    "pairs": 760,
+    "supported": true,
+    "tasks": 164
+   },
+   "mistral_by_domain": {
+    "math": {
+     "estimate": 0.104619,
+     "pairs": 494,
+     "tasks": 89
+    },
+    "qa": {
+     "estimate": 0.141778,
+     "pairs": 266,
+     "tasks": 75
+    }
+   },
+   "mistral_clean_vs_fault": 0.111789,
+   "mistral_clean_vs_placebo": {
+    "ci95": [
+     -0.031111,
+     0.024444
+    ],
+    "estimate": -0.003333
+   },
+   "mistral_propagation": {
+    "annotation_coverage": 0.9632,
+    "branches": 760,
+    "categories": {
+     "correct_recovery": 53,
+     "indeterminate": 28,
+     "no_observable_propagation": 10,
+     "recovery_attempted_incorrect": 117,
+     "reproduced": 504,
+     "transformed": 22,
+     "unrelated_downstream_error": 22,
+     "verifier_induced_degradation": 4
+    },
+    "indeterminate": 28,
+    "note": "absence of observed propagation is not evidence that propagation did not occur"
+   },
+   "qwen": {
+    "ci95": [
+     0.031131,
+     0.109383
+    ],
+    "estimate": 0.069648,
+    "holm_p": 0.00066,
+    "pairs": 794,
+    "supported": true,
+    "tasks": 164
+   },
+   "qwen_minus_mistral_common_tasks": {
+    "ci95": [
+     -0.105,
+     0.002
+    ],
+    "est": -0.0514,
+    "tasks": 161
+   },
+   "replicates_frozen_rule": true
+  },
+  "S1": {
+   "mistral": {
+    "injection_induced_degradation_full": {
+     "ci95": [
+      -0.025427,
+      0.087927
+     ],
+     "estimate": 0.030235,
+     "tasks": 156
+    },
+    "injection_induced_degradation_restricted": {
+     "ci95": [
+      0.106595,
+      0.2253
+     ],
+     "estimate": 0.165108,
+     "tasks": 139
+    },
+    "interaction_vs_identity": {
+     "ci95": [
+      0.038249,
+      0.210671
+     ],
+     "estimate": 0.12458,
+     "tasks": 139
+    },
+    "interaction_vs_identity_solvable_only": {
+     "ci95": [
+      0.071409,
+      0.262466
+     ],
+     "estimate": 0.165447,
+     "tasks": 123
+    },
+    "interaction_vs_placebo": {
+     "ci95": [
+      0.031535,
+      0.186211
+     ],
+     "estimate": 0.108513,
+     "tasks": 139
+    },
+    "restriction_induced_degradation_clean": {
+     "ci95": [
+      -0.033333,
+      0.043333
+     ],
+     "estimate": 0.005,
+     "tasks": 200
+    }
+   },
+   "qwen": {
+    "injection_induced_degradation_full": -0.022699,
+    "injection_induced_degradation_restricted": 0.247619,
+    "interaction_vs_identity": 0.266342,
+    "interaction_vs_identity_solvable_only": 0.276256,
+    "interaction_vs_placebo": 0.264286,
+    "restriction_induced_degradation_clean": 0.0
+   },
+   "qwen_minus_mistral_common_tasks": {
+    "ci95": [
+     0.035,
+     0.2719
+    ],
+    "est": 0.1552,
+    "tasks": 128
+   },
+   "replicates": true
+  }
+ },
+ "fig12_hetero": {
+  "M0_qwen_qwen": {
+   "ci95": [
+    -0.185,
+    -0.05
+   ],
+   "est": -0.115,
+   "n": 200,
+   "tasks": 100
+  },
+  "M1_mistral_mistral": {
+   "ci95": [
+    -0.215,
+    -0.08
+   ],
+   "est": -0.145,
+   "n": 200,
+   "tasks": 100
+  },
+  "M2_qwen_mistralV": {
+   "ci95": [
+    -0.395,
+    -0.245
+   ],
+   "est": -0.32,
+   "n": 200,
+   "tasks": 100
+  },
+  "M3_mistral_qwenV": {
+   "ci95": [
+    -0.005,
+    0.115
+   ],
+   "est": 0.055,
+   "n": 200,
+   "tasks": 100
+  }
+ },
+ "fig13_prompts": {
+  "b3_both": {
+   "ci95": [
+    -0.13,
+    -0.02
+   ],
+   "est": -0.075,
+   "n": 200,
+   "tasks": 100
+  },
+  "b3_original": {
+   "ci95": [
+    -0.145,
+    -0.045
+   ],
+   "est": -0.095,
+   "n": 200,
+   "tasks": 100
+  },
+  "b3_pe": {
+   "ci95": [
+    -0.12,
+    -0.03
+   ],
+   "est": -0.075,
+   "n": 200,
+   "tasks": 100
+  },
+  "b3_v": {
+   "ci95": [
+    -0.06,
+    0.04
+   ],
+   "est": -0.01,
+   "n": 200,
+   "tasks": 100
+  }
+ },
+ "fig14_pilot": {
+  "B0:no_verifier_KEEP_EXECUTOR": {
+   "ci95": [
+    0.555,
+    0.725
+   ],
+   "est": 0.64,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:REVERT_TO_EXECUTOR(always; same answer as B0)": {
+   "ci95": [
+    0.555,
+    0.725
+   ],
+   "est": 0.64,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:ablation_learned_select_exec_vs_qwen_resample(no verifier)": {
+   "ci95": [
+    0.59,
+    0.755
+   ],
+   "est": 0.675,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:always_ACCEPT_VERIFIER": {
+   "ci95": [
+    0.465,
+    0.625
+   ],
+   "est": 0.545,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:learned_select_exec_vs_verifier": {
+   "ci95": [
+    0.555,
+    0.725
+   ],
+   "est": 0.64,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:mistral_independent_only": {
+   "ci95": [
+    0.265,
+    0.42
+   ],
+   "est": 0.34,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:mistral_verifier_only": {
+   "ci95": [
+    0.215,
+    0.36
+   ],
+   "est": 0.285,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:oracle(exec|verifier)": {
+   "ci95": [
+    0.59,
+    0.76
+   ],
+   "est": 0.675,
+   "n": 200,
+   "tasks": 100
+  },
+  "B1:qwen_independent_resample_only": {
+   "ci95": [
+    0.58,
+    0.745
+   ],
+   "est": 0.665,
+   "n": 200,
+   "tasks": 100
+  },
+  "B2:REVERIFY(second verifier draw if first changed answer)": {
+   "ci95": [
+    0.515,
+    0.675
+   ],
+   "est": 0.595,
+   "n": 200,
+   "tasks": 100
+  },
+  "B2:always_RETRY_EXECUTOR": {
+   "ci95": [
+    0.47,
+    0.64
+   ],
+   "est": 0.555,
+   "n": 200,
+   "tasks": 100
+  },
+  "B2:disagreement_select_by_mistral_independent": {
+   "ci95": [
+    0.545,
+    0.715
+   ],
+   "est": 0.63,
+   "n": 200,
+   "tasks": 100
+  },
+  "B2:disagreement_select_by_qwen_resample": {
+   "ci95": [
+    0.575,
+    0.745
+   ],
+   "est": 0.66,
+   "n": 200,
+   "tasks": 100
+  },
+  "B2:learned_select_exec_verifier_qwen_resample": {
+   "ci95": [
+    0.615,
+    0.785
+   ],
+   "est": 0.7,
+   "n": 200,
+   "tasks": 100
+  },
+  "B2:oracle(exec|verifier|qwen_resample)": {
+   "ci95": [
+    0.68,
+    0.835
+   ],
+   "est": 0.76,
+   "n": 200,
+   "tasks": 100
+  },
+  "B3:always_REPLAN": {
+   "ci95": [
+    0.455,
+    0.625
+   ],
+   "est": 0.54,
+   "n": 200,
+   "tasks": 100
+  },
+  "B3:confidence_select_logprob(verifier+2 scores)": {
+   "ci95": [
+    0.515,
+    0.69
+   ],
+   "est": 0.605,
+   "n": 200,
+   "tasks": 100
+  },
+  "B3:learned_select_exec_verifier_qwen_resample_mistral": {
+   "ci95": [
+    0.615,
+    0.785
+   ],
+   "est": 0.7,
+   "n": 200,
+   "tasks": 100
+  },
+  "B3:majority(exec,verifier,qwen_resample,retry)": {
+   "ci95": [
+    0.57,
+    0.74
+   ],
+   "est": 0.655,
+   "n": 200,
+   "tasks": 100
+  },
+  "B3:oracle(exec|verifier|qwen_resample|mistral)": {
+   "ci95": [
+    0.69,
+    0.845
+   ],
+   "est": 0.77,
+   "n": 200,
+   "tasks": 100
+  }
+ }
+}

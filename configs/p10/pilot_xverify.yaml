@@ -1,0 +1,12 @@
+# P10-B06 pilot (D-058): Mistral verifier on the identical frozen Qwen candidates of p10_qwen_b3
+# reps 0-1 (L2 replay, source seed; 1 call per state).
+name: p10_pilot_xverify
+source:
+  config: configs/experiments/p10_qwen_b3.yaml
+  config_hash: sha256:c1fe93e88a7f02c1d7e29022131ee6715523f5e782d9298fdaf1e71018c50ee7
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1]
+base_seed: 20261215
+execution_model: configs/models/mistral-7b-vllm-node2.yaml
+cells:
+  - {id: xverify, location: L2, transform: identity, seed_mode: source}

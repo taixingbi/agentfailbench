@@ -68,9 +68,15 @@ def _user(task_input: str, view: dict) -> str:
     return f"TASK:\n{task_input}\n\nUPSTREAM CANDIDATE FROM EXECUTOR:\n{canonical_json(view)}"
 
 
+def _norm_tok(tok: str) -> str:
+    # SentencePiece tokenizers (e.g. Mistral) mark a leading space with U+2581; Qwen's byte-level
+    # BPE uses a real space. Both normalise to the bare word (P10, D-058).
+    return tok.replace("\u2581", " ").strip().lower()
+
+
 def p_yes(top: list[dict]) -> float | None:
-    yes = sum(math.exp(t["logprob"]) for t in top if t["token"].strip().lower() == "yes")
-    no = sum(math.exp(t["logprob"]) for t in top if t["token"].strip().lower() == "no")
+    yes = sum(math.exp(t["logprob"]) for t in top if _norm_tok(t["token"]) == "yes")
+    no = sum(math.exp(t["logprob"]) for t in top if _norm_tok(t["token"]) == "no")
     return yes / (yes + no) if yes + no > 0 else None
 
 
@@ -111,6 +117,7 @@ async def collect(
     backend: Literal["real", "mock"] = "real",
     output_root: Path = Path("results/raw"),
     concurrency: int = 8,
+    kinds: tuple[str, ...] = KINDS,
 ) -> dict:
     ident = {
         "name": name,
@@ -125,6 +132,8 @@ async def collect(
         "det_sampling": "source sampling (T .7, top_p .8, top_k 20, rep 1.05, max_tokens 768)",
         "score_sampling": "temperature 0, max_tokens 1, logprobs, top_logprobs 20",
     }
+    if tuple(kinds) != KINDS:  # P10: subset of kinds; absent for P8 (hash unchanged)
+        ident["kinds"] = list(kinds)
     h = content_hash(ident)
     ns = output_root / name / h.split(":")[1][:12]
     with namespace_lock(ns):
@@ -134,7 +143,7 @@ async def collect(
         path = ns / "signals.jsonl"
         if path.exists():
             done = {json.loads(x)["key"] for x in path.read_text().splitlines() if x.strip()}
-        jobs = [(s, k) for s in st for k in KINDS if f"{s['run_id']}|{k}" not in done]
+        jobs = [(s, k) for s in st for k in kinds if f"{s['run_id']}|{k}" not in done]
         tasks = {t.task_id: t for t in src.tasks}
         samp = src.config.sampling
         url = os.environ.get(src.model.base_url_env or "") if backend == "real" else None

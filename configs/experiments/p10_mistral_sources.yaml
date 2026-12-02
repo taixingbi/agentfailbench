@@ -1,0 +1,35 @@
+# P10 (D-058) cross-model replication of the frozen P7 study. IDENTICAL to
+# configs/experiments/main_study_v1_sources.yaml except: name, description, model config
+# (Mistral-7B-Instruct-v0.3 on gpu-node-2). Same tasks, prompts (v1), sampling, seeds, limits,
+# output policy. Gated by a hash-bound approval record (D-049). Never edit; version instead.
+name: p10_mistral_sources
+description: "P10 cross-model replication: frozen P7 sources config with only the model replaced by Mistral-7B-Instruct-v0.3 (gpu-node-2)."
+requires_execution_approval: true
+tasks:
+  tasks_path: data/main/tasks.jsonl
+  references_path: data/main/references.jsonl
+  subset_manifest: data/manifests/main_study_v1_task_subset.json
+  subset: fault_core
+model: configs/models/mistral-7b-vllm-node2.yaml
+prompt_set: v1
+output_policy: server_json_schema
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 3
+seed: 20261202
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261202
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+estimate:
+  input_tokens_per_call: 995
+  output_tokens_per_call: 73
+  seconds_per_call: 2.75

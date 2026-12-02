@@ -1,0 +1,17 @@
+{"namespace": "results/raw/p10_xverify_m2/479fe8183617", "model": "mistralai/Mistral-7B-Instruct-v0.3"}
+{
+ "executed": 400,
+ "calls": 400,
+ "traffic": {
+  "samples": 13,
+  "sample_errors": 0,
+  "counter_start": 1658,
+  "counter_end": 2058,
+  "counter_delta": 400,
+  "own_calls": 400,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": true
+ }
+}
