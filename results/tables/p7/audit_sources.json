@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "namespace": "results/raw/main_study_v1_sources/810042c8494d",
+  "config_hash": "sha256:810042c8494d03e6945802817706d8efb812d81cfcce360e7c14059d85db96ce",
+  "planned_runs": 600,
+  "completed_runs": 600,
+  "missing_runs": 0,
+  "complete": true,
+  "terminal_states": {
+    "completed": 598,
+    "invalid_output": 1,
+    "rejected": 1
+  },
+  "tmp_leftovers": [],
+  "trace_schema_versions": {
+    "0.2.0": 600
+  },
+  "unscored_runs": 0,
+  "replay_sets": [],
+  "integrity_note": "hashes detect accidental corruption and edits that do not recompute hashes; they do not prove authenticity",
+  "errors": []
+}

@@ -1,0 +1,16 @@
+{
+ "frozen_namespaces": 13,
+ "unchanged": 13,
+ "changed": [],
+ "new_namespaces": [
+  "main_study_v1/6f6e9164d761",
+  "main_study_v1/c87d4382d3c0",
+  "main_study_v1_sources/7702a8636f6c",
+  "main_study_v1_sources/810042c8494d",
+  "p8_b3/3bd2e8362737",
+  "p8_branches/2cf64d6bd76e",
+  "p8_signals/7acebcc4375b",
+  "p8_strong_single/901bffb35317",
+  "p8_topology/fdb0d9350fc7"
+ ]
+}

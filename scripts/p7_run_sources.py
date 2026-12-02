@@ -28,8 +28,6 @@ from multiagentfailbench.config import load_experiment
 from multiagentfailbench.experiments.runner import load_status, run_experiment
 from multiagentfailbench.experiments.traffic import TrafficMonitor, vllm_fetch
 
-OUT = Path("results/tables/p7")
-
 
 def preflight(base_url: str, model) -> dict:
     root = base_url.rstrip("/").rsplit("/v1", 1)[0]
@@ -60,11 +58,12 @@ def main() -> None:
         sys.exit("preflight failed: serving does not match the pinned model config")
     if a.preflight_only:
         return
+    out = Path("results/tables/p8" if exp.config.name.startswith("p8") else "results/tables/p7")
     ns = exp.namespace_dir
     before = {r.run_id for r in load_status(ns)} if (ns / "run_status.jsonl").exists() else set()
     session = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    OUT.mkdir(parents=True, exist_ok=True)
-    mon = TrafficMonitor(vllm_fetch(url), OUT / f"traffic_sources_{session}.jsonl", 15.0)
+    out.mkdir(parents=True, exist_ok=True)
+    mon = TrafficMonitor(vllm_fetch(url), out / f"traffic_sources_{session}.jsonl", 15.0)
     mon.start()  # raises unless readable and idle
     err = None
     try:
@@ -89,7 +88,7 @@ def main() -> None:
         "error": err,
         "summary": None if summary is None else summary.__dict__ | {"namespace_dir": str(ns)},
     }
-    with open(OUT / "source_sessions.jsonl", "a", encoding="utf-8") as f:
+    with open(out / "source_sessions.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(row, sort_keys=True, default=str) + "\n")
     print(json.dumps(row, indent=1, default=str))
     if err or not traffic["clean"]:

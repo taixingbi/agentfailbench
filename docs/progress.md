@@ -525,3 +525,30 @@ Total active time was about 21 min, against a preliminary ETA of 63–120 min. L
 
 ### Next
 P7 (main-study execution) needs its own authorization and a gpu-node-1 reservation. Nothing from P7 has been started.
+
+## P7 COMPLETE: confirmatory main study `main-study-v1` — Gate G7 PASS
+
+Authorized 2026-12-02 ("Autonomous Overnight Execution: P7, P8, and P9").
+- Real-model work ran on gpu-node-1 only, after preflight. gpu-node-2 was not used. No serving changes.
+- Report: `docs/p7_g7_report.md`. Results: `docs/p7_results.md`. Tables: `results/tables/p7/` (checksummed).
+- Local tag `p7-g7-pass`, **not pushed**.
+
+| Block | ETA | Actual (UTC) | Status | Calls |
+|---|---:|---|---|---:|
+| P7-B01 preflight + approval | 5–10 min | 02:20:49–02:21:55 (1 m 06 s) | PASS | 0 |
+| P7-B02 regression + mock | 5–10 min | 02:21:55–02:23:10 (1 m 15 s) | PASS | 0 |
+| P7-B03 600 source runs | 12–15 min | 02:23:18–02:36:40 (13 m 22 s) | PASS | 1,800 |
+| P7-B04 audit + planning | 3–5 min | 02:36:58–02:38:30 (1 m 32 s) | PASS | 0 |
+| P7-B05 10,019 branches | 62–109 min | 02:38:45–03:39:47 (61 m 02 s) | PASS | 15,877 |
+| P7-B06 integrity audit | 5–10 min | 03:39:59–03:41:06 (1 m 07 s) | PASS | 0 |
+| P7-B07 analysis + G7 | 10–20 min | 03:41:06–03:42:38 (1 m 32 s; result docs drafted during B05/B06) | PASS | 0 |
+
+**Results** (confirmatory; frozen plan):
+- **H1** .157 [.112, .202], Holm p = 2e-5: supported.
+- **H2** .070 [.031, .109], Holm p = 6.6e-4: supported.
+- **S1** F1 × context interaction .266 [.193, .341]. Clean restriction cost .000. F1 under full context −.023 (null).
+- **Verifier-induced degradation on clean candidates:** .227.
+
+**Resources:** 17,677 calls (16.93 M input / 1.31 M output tokens); about 74 GPU minutes.
+
+**Completion:** P7 100%; P8 0% (plan and harness ready, mock-smoked); P9 about 15% (design documents drafted).

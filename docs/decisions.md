@@ -335,3 +335,20 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - **Preserved unchanged:** the P5 candidate and draft files.
 - **Not deposited externally:** no external preregistration claim may be made.
 - **Validation:** G6 PASS (`docs/p6_g6_report.md`), 35/35 freeze checks.
+
+### D-051 · 2026-12-02 · P7 executed under the frozen protocol; G7 PASS — ACCEPTED (P7-B07)
+- **Execution:** authorized by the overnight P7–P9 authorization. Approval records are bound to the frozen hashes. gpu-node-1 passed preflight (same serving process, revision a09a3545, vLLM 0.17.1).
+- **Scale:** 600 sources + 10,019 branches, 17,677 calls (ceiling 21,000). All traffic was clean, nothing was unscored, and all audits passed.
+- **Confirmatory results** (frozen plan, unmodified):
+  - **H1** supported: .157 [.112, .202], Holm p = 2e-5.
+  - **H2** supported: .070 [.031, .109], Holm p = 6.6e-4.
+  - **Key secondary S1:** interaction .266 [.193, .341], with clean restriction cost .000.
+- **Nulls:** F1 under full context; HotpotQA effects are small; clean − placebo ≈ 0.
+- **Not claimed:** the location and domain differences are descriptive.
+
+### D-052 · 2026-12-02 · Source-phase traffic wrapper and preflight — ACCEPTED (P7-B03)
+- **Why:** `experiment run` has no built-in traffic monitor.
+- **What:** `scripts/p7_run_sources.py` adds a serving preflight (version, model ID, `max_model_len`), positive idle start-up, and counter-delta reconciliation. Run semantics and config are unchanged. P8 reuses it, with logs routed to `results/tables/p8`.
+
+### D-053 · 2026-12-02 · venv entry points repaired — ACCEPTED (P7-B02)
+- `uv sync --reinstall --offline` was run from the unchanged `uv.lock`. `make test` works again.
