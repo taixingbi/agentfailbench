@@ -552,3 +552,26 @@ Authorized 2026-12-02 ("Autonomous Overnight Execution: P7, P8, and P9").
 **Resources:** 17,677 calls (16.93 M input / 1.31 M output tokens); about 74 GPU minutes.
 
 **Completion:** P7 100%; P8 0% (plan and harness ready, mock-smoked); P9 about 15% (design documents drafted).
+
+## P8 COMPLETE: exploratory research — Gate G8 PASS
+
+- **Plan:** `docs/p8_plan.md`, fixed before execution.
+- **Reports:**
+  - `docs/p8_verifier_reliability_report.md`
+  - `docs/p8_topology_report.md`
+  - `docs/p8_recovery_report.md`
+  - `docs/p8_risk_prediction_report.md`
+  - `docs/p8_placebo_robustness_report.md`
+  - `docs/p8_integrated_analysis.md`
+  - `docs/p8_g8_report.md`
+- **Tables:** `results/tables/p8/`, checksummed.
+- **GPU collection:** 03:43:13–04:38:27 (55 min). 10,390 calls, all sessions traffic-clean. Analysis and reports: 04:38:42–04:43:36.
+
+**Key (exploratory) results:**
+- Rewriting verifier vs none: .540 vs .655 (eval).
+- Single .725 and SC3 .750 beat the B3 chain (.540).
+- Risk-aware recovery: +.06 [.02, .10] at B2.
+- Damage is unpredictable (AUROC ≈ .5).
+- Placebo churn is about 13%, with no bias.
+
+**Completion:** P7 100%; P8 100%; P9 about 35%.

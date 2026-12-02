@@ -1,0 +1,17 @@
+namespace results/raw/p8_branches/b7f8853450db
+{
+ "executed": 2747,
+ "calls": 3990,
+ "traffic": {
+  "samples": 63,
+  "sample_errors": 0,
+  "counter_start": 234260,
+  "counter_end": 238250,
+  "counter_delta": 3990,
+  "own_calls": 3990,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": true
+ }
+}

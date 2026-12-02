@@ -1,0 +1,5 @@
+{"step":"b3","start":"2026-12-02T03:43:14Z","end":"2026-12-02T04:00:50Z","rc":0,"calls":2400,"used_before":0}
+{"step":"signals","start":"2026-12-02T04:00:50Z","end":"2026-12-02T04:03:09Z","rc":0,"calls":0,"used_before":2400}
+{"step":"branches","start":"2026-12-02T04:03:10Z","end":"2026-12-02T04:18:42Z","rc":0,"calls":3990,"used_before":2400}
+{"step":"topology","start":"2026-12-02T04:18:42Z","end":"2026-12-02T04:35:21Z","rc":0,"calls":2400,"used_before":6390}
+{"step":"strong","start":"2026-12-02T04:35:21Z","end":"2026-12-02T04:38:27Z","rc":0,"calls":400,"used_before":8790}

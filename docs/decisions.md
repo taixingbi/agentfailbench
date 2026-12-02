@@ -352,3 +352,27 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 
 ### D-053 · 2026-12-02 · venv entry points repaired — ACCEPTED (P7-B02)
 - `uv sync --reinstall --offline` was run from the unchanged `uv.lock`. `make test` works again.
+
+### D-054 · 2026-12-02 · P8 exploratory design, split and harness — ACCEPTED (P8-B00)
+- **Plan:** `docs/p8_plan.md` was fixed and committed before any P8 call.
+- **Split:** `p8_dev` and `p8_eval`, 50 + 50 tasks per domain, disjoint from pilot and main.
+- **Prompts:** exploratory prompt set `v1-p8x` (v1 role hashes unchanged), plus P8 prompts for detection-only verification and logprob scoring.
+- **Harness:**
+  - fresh-seed recovery actions (REVERIFY, RETRY);
+  - REPLAN = an independent B3 repetition;
+  - source-seed controls: identity, P0a, and P0d (line break), with P0d defined outside the frozen operators.
+- **ML:** ephemeral scikit-learn; XGBoost unavailable.
+- **Boundary:** no training or tuning on P7 data.
+
+### D-055 · 2026-12-02 · P8 results recorded as exploratory; G8 PASS — ACCEPTED (P8-B07)
+- **Calls:** 10,390 (ceiling 15,000). All sessions were traffic-clean and all namespaces complete.
+- **Verifier:** the rewriting verifier lowers accuracy vs no verifier (.540 vs .655 on eval). Detection-only and continuous scores do not help, and they are poorly calibrated.
+- **Topology:** single and SC3 beat every multi-role chain.
+- **Recovery:** the risk-aware selective policy gains +.06 [.02, .10] at B2, mostly by avoiding damage. The oracle reaches .775.
+- **Prediction:** damage is not predictable (AUROC ≈ .5).
+- **Placebo:** placebo churn is .11–.18 against identity .003–.015. It is symmetric, and the P7 conclusions are invariant to the reference arm.
+- **Status:** all of the above is exploratory, for one model and one prompt family.
+
+### D-056 · 2026-12-02 · Live cross-model validation BLOCKED — ACCEPTED (P9-B01)
+- gpu-node-1 holds only Qwen2.5-7B-Instruct (plus an embedding model). Downloads, gpu-node-2, Bedrock and paid APIs are excluded.
+- A design and a manifest draft are in `docs/p9_cross_model_design.md`. No cross-model evidence exists.

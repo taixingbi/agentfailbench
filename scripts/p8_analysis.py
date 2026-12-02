@@ -613,14 +613,22 @@ def b06(S, P7):
                     ),
                 }
         out["p7_placebo_profile_EXPLORATORY_P7_data"] = prof
-        ids = [r for r in br if r["kind"] == "identity" and r["final_ok"] is not None]
-        out["p7_identity_replay_vs_source_EXPLORATORY_P7_data"] = {
-            "success_agreement": cluster_ratio(
-                [r for r in ids if r.get("src_final_ok") is not None],
-                lambda r: r["final_ok"] == r["src_final_ok"],
-                lambda r: 1,
-            ),
-        }
+        idr = {}
+        for loc, ctx in (("L1", "full"), ("L2", "full"), ("L1", "restricted")):
+            ids = [
+                r
+                for r in br
+                if r["kind"] == "identity" and r["loc"] == loc and r["ctx"] == ctx
+                and r["final_ok"] is not None and r.get("src_final_ok") is not None
+            ]
+            idr[f"{loc}/{ctx}"] = {
+                "success_agreement": cluster_ratio(
+                    ids, lambda r: r["final_ok"] == r["src_final_ok"], lambda r: 1
+                ),
+                "note": "restricted identity changes the executor's context, so it is not a "
+                "replay of the source" if ctx == "restricted" else "seed-matched replay",
+            }
+        out["p7_identity_replay_vs_source_EXPLORATORY_P7_data"] = idr
         # Conclusion sensitivity: H1/H2 with each single placebo variant as the reference arm
         sens = {}
         for h, loc in (("H1", "L2"), ("H2", "L1")):

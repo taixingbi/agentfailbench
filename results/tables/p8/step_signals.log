@@ -1,0 +1,17 @@
+{
+ "namespace": "results/raw/p8_signals/7bcd17bfe73b",
+ "jobs": 1200,
+ "calls": 1200,
+ "traffic": {
+  "samples": 11,
+  "sample_errors": 0,
+  "counter_start": 233060,
+  "counter_end": 234260,
+  "counter_delta": 1200,
+  "own_calls": 1200,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 1.0,
+  "clean": true
+ }
+}

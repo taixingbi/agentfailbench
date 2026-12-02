@@ -1,0 +1,31 @@
+{"preflight": {"ok": true, "checks": {"engine_version": true, "model_served": true, "max_model_len": true}, "engine_version": "0.17.1"}}
+{
+ "session": "20261202T041842Z",
+ "config_hash": "sha256:3764125d1be0deddc0a80abd62ff995bff7a2517ede7759bcf3afccc7b44b116",
+ "executed": 1200,
+ "own_calls": 2400,
+ "input_tokens_server_reported": 2277500,
+ "output_tokens_server_reported": 267311,
+ "calls_server_reported": 2400,
+ "calls_usage_unavailable": 0,
+ "traffic": {
+  "samples": 67,
+  "sample_errors": 0,
+  "counter_start": 238250,
+  "counter_end": 240650,
+  "counter_delta": 2400,
+  "own_calls": 2400,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": true
+ },
+ "error": null,
+ "summary": {
+  "namespace_dir": "results/raw/p8_topology/3764125d1be0",
+  "planned": 1200,
+  "already_completed": 0,
+  "executed": 1200,
+  "remaining": 0
+ }
+}

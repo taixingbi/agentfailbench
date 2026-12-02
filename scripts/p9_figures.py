@@ -123,9 +123,13 @@ def fig_placebo(p8, out):
            [prof[k]["signed_change_placebo_minus_identity"]["ci95"] for k in keys], C["acc"],
            "signed change (placebo − identity)", -0.12)
     idr = p8["b06"].get("p7_identity_replay_vs_source_EXPLORATORY_P7_data", {})
-    agree = (idr.get("success_agreement") or {}).get("est")
-    if agree is not None:
-        ax.set_title(f"Identity replay success agreement with source: {agree:.3f}", fontsize=8)
+    a1 = (idr.get("L1/full", {}).get("success_agreement") or {}).get("est")
+    a2 = (idr.get("L2/full", {}).get("success_agreement") or {}).get("est")
+    if a1 is not None and a2 is not None:
+        ax.set_title(
+            f"Seed-matched identity replay success agreement: L1 {a1:.3f}, L2 {a2:.3f}",
+            fontsize=8,
+        )
     ax.axvline(0, color="k", lw=0.6)
     ax.set_yticks(ys, keys)
     ax.set_xlabel("Rate / difference vs matched identity branch (P7 data, exploratory)")

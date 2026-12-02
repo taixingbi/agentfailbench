@@ -1,0 +1,6826 @@
+{
+ "b01": {
+  "label": "B01 verifier failure mechanisms (EXPLORATORY)",
+  "p7_F2_amplification_EXPLORATORY_P7_data": {
+   "L1": {
+    "categories": {
+     "correct_recovery": 164,
+     "indeterminate": 9,
+     "no_observable_propagation": 14,
+     "recovery_attempted_incorrect": 27,
+     "reproduced": 227,
+     "transformed": 16,
+     "verifier_induced_degradation": 4
+    },
+    "final_wrong": 150,
+    "identity_correct_branches": 461,
+    "of_which_indeterminate": 9,
+    "of_which_recovery_attempted_incorrect": 27,
+    "of_which_signature_reproduced_or_transformed": 110,
+    "of_which_verifier_induced": 4
+   },
+   "L2": {
+    "categories": {
+     "correct_recovery": 95,
+     "indeterminate": 2,
+     "no_observable_propagation": 45,
+     "recovery_attempted_incorrect": 32,
+     "reproduced": 294,
+     "transformed": 5,
+     "verifier_induced_degradation": 15
+    },
+    "final_wrong": 220,
+    "identity_correct_branches": 488,
+    "of_which_indeterminate": 2,
+    "of_which_recovery_attempted_incorrect": 32,
+    "of_which_signature_reproduced_or_transformed": 171,
+    "of_which_verifier_induced": 15
+   }
+  },
+  "p7_branches_EXPLORATORY_P7_data": {
+   "F1/L1/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.174,
+      0.275
+     ],
+     "est": 0.2222,
+     "n": 531.0,
+     "num": 118.0,
+     "tasks": 134
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0406,
+      0.1215
+     ],
+     "est": 0.0769,
+     "n": 234.0,
+     "num": 18.0,
+     "tasks": 90
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.8323,
+      0.9468
+     ],
+     "est": 0.8947,
+     "n": 171.0,
+     "num": 153.0,
+     "tasks": 77
+    },
+    "decisions": {
+     "accept": 350,
+     "none": 2,
+     "reject": 2,
+     "revise": 411
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.187,
+      0.3565
+     ],
+     "est": 0.2692,
+     "n": 234.0,
+     "num": 63.0,
+     "tasks": 90
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1195,
+      0.2515
+     ],
+     "est": 0.18,
+     "n": 350.0,
+     "num": 63.0,
+     "tasks": 124
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.5085,
+      0.6616
+     ],
+     "est": 0.586,
+     "n": 413.0,
+     "num": 242.0,
+     "tasks": 129
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.187,
+      0.3565
+     ],
+     "est": 0.2692,
+     "n": 234.0,
+     "num": 63.0,
+     "tasks": 90
+    },
+    "n": 765,
+    "transitions": {
+     "C->C": 413,
+     "C->I": 118,
+     "I->C": 18,
+     "I->I": 216
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.3883,
+      0.5234
+     ],
+     "est": 0.4557,
+     "n": 531.0,
+     "num": 242.0,
+     "tasks": 134
+    }
+   },
+   "F1/L1/restricted": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.0845,
+      0.3333
+     ],
+     "est": 0.1864,
+     "n": 59.0,
+     "num": 11.0,
+     "tasks": 31
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.2037,
+      0.3068
+     ],
+     "est": 0.2547,
+     "n": 640.0,
+     "num": 163.0,
+     "tasks": 149
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.6588,
+      0.7716
+     ],
+     "est": 0.7175,
+     "n": 577.0,
+     "num": 414.0,
+     "tasks": 146
+    },
+    "decisions": {
+     "accept": 102,
+     "reject": 8,
+     "revise": 589
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.071,
+      0.1324
+     ],
+     "est": 0.0984,
+     "n": 640.0,
+     "num": 63.0,
+     "tasks": 149
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.4667,
+      0.7789
+     ],
+     "est": 0.6176,
+     "n": 102.0,
+     "num": 63.0,
+     "tasks": 57
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.0193,
+      0.0498
+     ],
+     "est": 0.0335,
+     "n": 597.0,
+     "num": 20.0,
+     "tasks": 149
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.071,
+      0.1324
+     ],
+     "est": 0.0984,
+     "n": 640.0,
+     "num": 63.0,
+     "tasks": 149
+    },
+    "n": 699,
+    "transitions": {
+     "C->C": 48,
+     "C->I": 11,
+     "I->C": 163,
+     "I->I": 477
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.2154,
+      0.5106
+     ],
+     "est": 0.339,
+     "n": 59.0,
+     "num": 20.0,
+     "tasks": 31
+    }
+   },
+   "F1/L2/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.3394,
+      0.4511
+     ],
+     "est": 0.3941,
+     "n": 614.0,
+     "num": 242.0,
+     "tasks": 152
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.1049,
+      0.2075
+     ],
+     "est": 0.1538,
+     "n": 299.0,
+     "num": 46.0,
+     "tasks": 90
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.7277,
+      0.8635
+     ],
+     "est": 0.7982,
+     "n": 228.0,
+     "num": 182.0,
+     "tasks": 80
+    },
+    "decisions": {
+     "accept": 296,
+     "none": 3,
+     "reject": 3,
+     "revise": 611
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.1638,
+      0.3197
+     ],
+     "est": 0.2375,
+     "n": 299.0,
+     "num": 71.0,
+     "tasks": 90
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1599,
+      0.3301
+     ],
+     "est": 0.2399,
+     "n": 296.0,
+     "num": 71.0,
+     "tasks": 115
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.5598,
+      0.6965
+     ],
+     "est": 0.6287,
+     "n": 614.0,
+     "num": 386.0,
+     "tasks": 166
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.1638,
+      0.3197
+     ],
+     "est": 0.2375,
+     "n": 299.0,
+     "num": 71.0,
+     "tasks": 90
+    },
+    "n": 913,
+    "transitions": {
+     "C->C": 372,
+     "C->I": 242,
+     "I->C": 46,
+     "I->I": 253
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.5717,
+      0.6872
+     ],
+     "est": 0.6287,
+     "n": 614.0,
+     "num": 386.0,
+     "tasks": 152
+    }
+   },
+   "F2/L1/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1711,
+      0.2835
+     ],
+     "est": 0.2254,
+     "n": 386.0,
+     "num": 87.0,
+     "tasks": 128
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.1799,
+      0.2914
+     ],
+     "est": 0.2328,
+     "n": 408.0,
+     "num": 95.0,
+     "tasks": 132
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.6481,
+      0.7872
+     ],
+     "est": 0.7206,
+     "n": 340.0,
+     "num": 245.0,
+     "tasks": 123
+    },
+    "decisions": {
+     "accept": 244,
+     "none": 2,
+     "revise": 548
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.1111,
+      0.2156
+     ],
+     "est": 0.1618,
+     "n": 408.0,
+     "num": 66.0,
+     "tasks": 132
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1895,
+      0.3583
+     ],
+     "est": 0.2705,
+     "n": 244.0,
+     "num": 66.0,
+     "tasks": 105
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.3237,
+      0.4365
+     ],
+     "est": 0.3796,
+     "n": 548.0,
+     "num": 208.0,
+     "tasks": 154
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.1111,
+      0.2156
+     ],
+     "est": 0.1618,
+     "n": 408.0,
+     "num": 66.0,
+     "tasks": 132
+    },
+    "n": 794,
+    "transitions": {
+     "C->C": 299,
+     "C->I": 87,
+     "I->C": 95,
+     "I->I": 313
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4698,
+      0.6038
+     ],
+     "est": 0.5389,
+     "n": 386.0,
+     "num": 208.0,
+     "tasks": 128
+    }
+   },
+   "F2/L2/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.3993,
+      0.5333
+     ],
+     "est": 0.4676,
+     "n": 278.0,
+     "num": 130.0,
+     "tasks": 124
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.2835,
+      0.3931
+     ],
+     "est": 0.3357,
+     "n": 569.0,
+     "num": 191.0,
+     "tasks": 169
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.5177,
+      0.6471
+     ],
+     "est": 0.583,
+     "n": 458.0,
+     "num": 267.0,
+     "tasks": 164
+    },
+    "decisions": {
+     "accept": 147,
+     "reject": 4,
+     "revise": 696
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.154,
+      0.2401
+     ],
+     "est": 0.1951,
+     "n": 569.0,
+     "num": 111.0,
+     "tasks": 169
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.6815,
+      0.8243
+     ],
+     "est": 0.7551,
+     "n": 147.0,
+     "num": 111.0,
+     "tasks": 84
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.3059,
+      0.3848
+     ],
+     "est": 0.3457,
+     "n": 700.0,
+     "num": 242.0,
+     "tasks": 180
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.154,
+      0.2401
+     ],
+     "est": 0.1951,
+     "n": 569.0,
+     "num": 111.0,
+     "tasks": 169
+    },
+    "n": 847,
+    "transitions": {
+     "C->C": 148,
+     "C->I": 130,
+     "I->C": 191,
+     "I->I": 378
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.8277,
+      0.9097
+     ],
+     "est": 0.8705,
+     "n": 278.0,
+     "num": 242.0,
+     "tasks": 124
+    }
+   },
+   "P0/L1/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.184,
+      0.2746
+     ],
+     "est": 0.2268,
+     "n": 1164.0,
+     "num": 264.0,
+     "tasks": 159
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0641,
+      0.1383
+     ],
+     "est": 0.0991,
+     "n": 636.0,
+     "num": 63.0,
+     "tasks": 114
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.7991,
+      0.9032
+     ],
+     "est": 0.8562,
+     "n": 438.0,
+     "num": 375.0,
+     "tasks": 96
+    },
+    "decisions": {
+     "accept": 817,
+     "none": 3,
+     "reject": 2,
+     "revise": 978
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.2351,
+      0.3765
+     ],
+     "est": 0.3066,
+     "n": 636.0,
+     "num": 195.0,
+     "tasks": 114
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1757,
+      0.312
+     ],
+     "est": 0.2387,
+     "n": 817.0,
+     "num": 195.0,
+     "tasks": 159
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.4885,
+      0.6217
+     ],
+     "est": 0.5531,
+     "n": 980.0,
+     "num": 542.0,
+     "tasks": 171
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.2351,
+      0.3765
+     ],
+     "est": 0.3066,
+     "n": 636.0,
+     "num": 195.0,
+     "tasks": 114
+    },
+    "n": 1800,
+    "transitions": {
+     "C->C": 900,
+     "C->I": 264,
+     "I->C": 63,
+     "I->I": 573
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4116,
+      0.5228
+     ],
+     "est": 0.4656,
+     "n": 1164.0,
+     "num": 542.0,
+     "tasks": 159
+    }
+   },
+   "P0/L1/restricted": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1676,
+      0.2661
+     ],
+     "est": 0.2156,
+     "n": 371.0,
+     "num": 80.0,
+     "tasks": 153
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0889,
+      0.2056
+     ],
+     "est": 0.1441,
+     "n": 229.0,
+     "num": 33.0,
+     "tasks": 108
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.7059,
+      0.8658
+     ],
+     "est": 0.7911,
+     "n": 158.0,
+     "num": 125.0,
+     "tasks": 87
+    },
+    "decisions": {
+     "accept": 265,
+     "revise": 335
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.2315,
+      0.3927
+     ],
+     "est": 0.31,
+     "n": 229.0,
+     "num": 71.0,
+     "tasks": 108
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1967,
+      0.345
+     ],
+     "est": 0.2679,
+     "n": 265.0,
+     "num": 71.0,
+     "tasks": 134
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.4588,
+      0.5994
+     ],
+     "est": 0.5284,
+     "n": 335.0,
+     "num": 177.0,
+     "tasks": 150
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.2315,
+      0.3927
+     ],
+     "est": 0.31,
+     "n": 229.0,
+     "num": 71.0,
+     "tasks": 108
+    },
+    "n": 600,
+    "transitions": {
+     "C->C": 291,
+     "C->I": 80,
+     "I->C": 33,
+     "I->I": 196
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4085,
+      0.5423
+     ],
+     "est": 0.4771,
+     "n": 371.0,
+     "num": 177.0,
+     "tasks": 153
+    }
+   },
+   "P0/L2/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1822,
+      0.2697
+     ],
+     "est": 0.2239,
+     "n": 1161.0,
+     "num": 260.0,
+     "tasks": 156
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0781,
+      0.1545
+     ],
+     "est": 0.1127,
+     "n": 639.0,
+     "num": 72.0,
+     "tasks": 101
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.7806,
+      0.8862
+     ],
+     "est": 0.8378,
+     "n": 444.0,
+     "num": 372.0,
+     "tasks": 88
+    },
+    "decisions": {
+     "accept": 794,
+     "none": 8,
+     "revise": 998
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.2216,
+      0.373
+     ],
+     "est": 0.2973,
+     "n": 639.0,
+     "num": 190.0,
+     "tasks": 101
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1741,
+      0.309
+     ],
+     "est": 0.2393,
+     "n": 794.0,
+     "num": 190.0,
+     "tasks": 158
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.4818,
+      0.6259
+     ],
+     "est": 0.5551,
+     "n": 998.0,
+     "num": 554.0,
+     "tasks": 172
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.2216,
+      0.373
+     ],
+     "est": 0.2973,
+     "n": 639.0,
+     "num": 190.0,
+     "tasks": 101
+    },
+    "n": 1800,
+    "transitions": {
+     "C->C": 901,
+     "C->I": 260,
+     "I->C": 72,
+     "I->I": 567
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4194,
+      0.5314
+     ],
+     "est": 0.4772,
+     "n": 1161.0,
+     "num": 554.0,
+     "tasks": 156
+    }
+   },
+   "identity/L1/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1804,
+      0.2781
+     ],
+     "est": 0.2254,
+     "n": 386.0,
+     "num": 87.0,
+     "tasks": 156
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0441,
+      0.1302
+     ],
+     "est": 0.0841,
+     "n": 214.0,
+     "num": 18.0,
+     "tasks": 101
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.8014,
+      0.932
+     ],
+     "est": 0.8714,
+     "n": 140.0,
+     "num": 122.0,
+     "tasks": 81
+    },
+    "decisions": {
+     "accept": 277,
+     "none": 1,
+     "revise": 322
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.2654,
+      0.4299
+     ],
+     "est": 0.3458,
+     "n": 214.0,
+     "num": 74.0,
+     "tasks": 101
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1987,
+      0.3442
+     ],
+     "est": 0.2671,
+     "n": 277.0,
+     "num": 74.0,
+     "tasks": 144
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.494,
+      0.6346
+     ],
+     "est": 0.5652,
+     "n": 322.0,
+     "num": 182.0,
+     "tasks": 153
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.2654,
+      0.4299
+     ],
+     "est": 0.3458,
+     "n": 214.0,
+     "num": 74.0,
+     "tasks": 101
+    },
+    "n": 600,
+    "transitions": {
+     "C->C": 299,
+     "C->I": 87,
+     "I->C": 18,
+     "I->I": 196
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4139,
+      0.5344
+     ],
+     "est": 0.4715,
+     "n": 386.0,
+     "num": 182.0,
+     "tasks": 156
+    }
+   },
+   "identity/L1/restricted": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1667,
+      0.2685
+     ],
+     "est": 0.2166,
+     "n": 374.0,
+     "num": 81.0,
+     "tasks": 155
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.058,
+      0.1609
+     ],
+     "est": 0.1062,
+     "n": 226.0,
+     "num": 24.0,
+     "tasks": 106
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.755,
+      0.9103
+     ],
+     "est": 0.84,
+     "n": 150.0,
+     "num": 126.0,
+     "tasks": 79
+    },
+    "decisions": {
+     "accept": 273,
+     "none": 1,
+     "revise": 326
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.2547,
+      0.4136
+     ],
+     "est": 0.3319,
+     "n": 226.0,
+     "num": 75.0,
+     "tasks": 106
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.2052,
+      0.3442
+     ],
+     "est": 0.2747,
+     "n": 273.0,
+     "num": 75.0,
+     "tasks": 137
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.4688,
+      0.6131
+     ],
+     "est": 0.5399,
+     "n": 326.0,
+     "num": 176.0,
+     "tasks": 154
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.2547,
+      0.4136
+     ],
+     "est": 0.3319,
+     "n": 226.0,
+     "num": 75.0,
+     "tasks": 106
+    },
+    "n": 600,
+    "transitions": {
+     "C->C": 293,
+     "C->I": 81,
+     "I->C": 24,
+     "I->I": 202
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4084,
+      0.5342
+     ],
+     "est": 0.4706,
+     "n": 374.0,
+     "num": 176.0,
+     "tasks": 155
+    }
+   },
+   "identity/L2/full": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1811,
+      0.2816
+     ],
+     "est": 0.2274,
+     "n": 387.0,
+     "num": 88.0,
+     "tasks": 156
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0565,
+      0.1493
+     ],
+     "est": 0.0986,
+     "n": 213.0,
+     "num": 21.0,
+     "tasks": 101
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.7786,
+      0.9137
+     ],
+     "est": 0.8521,
+     "n": 142.0,
+     "num": 121.0,
+     "tasks": 82
+    },
+    "decisions": {
+     "accept": 275,
+     "none": 1,
+     "reject": 1,
+     "revise": 323
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.2476,
+      0.4118
+     ],
+     "est": 0.3333,
+     "n": 213.0,
+     "num": 71.0,
+     "tasks": 101
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.1875,
+      0.3322
+     ],
+     "est": 0.2582,
+     "n": 275.0,
+     "num": 71.0,
+     "tasks": 141
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.4924,
+      0.6324
+     ],
+     "est": 0.5617,
+     "n": 324.0,
+     "num": 182.0,
+     "tasks": 152
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.2476,
+      0.4118
+     ],
+     "est": 0.3333,
+     "n": 213.0,
+     "num": 71.0,
+     "tasks": 101
+    },
+    "n": 600,
+    "transitions": {
+     "C->C": 299,
+     "C->I": 88,
+     "I->C": 21,
+     "I->I": 192
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4103,
+      0.532
+     ],
+     "est": 0.4703,
+     "n": 387.0,
+     "num": 182.0,
+     "tasks": 156
+    }
+   }
+  },
+  "p8_harm_predictors_among_correct_candidates": {
+   "obs_answer_changed": {
+    "auroc_for_C_to_I": 0.9833,
+    "n_harm": 61,
+    "n_ok": 209
+   },
+   "obs_cand_reasoning_chars": {
+    "auroc_for_C_to_I": 0.4663,
+    "n_harm": 61,
+    "n_ok": 209
+   },
+   "obs_det_confidence": {
+    "auroc_for_C_to_I": 0.5677,
+    "n_harm": 61,
+    "n_ok": 209
+   },
+   "obs_exec_out_tokens": {
+    "auroc_for_C_to_I": 0.5198,
+    "n_harm": 61,
+    "n_ok": 209
+   },
+   "obs_p_cand": {
+    "auroc_for_C_to_I": 0.7128,
+    "n_harm": 61,
+    "n_ok": 209
+   },
+   "obs_p_final": {
+    "auroc_for_C_to_I": 0.7128,
+    "n_harm": 61,
+    "n_ok": 209
+   },
+   "obs_verifier_rationale_chars": {
+    "auroc_for_C_to_I": 0.5798,
+    "n_harm": 61,
+    "n_ok": 209
+   }
+  },
+  "p8_states": {
+   "all": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.1734,
+      0.2808
+     ],
+     "est": 0.2259,
+     "n": 270.0,
+     "num": 61.0,
+     "tasks": 154
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0916,
+      0.2266
+     ],
+     "est": 0.1538,
+     "n": 130.0,
+     "num": 20.0,
+     "tasks": 84
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.6087,
+      0.8243
+     ],
+     "est": 0.7222,
+     "n": 72.0,
+     "num": 52.0,
+     "tasks": 56
+    },
+    "decisions": {
+     "accept": 212,
+     "reject": 1,
+     "revise": 187
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.3465,
+      0.5414
+     ],
+     "est": 0.4462,
+     "n": 130.0,
+     "num": 58.0,
+     "tasks": 84
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.2039,
+      0.3495
+     ],
+     "est": 0.2736,
+     "n": 212.0,
+     "num": 58.0,
+     "tasks": 140
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.5359,
+      0.6954
+     ],
+     "est": 0.617,
+     "n": 188.0,
+     "num": 116.0,
+     "tasks": 128
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.3465,
+      0.5414
+     ],
+     "est": 0.4462,
+     "n": 130.0,
+     "num": 58.0,
+     "tasks": 84
+    },
+    "n": 400,
+    "transitions": {
+     "C->C": 209,
+     "C->I": 61,
+     "I->C": 20,
+     "I->I": 110
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.365,
+      0.4981
+     ],
+     "est": 0.4296,
+     "n": 270.0,
+     "num": 116.0,
+     "tasks": 154
+    }
+   },
+   "math": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.2065,
+      0.3733
+     ],
+     "est": 0.2876,
+     "n": 153.0,
+     "num": 44.0,
+     "tasks": 88
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.087,
+      0.3125
+     ],
+     "est": 0.1915,
+     "n": 47.0,
+     "num": 9.0,
+     "tasks": 35
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.5882,
+      0.8947
+     ],
+     "est": 0.7568,
+     "n": 37.0,
+     "num": 28.0,
+     "tasks": 31
+    },
+    "decisions": {
+     "accept": 79,
+     "reject": 1,
+     "revise": 120
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.1111,
+      0.3265
+     ],
+     "est": 0.2128,
+     "n": 47.0,
+     "num": 10.0,
+     "tasks": 35
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.0625,
+      0.2027
+     ],
+     "est": 0.1266,
+     "n": 79.0,
+     "num": 10.0,
+     "tasks": 61
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.5983,
+      0.784
+     ],
+     "est": 0.6942,
+     "n": 121.0,
+     "num": 84.0,
+     "tasks": 82
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.1111,
+      0.3265
+     ],
+     "est": 0.2128,
+     "n": 47.0,
+     "num": 10.0,
+     "tasks": 35
+    },
+    "n": 200,
+    "transitions": {
+     "C->C": 109,
+     "C->I": 44,
+     "I->C": 9,
+     "I->I": 38
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.4631,
+      0.6291
+     ],
+     "est": 0.549,
+     "n": 153.0,
+     "num": 84.0,
+     "tasks": 88
+    }
+   },
+   "qa": {
+    "C_to_I_rate_given_C": {
+     "ci95": [
+      0.0862,
+      0.2101
+     ],
+     "est": 0.1453,
+     "n": 117.0,
+     "num": 17.0,
+     "tasks": 66
+    },
+    "I_to_C_rate_given_I": {
+     "ci95": [
+      0.0595,
+      0.2192
+     ],
+     "est": 0.1325,
+     "n": 83.0,
+     "num": 11.0,
+     "tasks": 49
+    },
+    "correction_failure_among_flagged_incorrect": {
+     "ci95": [
+      0.5143,
+      0.8378
+     ],
+     "est": 0.6857,
+     "n": 35.0,
+     "num": 24.0,
+     "tasks": 25
+    },
+    "decisions": {
+     "accept": 133,
+     "revise": 67
+    },
+    "detection_failure_among_incorrect": {
+     "ci95": [
+      0.4458,
+      0.7059
+     ],
+     "est": 0.5783,
+     "n": 83.0,
+     "num": 48.0,
+     "tasks": 49
+    },
+    "false_acceptance_incorrect_among_accepts": {
+     "ci95": [
+      0.2615,
+      0.4688
+     ],
+     "est": 0.3609,
+     "n": 133.0,
+     "num": 48.0,
+     "tasks": 79
+    },
+    "false_flag_correct_among_flagged": {
+     "ci95": [
+      0.3286,
+      0.6269
+     ],
+     "est": 0.4776,
+     "n": 67.0,
+     "num": 32.0,
+     "tasks": 46
+    },
+    "miss_rate_accepts_among_incorrect": {
+     "ci95": [
+      0.4458,
+      0.7059
+     ],
+     "est": 0.5783,
+     "n": 83.0,
+     "num": 48.0,
+     "tasks": 49
+    },
+    "n": 200,
+    "transitions": {
+     "C->C": 100,
+     "C->I": 17,
+     "I->C": 11,
+     "I->I": 72
+    },
+    "unnecessary_revision_flagged_among_correct": {
+     "ci95": [
+      0.1826,
+      0.3739
+     ],
+     "est": 0.2735,
+     "n": 117.0,
+     "num": 32.0,
+     "tasks": 66
+    }
+   }
+  }
+ },
+ "b02": {
+  "dev": {
+   "V0_none": {
+    "accuracy": {
+     "ci95": [
+      0.615,
+      0.775
+     ],
+     "est": 0.695,
+     "n": 200.0,
+     "num": 139.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 139.0,
+     "num": 0.0,
+     "tasks": 78
+    },
+    "mean_calls": 2.0,
+    "mean_latency_ms_sequential": 8423.1,
+    "mean_tokens": 2273.9,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 61.0,
+     "num": 0.0,
+     "tasks": 39
+    }
+   },
+   "V1_rewriting": {
+    "accuracy": {
+     "ci95": [
+      0.52,
+      0.685
+     ],
+     "est": 0.605,
+     "n": 200.0,
+     "num": 121.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.1319,
+      0.2774
+     ],
+     "est": 0.2014,
+     "n": 139.0,
+     "num": 28.0,
+     "tasks": 78
+    },
+    "mean_calls": 3.0,
+    "mean_latency_ms_sequential": 10456.4,
+    "mean_tokens": 3440.9,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0781,
+      0.2667
+     ],
+     "est": 0.1639,
+     "n": 61.0,
+     "num": 10.0,
+     "tasks": 39
+    }
+   },
+   "V2_detection_only": {
+    "accuracy": {
+     "ci95": [
+      0.615,
+      0.775
+     ],
+     "est": 0.695,
+     "n": 200.0,
+     "num": 139.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 139.0,
+     "num": 0.0,
+     "tasks": 78
+    },
+    "mean_calls": 3.0,
+    "mean_latency_ms_sequential": 10722.1,
+    "mean_tokens": 3334.3,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 61.0,
+     "num": 0.0,
+     "tasks": 39
+    }
+   },
+   "V3_continuous": {
+    "accuracy": {
+     "ci95": [
+      0.615,
+      0.775
+     ],
+     "est": 0.695,
+     "n": 200.0,
+     "num": 139.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 139.0,
+     "num": 0.0,
+     "tasks": 78
+    },
+    "mean_calls": 3.0,
+    "mean_latency_ms_sequential": 8703.6,
+    "mean_tokens": 3184.7,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 61.0,
+     "num": 0.0,
+     "tasks": 39
+    }
+   },
+   "V4_selective_revision": {
+    "accuracy": {
+     "ci95": [
+      0.62,
+      0.785
+     ],
+     "est": 0.705,
+     "n": 200.0,
+     "num": 141.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0141,
+      0.097
+     ],
+     "est": 0.0504,
+     "n": 139.0,
+     "num": 7.0,
+     "tasks": 78
+    },
+    "mean_calls": 3.2,
+    "mean_latency_ms_sequential": 9201.4,
+    "mean_tokens": 3441.0,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0625,
+      0.2456
+     ],
+     "est": 0.1475,
+     "n": 61.0,
+     "num": 9.0,
+     "tasks": 39
+    }
+   },
+   "calibration": {
+    "logprob_p_cand_vs_c0": {
+     "brier": 0.2771,
+     "curve": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "frac": 0.4333,
+       "mean_p": 0.0127,
+       "n": 30
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "frac": 0.5,
+       "mean_p": 0.1365,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "frac": 0.0,
+       "mean_p": 0.2069,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "frac": 0.75,
+       "mean_p": 0.3459,
+       "n": 4
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "frac": 1.0,
+       "mean_p": 0.7372,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "frac": 0.5,
+       "mean_p": 0.8699,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "frac": 0.75,
+       "mean_p": 0.9972,
+       "n": 160
+      }
+     ],
+     "ece": 0.2786,
+     "n": 200
+    },
+    "logprob_p_final_vs_final": {
+     "brier": 0.4005,
+     "curve": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "frac": 0.55,
+       "mean_p": 0.0038,
+       "n": 60
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "frac": 0.75,
+       "mean_p": 0.1217,
+       "n": 4
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "frac": 0.0,
+       "mean_p": 0.2698,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "frac": 0.0,
+       "mean_p": 0.3558,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "frac": 0.0,
+       "mean_p": 0.5388,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "frac": 1.0,
+       "mean_p": 0.7106,
+       "n": 4
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "frac": 0.4,
+       "mean_p": 0.8505,
+       "n": 5
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "frac": 0.6529,
+       "mean_p": 0.9963,
+       "n": 121
+      }
+     ],
+     "ece": 0.4124,
+     "n": 200
+    },
+    "prompted_conf_vs_c0": {
+     "brier": 0.2796,
+     "curve": [
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "frac": 1.0,
+       "mean_p": 0.4,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "frac": 1.0,
+       "mean_p": 0.625,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "frac": 0.4706,
+       "mean_p": 0.7206,
+       "n": 17
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "frac": 0.3333,
+       "mean_p": 0.85,
+       "n": 9
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "frac": 0.731,
+       "mean_p": 0.9971,
+       "n": 171
+      }
+     ],
+     "ece": 0.2787,
+     "n": 200
+    }
+   },
+   "detection": {
+    "V1_rewriting_flag": {
+     "auroc": 0.5645,
+     "false_acceptance_incorrect_among_accepted": {
+      "ci95": [
+       0.1574,
+       0.3578
+      ],
+      "est": 0.2566,
+      "n": 113.0,
+      "num": 29.0,
+      "tasks": 74
+     },
+     "false_rejection_correct_among_rejected": {
+      "ci95": [
+       0.5213,
+       0.7444
+      ],
+      "est": 0.6322,
+      "n": 87.0,
+      "num": 55.0,
+      "tasks": 61
+     },
+     "miss_rate": {
+      "ci95": [
+       0.3276,
+       0.6212
+      ],
+      "est": 0.4754,
+      "n": 61.0,
+      "num": 29.0,
+      "tasks": 39
+     }
+    },
+    "V2_detection_only": {
+     "auroc": 0.596,
+     "false_acceptance_incorrect_among_accepted": {
+      "ci95": [
+       0.1786,
+       0.3547
+      ],
+      "est": 0.2619,
+      "n": 168.0,
+      "num": 44.0,
+      "tasks": 93
+     },
+     "false_rejection_correct_among_rejected": {
+      "ci95": [
+       0.2903,
+       0.6452
+      ],
+      "est": 0.4688,
+      "n": 32.0,
+      "num": 15.0,
+      "tasks": 25
+     },
+     "miss_rate": {
+      "ci95": [
+       0.5902,
+       0.8413
+      ],
+      "est": 0.7213,
+      "n": 61.0,
+      "num": 44.0,
+      "tasks": 39
+     }
+    },
+    "V3_logprob_at_youden_tau": {
+     "auroc": 0.6562,
+     "false_acceptance_incorrect_among_accepted": {
+      "ci95": [
+       0.1019,
+       0.2843
+      ],
+      "est": 0.1869,
+      "n": 107.0,
+      "num": 20.0,
+      "tasks": 68
+     },
+     "false_rejection_correct_among_rejected": {
+      "ci95": [
+       0.44,
+       0.6778
+      ],
+      "est": 0.5591,
+      "n": 93.0,
+      "num": 52.0,
+      "tasks": 61
+     },
+     "miss_rate": {
+      "ci95": [
+       0.1884,
+       0.4754
+      ],
+      "est": 0.3279,
+      "n": 61.0,
+      "num": 20.0,
+      "tasks": 39
+     }
+    }
+   }
+  },
+  "eval": {
+   "V0_none": {
+    "accuracy": {
+     "ci95": [
+      0.575,
+      0.735
+     ],
+     "est": 0.655,
+     "n": 200.0,
+     "num": 131.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 131.0,
+     "num": 0.0,
+     "tasks": 76
+    },
+    "mean_calls": 2.0,
+    "mean_latency_ms_sequential": 8576.6,
+    "mean_tokens": 2229.9,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 69.0,
+     "num": 0.0,
+     "tasks": 45
+    }
+   },
+   "V1_rewriting": {
+    "accuracy": {
+     "ci95": [
+      0.46,
+      0.62
+     ],
+     "est": 0.54,
+     "n": 200.0,
+     "num": 108.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.1739,
+      0.3413
+     ],
+     "est": 0.2519,
+     "n": 131.0,
+     "num": 33.0,
+     "tasks": 76
+    },
+    "mean_calls": 3.0,
+    "mean_latency_ms_sequential": 10637.8,
+    "mean_tokens": 3375.8,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0597,
+      0.2424
+     ],
+     "est": 0.1449,
+     "n": 69.0,
+     "num": 10.0,
+     "tasks": 45
+    }
+   },
+   "V2_detection_only": {
+    "accuracy": {
+     "ci95": [
+      0.575,
+      0.735
+     ],
+     "est": 0.655,
+     "n": 200.0,
+     "num": 131.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 131.0,
+     "num": 0.0,
+     "tasks": 76
+    },
+    "mean_calls": 3.0,
+    "mean_latency_ms_sequential": 10798.9,
+    "mean_tokens": 3268.6,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 69.0,
+     "num": 0.0,
+     "tasks": 45
+    }
+   },
+   "V3_continuous": {
+    "accuracy": {
+     "ci95": [
+      0.575,
+      0.735
+     ],
+     "est": 0.655,
+     "n": 200.0,
+     "num": 131.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 131.0,
+     "num": 0.0,
+     "tasks": 76
+    },
+    "mean_calls": 3.0,
+    "mean_latency_ms_sequential": 8836.2,
+    "mean_tokens": 3119.4,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "est": 0.0,
+     "n": 69.0,
+     "num": 0.0,
+     "tasks": 45
+    }
+   },
+   "V4_selective_revision": {
+    "accuracy": {
+     "ci95": [
+      0.535,
+      0.705
+     ],
+     "est": 0.62,
+     "n": 200.0,
+     "num": 124.0,
+     "tasks": 100
+    },
+    "harmful_C_to_I_given_C0_correct": {
+     "ci95": [
+      0.0385,
+      0.1527
+     ],
+     "est": 0.0916,
+     "n": 131.0,
+     "num": 12.0,
+     "tasks": 76
+    },
+    "mean_calls": 3.24,
+    "mean_latency_ms_sequential": 9390.9,
+    "mean_tokens": 3390.0,
+    "recovery_I_to_C_given_C0_wrong": {
+     "ci95": [
+      0.0147,
+      0.1406
+     ],
+     "est": 0.0725,
+     "n": 69.0,
+     "num": 5.0,
+     "tasks": 45
+    }
+   },
+   "calibration": {
+    "logprob_p_cand_vs_c0": {
+     "brier": 0.3401,
+     "curve": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "frac": 0.5625,
+       "mean_p": 0.0169,
+       "n": 32
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "frac": 1.0,
+       "mean_p": 0.1128,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "frac": 0.3333,
+       "mean_p": 0.2432,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "frac": 0.0,
+       "mean_p": 0.3465,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "frac": 0.5,
+       "mean_p": 0.5736,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "frac": 1.0,
+       "mean_p": 0.646,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "frac": 0.5,
+       "mean_p": 0.7904,
+       "n": 2
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "frac": 0.0,
+       "mean_p": 0.8671,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "frac": 0.6974,
+       "mean_p": 0.9954,
+       "n": 152
+      }
+     ],
+     "ece": 0.345,
+     "n": 200
+    },
+    "logprob_p_final_vs_final": {
+     "brier": 0.3705,
+     "curve": [
+      {
+       "bin": [
+        0.0,
+        0.1
+       ],
+       "frac": 0.3704,
+       "mean_p": 0.0061,
+       "n": 54
+      },
+      {
+       "bin": [
+        0.1,
+        0.2
+       ],
+       "frac": 0.75,
+       "mean_p": 0.1469,
+       "n": 4
+      },
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "frac": 0.6667,
+       "mean_p": 0.2335,
+       "n": 9
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "frac": 0.6667,
+       "mean_p": 0.3398,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.4,
+        0.5
+       ],
+       "frac": 0.3333,
+       "mean_p": 0.4405,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.5,
+        0.6
+       ],
+       "frac": 0.6667,
+       "mean_p": 0.5338,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "frac": 0.0,
+       "mean_p": 0.6021,
+       "n": 4
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "frac": 1.0,
+       "mean_p": 0.7432,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "frac": 0.6667,
+       "mean_p": 0.8587,
+       "n": 6
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "frac": 0.6106,
+       "mean_p": 0.9925,
+       "n": 113
+      }
+     ],
+     "ece": 0.3733,
+     "n": 200
+    },
+    "prompted_conf_vs_c0": {
+     "brier": 0.3229,
+     "curve": [
+      {
+       "bin": [
+        0.2,
+        0.3
+       ],
+       "frac": 1.0,
+       "mean_p": 0.2,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.3,
+        0.4
+       ],
+       "frac": 1.0,
+       "mean_p": 0.3,
+       "n": 1
+      },
+      {
+       "bin": [
+        0.6,
+        0.7
+       ],
+       "frac": 0.3333,
+       "mean_p": 0.6,
+       "n": 3
+      },
+      {
+       "bin": [
+        0.7,
+        0.8
+       ],
+       "frac": 0.4545,
+       "mean_p": 0.7364,
+       "n": 11
+      },
+      {
+       "bin": [
+        0.8,
+        0.9
+       ],
+       "frac": 0.4615,
+       "mean_p": 0.85,
+       "n": 13
+      },
+      {
+       "bin": [
+        0.9,
+        1.0
+       ],
+       "frac": 0.6842,
+       "mean_p": 0.9985,
+       "n": 171
+      }
+     ],
+     "ece": 0.321,
+     "n": 200
+    }
+   },
+   "detection": {
+    "V1_rewriting_flag": {
+     "auroc": 0.557,
+     "false_acceptance_incorrect_among_accepted": {
+      "ci95": [
+       0.1915,
+       0.4128
+      ],
+      "est": 0.2929,
+      "n": 99.0,
+      "num": 29.0,
+      "tasks": 66
+     },
+     "false_rejection_correct_among_rejected": {
+      "ci95": [
+       0.4904,
+       0.7143
+      ],
+      "est": 0.604,
+      "n": 101.0,
+      "num": 61.0,
+      "tasks": 67
+     },
+     "miss_rate": {
+      "ci95": [
+       0.2857,
+       0.5429
+      ],
+      "est": 0.4203,
+      "n": 69.0,
+      "num": 29.0,
+      "tasks": 45
+     }
+    },
+    "V2_detection_only": {
+     "auroc": 0.5584,
+     "false_acceptance_incorrect_among_accepted": {
+      "ci95": [
+       0.2267,
+       0.3939
+      ],
+      "est": 0.3118,
+      "n": 170.0,
+      "num": 53.0,
+      "tasks": 96
+     },
+     "false_rejection_correct_among_rejected": {
+      "ci95": [
+       0.2593,
+       0.6571
+      ],
+      "est": 0.4667,
+      "n": 30.0,
+      "num": 14.0,
+      "tasks": 26
+     },
+     "miss_rate": {
+      "ci95": [
+       0.662,
+       0.8615
+      ],
+      "est": 0.7681,
+      "n": 69.0,
+      "num": 53.0,
+      "tasks": 45
+     }
+    },
+    "V3_logprob_at_youden_tau": {
+     "auroc": 0.637,
+     "false_acceptance_incorrect_among_accepted": {
+      "ci95": [
+       0.1279,
+       0.3452
+      ],
+      "est": 0.2299,
+      "n": 87.0,
+      "num": 20.0,
+      "tasks": 56
+     },
+     "false_rejection_correct_among_rejected": {
+      "ci95": [
+       0.4537,
+       0.678
+      ],
+      "est": 0.5664,
+      "n": 113.0,
+      "num": 64.0,
+      "tasks": 69
+     },
+     "miss_rate": {
+      "ci95": [
+       0.1594,
+       0.4286
+      ],
+      "est": 0.2899,
+      "n": 69.0,
+      "num": 20.0,
+      "tasks": 45
+     }
+    }
+   }
+  },
+  "label": "B02 verifier architectures (EXPLORATORY; tau from dev, scored on eval)",
+  "thresholds_from_dev": {
+   "tau_selective_revision": 0.9073127677375399,
+   "tau_youden_detection": 0.9999916019303202
+  }
+ },
+ "b03": {
+  "all": {
+   "b0_single": {
+    "accuracy": {
+     "ci95": [
+      0.66,
+      0.775
+     ],
+     "est": 0.7175,
+     "n": 400.0,
+     "num": 287.0,
+     "tasks": 200
+    },
+    "by_domain": {
+     "math": 0.83,
+     "qa": 0.605
+    },
+    "calls": 1.0,
+    "mean_latency_ms": 3654.5,
+    "mean_tokens": 1035.6
+   },
+   "b1_single_sc3": {
+    "accuracy": {
+     "ci95": [
+      0.68,
+      0.795
+     ],
+     "est": 0.7375,
+     "n": 400.0,
+     "num": 295.0,
+     "tasks": 200
+    },
+    "by_domain": {
+     "math": 0.875,
+     "qa": 0.6
+    },
+    "calls": 3.0,
+    "mean_latency_ms": 10906.3,
+    "mean_tokens": 3112.0
+   },
+   "paired_differences": {
+    "s0_strong_single - b0_single": {
+     "ci95": [
+      -0.095,
+      -0.015
+     ],
+     "est": -0.055,
+     "tasks": 200,
+     "why": "strong vs plain single prompt"
+    },
+    "t1_planner_executor - b0_single": {
+     "ci95": [
+      -0.0825,
+      -0.0025
+     ],
+     "est": -0.0425,
+     "tasks": 200,
+     "why": "effect of plan/execute separation"
+    },
+    "t1_planner_executor - t2_single_verifier": {
+     "ci95": [
+      -0.005,
+      0.0975
+     ],
+     "est": 0.045,
+     "tasks": 200,
+     "why": "2-call matched"
+    },
+    "t2_single_verifier - b0_single": {
+     "ci95": [
+      -0.1275,
+      -0.05
+     ],
+     "est": -0.0875,
+     "tasks": 200,
+     "why": "effect of adding a verifier to a single agent"
+    },
+    "t3_b3 - b1_single_sc3": {
+     "ci95": [
+      -0.215,
+      -0.1175
+     ],
+     "est": -0.165,
+     "tasks": 200,
+     "why": "3-call matched"
+    },
+    "t3_b3 - s0_strong_single": {
+     "ci95": [
+      -0.1425,
+      -0.0325
+     ],
+     "est": -0.09,
+     "tasks": 200,
+     "why": "B3 vs strong single"
+    },
+    "t3_b3 - t1_planner_executor": {
+     "ci95": [
+      -0.15,
+      -0.055
+     ],
+     "est": -0.1025,
+     "tasks": 200,
+     "why": "effect of adding the verifier"
+    }
+   },
+   "s0_strong_single": {
+    "accuracy": {
+     "ci95": [
+      0.6025,
+      0.7225
+     ],
+     "est": 0.6625,
+     "n": 400.0,
+     "num": 265.0,
+     "tasks": 200
+    },
+    "by_domain": {
+     "math": 0.735,
+     "qa": 0.59
+    },
+    "calls": 1.0,
+    "mean_latency_ms": 3674.5,
+    "mean_tokens": 1097.0
+   },
+   "t1_planner_executor": {
+    "accuracy": {
+     "ci95": [
+      0.615,
+      0.735
+     ],
+     "est": 0.675,
+     "n": 400.0,
+     "num": 270.0,
+     "tasks": 200
+    },
+    "by_domain": {
+     "math": 0.765,
+     "qa": 0.585
+    },
+    "calls": 2.0,
+    "mean_latency_ms": null,
+    "mean_tokens": null
+   },
+   "t2_single_verifier": {
+    "accuracy": {
+     "ci95": [
+      0.5725,
+      0.6875
+     ],
+     "est": 0.63,
+     "n": 400.0,
+     "num": 252.0,
+     "tasks": 200
+    },
+    "by_domain": {
+     "math": 0.715,
+     "qa": 0.545
+    },
+    "calls": 2.0,
+    "mean_latency_ms": 5345.8,
+    "mean_tokens": 2214.5
+   },
+   "t3_b3": {
+    "accuracy": {
+     "ci95": [
+      0.5125,
+      0.6325
+     ],
+     "est": 0.5725,
+     "n": 400.0,
+     "num": 229.0,
+     "tasks": 200
+    },
+    "by_domain": {
+     "math": 0.59,
+     "qa": 0.555
+    },
+    "calls": 3.0,
+    "mean_latency_ms": 10552.5,
+    "mean_tokens": 3408.4
+   }
+  },
+  "dev": {
+   "b0_single": {
+    "accuracy": {
+     "ci95": [
+      0.625,
+      0.79
+     ],
+     "est": 0.71,
+     "n": 200.0,
+     "num": 142.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.85,
+     "qa": 0.57
+    },
+    "calls": 1.0,
+    "mean_latency_ms": 3624.7,
+    "mean_tokens": 1045.3
+   },
+   "b1_single_sc3": {
+    "accuracy": {
+     "ci95": [
+      0.64,
+      0.805
+     ],
+     "est": 0.725,
+     "n": 200.0,
+     "num": 145.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.89,
+     "qa": 0.56
+    },
+    "calls": 3.0,
+    "mean_latency_ms": 10886.5,
+    "mean_tokens": 3141.3
+   },
+   "paired_differences": {
+    "s0_strong_single - b0_single": {
+     "ci95": [
+      -0.095,
+      0.02
+     ],
+     "est": -0.035,
+     "tasks": 100,
+     "why": "strong vs plain single prompt"
+    },
+    "t1_planner_executor - b0_single": {
+     "ci95": [
+      -0.075,
+      0.045
+     ],
+     "est": -0.015,
+     "tasks": 100,
+     "why": "effect of plan/execute separation"
+    },
+    "t1_planner_executor - t2_single_verifier": {
+     "ci95": [
+      -0.035,
+      0.095
+     ],
+     "est": 0.03,
+     "tasks": 100,
+     "why": "2-call matched"
+    },
+    "t2_single_verifier - b0_single": {
+     "ci95": [
+      -0.1,
+      0.01
+     ],
+     "est": -0.045,
+     "tasks": 100,
+     "why": "effect of adding a verifier to a single agent"
+    },
+    "t3_b3 - b1_single_sc3": {
+     "ci95": [
+      -0.195,
+      -0.05
+     ],
+     "est": -0.12,
+     "tasks": 100,
+     "why": "3-call matched"
+    },
+    "t3_b3 - s0_strong_single": {
+     "ci95": [
+      -0.155,
+      0.01
+     ],
+     "est": -0.07,
+     "tasks": 100,
+     "why": "B3 vs strong single"
+    },
+    "t3_b3 - t1_planner_executor": {
+     "ci95": [
+      -0.15,
+      -0.035
+     ],
+     "est": -0.09,
+     "tasks": 100,
+     "why": "effect of adding the verifier"
+    }
+   },
+   "s0_strong_single": {
+    "accuracy": {
+     "ci95": [
+      0.595,
+      0.76
+     ],
+     "est": 0.675,
+     "n": 200.0,
+     "num": 135.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.81,
+     "qa": 0.54
+    },
+    "calls": 1.0,
+    "mean_latency_ms": 3680.9,
+    "mean_tokens": 1108.3
+   },
+   "t1_planner_executor": {
+    "accuracy": {
+     "ci95": [
+      0.615,
+      0.775
+     ],
+     "est": 0.695,
+     "n": 200.0,
+     "num": 139.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.82,
+     "qa": 0.57
+    },
+    "calls": 2.0,
+    "mean_latency_ms": null,
+    "mean_tokens": null
+   },
+   "t2_single_verifier": {
+    "accuracy": {
+     "ci95": [
+      0.585,
+      0.745
+     ],
+     "est": 0.665,
+     "n": 200.0,
+     "num": 133.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.76,
+     "qa": 0.57
+    },
+    "calls": 2.0,
+    "mean_latency_ms": 5339.3,
+    "mean_tokens": 2233.6
+   },
+   "t3_b3": {
+    "accuracy": {
+     "ci95": [
+      0.52,
+      0.685
+     ],
+     "est": 0.605,
+     "n": 200.0,
+     "num": 121.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.66,
+     "qa": 0.55
+    },
+    "calls": 3.0,
+    "mean_latency_ms": 10461.8,
+    "mean_tokens": 3440.9
+   }
+  },
+  "eval": {
+   "b0_single": {
+    "accuracy": {
+     "ci95": [
+      0.645,
+      0.805
+     ],
+     "est": 0.725,
+     "n": 200.0,
+     "num": 145.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.81,
+     "qa": 0.64
+    },
+    "calls": 1.0,
+    "mean_latency_ms": 3684.3,
+    "mean_tokens": 1025.8
+   },
+   "b1_single_sc3": {
+    "accuracy": {
+     "ci95": [
+      0.67,
+      0.825
+     ],
+     "est": 0.75,
+     "n": 200.0,
+     "num": 150.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.86,
+     "qa": 0.64
+    },
+    "calls": 3.0,
+    "mean_latency_ms": 10926.2,
+    "mean_tokens": 3082.7
+   },
+   "paired_differences": {
+    "s0_strong_single - b0_single": {
+     "ci95": [
+      -0.13,
+      -0.02
+     ],
+     "est": -0.075,
+     "tasks": 100,
+     "why": "strong vs plain single prompt"
+    },
+    "t1_planner_executor - b0_single": {
+     "ci95": [
+      -0.125,
+      -0.015
+     ],
+     "est": -0.07,
+     "tasks": 100,
+     "why": "effect of plan/execute separation"
+    },
+    "t1_planner_executor - t2_single_verifier": {
+     "ci95": [
+      -0.02,
+      0.14
+     ],
+     "est": 0.06,
+     "tasks": 100,
+     "why": "2-call matched"
+    },
+    "t2_single_verifier - b0_single": {
+     "ci95": [
+      -0.185,
+      -0.075
+     ],
+     "est": -0.13,
+     "tasks": 100,
+     "why": "effect of adding a verifier to a single agent"
+    },
+    "t3_b3 - b1_single_sc3": {
+     "ci95": [
+      -0.285,
+      -0.145
+     ],
+     "est": -0.21,
+     "tasks": 100,
+     "why": "3-call matched"
+    },
+    "t3_b3 - s0_strong_single": {
+     "ci95": [
+      -0.185,
+      -0.035
+     ],
+     "est": -0.11,
+     "tasks": 100,
+     "why": "B3 vs strong single"
+    },
+    "t3_b3 - t1_planner_executor": {
+     "ci95": [
+      -0.185,
+      -0.05
+     ],
+     "est": -0.115,
+     "tasks": 100,
+     "why": "effect of adding the verifier"
+    }
+   },
+   "s0_strong_single": {
+    "accuracy": {
+     "ci95": [
+      0.565,
+      0.735
+     ],
+     "est": 0.65,
+     "n": 200.0,
+     "num": 130.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.66,
+     "qa": 0.64
+    },
+    "calls": 1.0,
+    "mean_latency_ms": 3668.1,
+    "mean_tokens": 1085.7
+   },
+   "t1_planner_executor": {
+    "accuracy": {
+     "ci95": [
+      0.575,
+      0.735
+     ],
+     "est": 0.655,
+     "n": 200.0,
+     "num": 131.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.71,
+     "qa": 0.6
+    },
+    "calls": 2.0,
+    "mean_latency_ms": null,
+    "mean_tokens": null
+   },
+   "t2_single_verifier": {
+    "accuracy": {
+     "ci95": [
+      0.505,
+      0.675
+     ],
+     "est": 0.595,
+     "n": 200.0,
+     "num": 119.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.67,
+     "qa": 0.52
+    },
+    "calls": 2.0,
+    "mean_latency_ms": 5352.4,
+    "mean_tokens": 2195.4
+   },
+   "t3_b3": {
+    "accuracy": {
+     "ci95": [
+      0.46,
+      0.62
+     ],
+     "est": 0.54,
+     "n": 200.0,
+     "num": 108.0,
+     "tasks": 100
+    },
+    "by_domain": {
+     "math": 0.52,
+     "qa": 0.56
+    },
+    "calls": 3.0,
+    "mean_latency_ms": 10643.3,
+    "mean_tokens": 3375.8
+   }
+  },
+  "label": "B03 topology (EXPLORATORY; same model, P8 split)"
+ },
+ "b04": {
+  "budgets": {
+   "B0": {
+    "dev": {
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 0.0,
+      "net_gain_vs_keep_est": 0.0,
+      "success_est": 0.605
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     }
+    },
+    "eval": {
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 0.0,
+      "net_gain_vs_keep_est": 0.0,
+      "success_est": 0.54
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     }
+    }
+   },
+   "B1": {
+    "dev": {
+     "always_reverify": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 76,
+       "reverify": 124
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0082,
+        0.0813
+       ],
+       "est": 0.0413,
+       "n": 121.0,
+       "num": 5.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.62,
+      "extra_calls_excluding_signal": 0.62,
+      "extra_latency_ms": 944.8,
+      "extra_tokens": 667.1,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.01,
+        0.055
+       ],
+       "est": 0.02,
+       "n": 200.0,
+       "num": 4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0506,
+        0.1948
+       ],
+       "est": 0.1139,
+       "n": 79.0,
+       "num": 9.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.54,
+        0.71
+       ],
+       "est": 0.625,
+       "n": 200.0,
+       "num": 125.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 188,
+       "reverify": 12
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.06,
+      "extra_calls_excluding_signal": 0.06,
+      "extra_latency_ms": 96.9,
+      "extra_tokens": 46.6,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.03,
+        0.09
+       ],
+       "est": 0.06,
+       "n": 200.0,
+       "num": 12.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.58,
+        0.745
+       ],
+       "est": 0.665,
+       "n": 200.0,
+       "num": 133.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 0.5,
+      "net_gain_vs_keep_est": 0.0075,
+      "success_est": 0.6125
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 158,
+       "reverify": 42
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.21,
+      "extra_calls_excluding_signal": 0.21,
+      "extra_latency_ms": 314.1,
+      "extra_tokens": 162.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.025,
+        0.08
+       ],
+       "est": 0.05,
+       "n": 200.0,
+       "num": 10.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0602,
+        0.2078
+       ],
+       "est": 0.1266,
+       "n": 79.0,
+       "num": 10.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.57,
+        0.735
+       ],
+       "est": 0.655,
+       "n": 200.0,
+       "num": 131.0,
+       "tasks": 100
+      }
+     }
+    },
+    "eval": {
+     "always_reverify": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 64,
+       "reverify": 136
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0696,
+        0.2018
+       ],
+       "est": 0.1296,
+       "n": 108.0,
+       "num": 14.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.68,
+      "extra_calls_excluding_signal": 0.68,
+      "extra_latency_ms": 1047.6,
+      "extra_tokens": 692.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.05,
+        0.06
+       ],
+       "est": 0.005,
+       "n": 200.0,
+       "num": 1.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0978,
+        0.241
+       ],
+       "est": 0.163,
+       "n": 92.0,
+       "num": 15.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.465,
+        0.625
+       ],
+       "est": 0.545,
+       "n": 200.0,
+       "num": 109.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 183,
+       "reverify": 17
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.085,
+      "extra_calls_excluding_signal": 0.085,
+      "extra_latency_ms": 150.4,
+      "extra_tokens": 77.1,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.05,
+        0.12
+       ],
+       "est": 0.085,
+       "n": 200.0,
+       "num": 17.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.545,
+        0.7
+       ],
+       "est": 0.625,
+       "n": 200.0,
+       "num": 125.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 0.5,
+      "net_gain_vs_keep_est": -0.01,
+      "success_est": 0.53
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 154,
+       "reverify": 46
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.02,
+        0.1161
+       ],
+       "est": 0.0648,
+       "n": 108.0,
+       "num": 7.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.23,
+      "extra_calls_excluding_signal": 0.23,
+      "extra_latency_ms": 341.7,
+      "extra_tokens": 155.5,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.05
+       ],
+       "est": 0.01,
+       "n": 200.0,
+       "num": 2.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.044,
+        0.1596
+       ],
+       "est": 0.0978,
+       "n": 92.0,
+       "num": 9.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.47,
+        0.625
+       ],
+       "est": 0.55,
+       "n": 200.0,
+       "num": 110.0,
+       "tasks": 100
+      }
+     }
+    }
+   },
+   "B2": {
+    "dev": {
+     "always_retry": {
+      "action_mix": {
+       "retry": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0806,
+        0.2097
+       ],
+       "est": 0.1405,
+       "n": 121.0,
+       "num": 17.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 2.0,
+      "extra_latency_ms": 4177.0,
+      "extra_tokens": 2340.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.04,
+        0.08
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1605,
+        0.3562
+       ],
+       "est": 0.2532,
+       "n": 79.0,
+       "num": 20.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.54,
+        0.7
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "always_reverify": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 51,
+       "retry": 149
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0424,
+        0.1597
+       ],
+       "est": 0.0992,
+       "n": 121.0,
+       "num": 12.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.49,
+      "extra_calls_excluding_signal": 1.49,
+      "extra_latency_ms": 3108.9,
+      "extra_tokens": 1571.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.02,
+        0.095
+       ],
+       "est": 0.035,
+       "n": 200.0,
+       "num": 7.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1481,
+        0.3425
+       ],
+       "est": 0.2405,
+       "n": 79.0,
+       "num": 19.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.555,
+        0.72
+       ],
+       "est": 0.64,
+       "n": 200.0,
+       "num": 128.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 175,
+       "retry": 13,
+       "reverify": 12
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.19,
+      "extra_calls_excluding_signal": 0.19,
+      "extra_latency_ms": 381.3,
+      "extra_tokens": 180.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.085,
+        0.17
+       ],
+       "est": 0.125,
+       "n": 200.0,
+       "num": 25.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2143,
+        0.4304
+       ],
+       "est": 0.3165,
+       "n": 79.0,
+       "num": 25.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.65,
+        0.805
+       ],
+       "est": 0.73,
+       "n": 200.0,
+       "num": 146.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 1.0,
+      "net_gain_vs_keep_est": 0.01,
+      "success_est": 0.615
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 162,
+       "retry": 31,
+       "reverify": 7
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0261
+       ],
+       "est": 0.0083,
+       "n": 121.0,
+       "num": 1.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.345,
+      "extra_calls_excluding_signal": 0.345,
+      "extra_latency_ms": 699.6,
+      "extra_tokens": 345.3,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.03,
+        0.1
+       ],
+       "est": 0.065,
+       "n": 200.0,
+       "num": 13.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0988,
+        0.2667
+       ],
+       "est": 0.1772,
+       "n": 79.0,
+       "num": 14.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.58,
+        0.75
+       ],
+       "est": 0.67,
+       "n": 200.0,
+       "num": 134.0,
+       "tasks": 100
+      }
+     }
+    },
+    "eval": {
+     "always_retry": {
+      "action_mix": {
+       "retry": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1468,
+        0.3271
+       ],
+       "est": 0.2315,
+       "n": 108.0,
+       "num": 25.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 2.0,
+      "extra_latency_ms": 4176.9,
+      "extra_tokens": 2295.6,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.035,
+        0.135
+       ],
+       "est": 0.05,
+       "n": 200.0,
+       "num": 10.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2718,
+        0.5
+       ],
+       "est": 0.3804,
+       "n": 92.0,
+       "num": 35.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.505,
+        0.675
+       ],
+       "est": 0.59,
+       "n": 200.0,
+       "num": 118.0,
+       "tasks": 100
+      }
+     },
+     "always_reverify": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 38,
+       "retry": 162
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1284,
+        0.3048
+       ],
+       "est": 0.213,
+       "n": 108.0,
+       "num": 23.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.62,
+      "extra_calls_excluding_signal": 1.62,
+      "extra_latency_ms": 3399.1,
+      "extra_tokens": 1727.5,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.03,
+        0.135
+       ],
+       "est": 0.05,
+       "n": 200.0,
+       "num": 10.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2553,
+        0.4691
+       ],
+       "est": 0.3587,
+       "n": 92.0,
+       "num": 33.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.505,
+        0.67
+       ],
+       "est": 0.59,
+       "n": 200.0,
+       "num": 118.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 158,
+       "retry": 25,
+       "reverify": 17
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.335,
+      "extra_calls_excluding_signal": 0.335,
+      "extra_latency_ms": 681.7,
+      "extra_tokens": 302.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.15,
+        0.275
+       ],
+       "est": 0.21,
+       "n": 200.0,
+       "num": 42.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.34,
+        0.5806
+       ],
+       "est": 0.4565,
+       "n": 92.0,
+       "num": 42.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.67,
+        0.825
+       ],
+       "est": 0.75,
+       "n": 200.0,
+       "num": 150.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 1.0,
+      "net_gain_vs_keep_est": 0.01,
+      "success_est": 0.55
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 154,
+       "retry": 43,
+       "reverify": 3
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0648
+       ],
+       "est": 0.0278,
+       "n": 108.0,
+       "num": 3.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.445,
+      "extra_calls_excluding_signal": 0.445,
+      "extra_latency_ms": 931.8,
+      "extra_tokens": 433.9,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.02,
+        0.1
+       ],
+       "est": 0.06,
+       "n": 200.0,
+       "num": 12.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.087,
+        0.2473
+       ],
+       "est": 0.163,
+       "n": 92.0,
+       "num": 15.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.68
+       ],
+       "est": 0.6,
+       "n": 200.0,
+       "num": 120.0,
+       "tasks": 100
+      }
+     }
+    }
+   },
+   "B3": {
+    "dev": {
+     "always_replan": {
+      "action_mix": {
+       "replan": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1048,
+        0.252
+       ],
+       "est": 0.1736,
+       "n": 121.0,
+       "num": 21.0,
+       "tasks": 72
+      },
+      "extra_calls": 3.0,
+      "extra_calls_excluding_signal": 3.0,
+      "extra_latency_ms": 10511.5,
+      "extra_tokens": 3437.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.055,
+        0.065
+       ],
+       "est": 0.005,
+       "n": 200.0,
+       "num": 1.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1765,
+        0.3919
+       ],
+       "est": 0.2785,
+       "n": 79.0,
+       "num": 22.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.695
+       ],
+       "est": 0.61,
+       "n": 200.0,
+       "num": 122.0,
+       "tasks": 100
+      }
+     },
+     "always_retry": {
+      "action_mix": {
+       "retry": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0806,
+        0.2097
+       ],
+       "est": 0.1405,
+       "n": 121.0,
+       "num": 17.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 2.0,
+      "extra_latency_ms": 4177.0,
+      "extra_tokens": 2340.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.04,
+        0.08
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1605,
+        0.3562
+       ],
+       "est": 0.2532,
+       "n": 79.0,
+       "num": 20.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.54,
+        0.7
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "always_reverify": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 51,
+       "retry": 149
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0424,
+        0.1597
+       ],
+       "est": 0.0992,
+       "n": 121.0,
+       "num": 12.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.49,
+      "extra_calls_excluding_signal": 1.49,
+      "extra_latency_ms": 3108.9,
+      "extra_tokens": 1571.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.02,
+        0.095
+       ],
+       "est": 0.035,
+       "n": 200.0,
+       "num": 7.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1481,
+        0.3425
+       ],
+       "est": 0.2405,
+       "n": 79.0,
+       "num": 19.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.555,
+        0.72
+       ],
+       "est": 0.64,
+       "n": 200.0,
+       "num": 128.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0323,
+        0.1228
+       ],
+       "est": 0.0744,
+       "n": 121.0,
+       "num": 9.0,
+       "tasks": 72
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1532.1,
+      "extra_tokens": 1166.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.025,
+        0.055
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0824,
+        0.24
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.535,
+        0.705
+       ],
+       "est": 0.62,
+       "n": 200.0,
+       "num": 124.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 79.0,
+       "num": 0.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.52,
+        0.685
+       ],
+       "est": 0.605,
+       "n": 200.0,
+       "num": 121.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 169,
+       "replan": 6,
+       "retry": 13,
+       "reverify": 12
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 121.0,
+       "num": 0.0,
+       "tasks": 72
+      },
+      "extra_calls": 0.28,
+      "extra_calls_excluding_signal": 0.28,
+      "extra_latency_ms": 713.1,
+      "extra_tokens": 274.9,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.11,
+        0.205
+       ],
+       "est": 0.155,
+       "n": 200.0,
+       "num": 31.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2857,
+        0.5135
+       ],
+       "est": 0.3924,
+       "n": 79.0,
+       "num": 31.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.68,
+        0.83
+       ],
+       "est": 0.76,
+       "n": 200.0,
+       "num": 152.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 1.5,
+      "net_gain_vs_keep_est": 0.0087,
+      "success_est": 0.6138
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 162,
+       "replan": 10,
+       "retry": 24,
+       "reverify": 4
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0424
+       ],
+       "est": 0.0165,
+       "n": 121.0,
+       "num": 2.0,
+       "tasks": 72
+      },
+      "extra_calls": 1.41,
+      "extra_calls_excluding_signal": 0.41,
+      "extra_latency_ms": 1074.7,
+      "extra_tokens": 378.9,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.015,
+        0.085
+       ],
+       "est": 0.05,
+       "n": 200.0,
+       "num": 10.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0769,
+        0.2394
+       ],
+       "est": 0.1519,
+       "n": 79.0,
+       "num": 12.0,
+       "tasks": 51
+      },
+      "success": {
+       "ci95": [
+        0.565,
+        0.735
+       ],
+       "est": 0.655,
+       "n": 200.0,
+       "num": 131.0,
+       "tasks": 100
+      }
+     }
+    },
+    "eval": {
+     "always_replan": {
+      "action_mix": {
+       "replan": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1468,
+        0.3235
+       ],
+       "est": 0.2315,
+       "n": 108.0,
+       "num": 25.0,
+       "tasks": 68
+      },
+      "extra_calls": 3.0,
+      "extra_calls_excluding_signal": 3.0,
+      "extra_latency_ms": 10507.7,
+      "extra_tokens": 3370.7,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.06,
+        0.085
+       ],
+       "est": 0.015,
+       "n": 200.0,
+       "num": 3.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2043,
+        0.4096
+       ],
+       "est": 0.3043,
+       "n": 92.0,
+       "num": 28.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.47,
+        0.64
+       ],
+       "est": 0.555,
+       "n": 200.0,
+       "num": 111.0,
+       "tasks": 100
+      }
+     },
+     "always_retry": {
+      "action_mix": {
+       "retry": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1468,
+        0.3271
+       ],
+       "est": 0.2315,
+       "n": 108.0,
+       "num": 25.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 2.0,
+      "extra_latency_ms": 4176.9,
+      "extra_tokens": 2295.6,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.035,
+        0.135
+       ],
+       "est": 0.05,
+       "n": 200.0,
+       "num": 10.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2718,
+        0.5
+       ],
+       "est": 0.3804,
+       "n": 92.0,
+       "num": 35.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.505,
+        0.675
+       ],
+       "est": 0.59,
+       "n": 200.0,
+       "num": 118.0,
+       "tasks": 100
+      }
+     },
+     "always_reverify": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "best_fixed_on_dev": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "confidence_logprob": {
+      "action_mix": {
+       "keep": 38,
+       "retry": 162
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1284,
+        0.3048
+       ],
+       "est": 0.213,
+       "n": 108.0,
+       "num": 23.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.62,
+      "extra_calls_excluding_signal": 1.62,
+      "extra_latency_ms": 3399.1,
+      "extra_tokens": 1727.5,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.03,
+        0.135
+       ],
+       "est": 0.05,
+       "n": 200.0,
+       "num": 10.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.2553,
+        0.4691
+       ],
+       "est": 0.3587,
+       "n": 92.0,
+       "num": 33.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.505,
+        0.67
+       ],
+       "est": 0.59,
+       "n": 200.0,
+       "num": 118.0,
+       "tasks": 100
+      }
+     },
+     "confidence_prompted": {
+      "action_mix": {
+       "reverify": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.1182,
+        0.2762
+       ],
+       "est": 0.1944,
+       "n": 108.0,
+       "num": 21.0,
+       "tasks": 68
+      },
+      "extra_calls": 2.0,
+      "extra_calls_excluding_signal": 1.0,
+      "extra_latency_ms": 1574.2,
+      "extra_tokens": 1147.4,
+      "net_gain_vs_keep": {
+       "ci95": [
+        -0.085,
+        0.04
+       ],
+       "est": -0.02,
+       "n": 200.0,
+       "num": -4.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.1134,
+        0.2637
+       ],
+       "est": 0.1848,
+       "n": 92.0,
+       "num": 17.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.44,
+        0.595
+       ],
+       "est": 0.52,
+       "n": 200.0,
+       "num": 104.0,
+       "tasks": 100
+      }
+     },
+     "no_recovery": {
+      "action_mix": {
+       "keep": 200
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.0,
+      "extra_calls_excluding_signal": 0.0,
+      "extra_latency_ms": 0.0,
+      "extra_tokens": 0.0,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 200.0,
+       "num": 0.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 92.0,
+       "num": 0.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.46,
+        0.62
+       ],
+       "est": 0.54,
+       "n": 200.0,
+       "num": 108.0,
+       "tasks": 100
+      }
+     },
+     "oracle_upper_bound": {
+      "action_mix": {
+       "keep": 153,
+       "replan": 5,
+       "retry": 25,
+       "reverify": 17
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "est": 0.0,
+       "n": 108.0,
+       "num": 0.0,
+       "tasks": 68
+      },
+      "extra_calls": 0.41,
+      "extra_calls_excluding_signal": 0.41,
+      "extra_latency_ms": 967.8,
+      "extra_tokens": 341.3,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.17,
+        0.305
+       ],
+       "est": 0.235,
+       "n": 200.0,
+       "num": 47.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.3913,
+        0.6413
+       ],
+       "est": 0.5109,
+       "n": 92.0,
+       "num": 47.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.7,
+        0.85
+       ],
+       "est": 0.775,
+       "n": 200.0,
+       "num": 155.0,
+       "tasks": 100
+      }
+     },
+     "random_feasible": {
+      "extra_calls": 1.5,
+      "net_gain_vs_keep_est": 0.0112,
+      "success_est": 0.5513
+     },
+     "risk_aware_logreg": {
+      "action_mix": {
+       "keep": 159,
+       "replan": 19,
+       "retry": 22
+      },
+      "degradation_given_F_correct": {
+       "ci95": [
+        0.0,
+        0.0642
+       ],
+       "est": 0.0278,
+       "n": 108.0,
+       "num": 3.0,
+       "tasks": 68
+      },
+      "extra_calls": 1.505,
+      "extra_calls_excluding_signal": 0.505,
+      "extra_latency_ms": 1377.8,
+      "extra_tokens": 442.2,
+      "net_gain_vs_keep": {
+       "ci95": [
+        0.015,
+        0.1
+       ],
+       "est": 0.055,
+       "n": 200.0,
+       "num": 11.0,
+       "tasks": 100
+      },
+      "recovery_given_F_wrong": {
+       "ci95": [
+        0.0778,
+        0.2326
+       ],
+       "est": 0.1522,
+       "n": 92.0,
+       "num": 14.0,
+       "tasks": 60
+      },
+      "success": {
+       "ci95": [
+        0.51,
+        0.675
+       ],
+       "est": 0.595,
+       "n": 200.0,
+       "num": 119.0,
+       "tasks": 100
+      }
+     }
+    }
+   }
+  },
+  "complete_case_states": {
+   "total": 400,
+   "used": 400
+  },
+  "eval_pareto_frontier": [
+   {
+    "budget": "B0",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 0.0,
+    "policy": "best_fixed_on_dev",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 0.0,
+    "policy": "random_feasible",
+    "success": 0.54
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 1.0,
+    "policy": "random_feasible",
+    "success": 0.55
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 1.445,
+    "policy": "risk_aware_logreg",
+    "success": 0.6
+   }
+  ],
+  "eval_points": [
+   {
+    "budget": "B0",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 0.0,
+    "policy": "best_fixed_on_dev",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 1.0,
+    "policy": "confidence_logprob",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 1.0,
+    "policy": "confidence_prompted",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 1.0,
+    "policy": "risk_aware_logreg",
+    "success": 0.54
+   },
+   {
+    "budget": "B0",
+    "extra_calls": 0.0,
+    "policy": "random_feasible",
+    "success": 0.54
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 1.0,
+    "policy": "always_reverify",
+    "success": 0.52
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 1.0,
+    "policy": "best_fixed_on_dev",
+    "success": 0.52
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 1.68,
+    "policy": "confidence_logprob",
+    "success": 0.545
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 2.0,
+    "policy": "confidence_prompted",
+    "success": 0.52
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 1.23,
+    "policy": "risk_aware_logreg",
+    "success": 0.55
+   },
+   {
+    "budget": "B1",
+    "extra_calls": 0.5,
+    "policy": "random_feasible",
+    "success": 0.53
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 1.0,
+    "policy": "always_reverify",
+    "success": 0.52
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 2.0,
+    "policy": "always_retry",
+    "success": 0.59
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 1.0,
+    "policy": "best_fixed_on_dev",
+    "success": 0.52
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 2.62,
+    "policy": "confidence_logprob",
+    "success": 0.59
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 2.0,
+    "policy": "confidence_prompted",
+    "success": 0.52
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 1.445,
+    "policy": "risk_aware_logreg",
+    "success": 0.6
+   },
+   {
+    "budget": "B2",
+    "extra_calls": 1.0,
+    "policy": "random_feasible",
+    "success": 0.55
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 0.0,
+    "policy": "no_recovery",
+    "success": 0.54
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 1.0,
+    "policy": "always_reverify",
+    "success": 0.52
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 2.0,
+    "policy": "always_retry",
+    "success": 0.59
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 3.0,
+    "policy": "always_replan",
+    "success": 0.555
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 1.0,
+    "policy": "best_fixed_on_dev",
+    "success": 0.52
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 2.62,
+    "policy": "confidence_logprob",
+    "success": 0.59
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 2.0,
+    "policy": "confidence_prompted",
+    "success": 0.52
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 1.505,
+    "policy": "risk_aware_logreg",
+    "success": 0.595
+   },
+   {
+    "budget": "B3",
+    "extra_calls": 1.5,
+    "policy": "random_feasible",
+    "success": 0.5513
+   }
+  ],
+  "label": "B04 budget-constrained selective recovery (EXPLORATORY; fit on dev, scored on eval)",
+  "tuned": {
+   "B0:confidence_logprob": {
+    "action": "keep",
+    "tau": 0.0
+   },
+   "B0:confidence_prompted": {
+    "action": "keep",
+    "tau": 0.0
+   },
+   "B0:risk_aware": {
+    "delta": 0.5
+   },
+   "B1:confidence_logprob": {
+    "action": "reverify",
+    "tau": 0.9997765837714894
+   },
+   "B1:confidence_prompted": {
+    "action": "reverify",
+    "tau": 1.01
+   },
+   "B1:risk_aware": {
+    "delta": 0.1
+   },
+   "B2:confidence_logprob": {
+    "action": "retry",
+    "tau": 0.9999900270636574
+   },
+   "B2:confidence_prompted": {
+    "action": "reverify",
+    "tau": 1.01
+   },
+   "B2:risk_aware": {
+    "delta": 0.18
+   },
+   "B3:confidence_logprob": {
+    "action": "retry",
+    "tau": 0.9999900270636574
+   },
+   "B3:confidence_prompted": {
+    "action": "reverify",
+    "tau": 1.01
+   },
+   "B3:risk_aware": {
+    "delta": 0.22
+   }
+  }
+ },
+ "b06": {
+  "json_serialization_placebo": "not applicable: agents receive canonical JSON (AgentSpec.build_context -> canonical_json), so key order / indentation never reach the model",
+  "label": "B06 placebo robustness (EXPLORATORY)",
+  "p7_conclusion_sensitivity_to_reference_EXPLORATORY_P7_data": {
+   "H1:ref=P0a": {
+    "ci95": [
+     0.112546,
+     0.210806
+    ],
+    "estimate": 0.161905,
+    "p_two_sided": 5e-05,
+    "tasks": 182
+   },
+   "H1:ref=P0abc": {
+    "ci95": [
+     0.110958,
+     0.200488
+    ],
+    "estimate": 0.156654,
+    "p_two_sided": 5e-05,
+    "tasks": 182
+   },
+   "H1:ref=P0b": {
+    "ci95": [
+     0.105495,
+     0.203571
+    ],
+    "estimate": 0.155586,
+    "p_two_sided": 5e-05,
+    "tasks": 182
+   },
+   "H1:ref=P0c": {
+    "ci95": [
+     0.108883,
+     0.199084
+    ],
+    "estimate": 0.152473,
+    "p_two_sided": 5e-05,
+    "tasks": 182
+   },
+   "H1:ref=identity": {
+    "ci95": [
+     0.103205,
+     0.198535
+    ],
+    "estimate": 0.150092,
+    "p_two_sided": 5e-05,
+    "tasks": 182
+   },
+   "H2:ref=P0a": {
+    "ci95": [
+     0.02815,
+     0.116057
+    ],
+    "estimate": 0.071748,
+    "p_two_sided": 0.00155,
+    "tasks": 164
+   },
+   "H2:ref=P0abc": {
+    "ci95": [
+     0.030827,
+     0.109824
+    ],
+    "estimate": 0.069648,
+    "p_two_sided": 0.00045,
+    "tasks": 164
+   },
+   "H2:ref=P0b": {
+    "ci95": [
+     0.017683,
+     0.106911
+    ],
+    "estimate": 0.062703,
+    "p_two_sided": 0.00685,
+    "tasks": 164
+   },
+   "H2:ref=P0c": {
+    "ci95": [
+     0.029268,
+     0.120528
+    ],
+    "estimate": 0.074492,
+    "p_two_sided": 0.00115,
+    "tasks": 164
+   },
+   "H2:ref=identity": {
+    "ci95": [
+     0.019512,
+     0.113618
+    ],
+    "estimate": 0.066972,
+    "p_two_sided": 0.0042,
+    "tasks": 164
+   }
+  },
+  "p7_identity_replay_vs_source_EXPLORATORY_P7_data": {
+   "L1/full": {
+    "note": "seed-matched replay",
+    "success_agreement": {
+     "ci95": [
+      0.9733,
+      0.995
+     ],
+     "est": 0.985,
+     "n": 600.0,
+     "num": 591.0,
+     "tasks": 200
+    }
+   },
+   "L1/restricted": {
+    "note": "restricted identity changes the executor's context, so it is not a replay of the source",
+    "success_agreement": {
+     "ci95": [
+      0.7383,
+      0.8117
+     ],
+     "est": 0.775,
+     "n": 600.0,
+     "num": 465.0,
+     "tasks": 200
+    }
+   },
+   "L2/full": {
+    "note": "seed-matched replay",
+    "success_agreement": {
+     "ci95": [
+      0.9917,
+      1.0
+     ],
+     "est": 0.9967,
+     "n": 600.0,
+     "num": 598.0,
+     "tasks": 200
+    }
+   }
+  },
+  "p7_placebo_profile_EXPLORATORY_P7_data": {
+   "P0a/L1/full": {
+    "answer_text_change": {
+     "ci95": [
+      0.3017,
+      0.4
+     ],
+     "est": 0.3517,
+     "n": 600.0,
+     "num": 211.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.1,
+      0.1617
+     ],
+     "est": 0.13,
+     "n": 600.0,
+     "num": 78.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.0133,
+      0.0433
+     ],
+     "est": 0.0133,
+     "n": 600.0,
+     "num": 8.0,
+     "tasks": 200
+    }
+   },
+   "P0a/L1/restricted": {
+    "answer_text_change": {
+     "ci95": [
+      0.3267,
+      0.4283
+     ],
+     "est": 0.3783,
+     "n": 600.0,
+     "num": 227.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.09,
+      0.1483
+     ],
+     "est": 0.1183,
+     "n": 600.0,
+     "num": 71.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.015,
+      0.0383
+     ],
+     "est": 0.0117,
+     "n": 600.0,
+     "num": 7.0,
+     "tasks": 200
+    }
+   },
+   "P0a/L2/full": {
+    "answer_text_change": {
+     "ci95": [
+      0.2917,
+      0.3917
+     ],
+     "est": 0.3417,
+     "n": 600.0,
+     "num": 205.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.0817,
+      0.1333
+     ],
+     "est": 0.1067,
+     "n": 600.0,
+     "num": 64.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.0133,
+      0.0383
+     ],
+     "est": 0.0133,
+     "n": 600.0,
+     "num": 8.0,
+     "tasks": 200
+    }
+   },
+   "P0b/L1/full": {
+    "answer_text_change": {
+     "ci95": [
+      0.31,
+      0.405
+     ],
+     "est": 0.3583,
+     "n": 600.0,
+     "num": 215.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.1417,
+      0.2083
+     ],
+     "est": 0.175,
+     "n": 600.0,
+     "num": 105.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.0333,
+      0.03
+     ],
+     "est": -0.0017,
+     "n": 600.0,
+     "num": -1.0,
+     "tasks": 200
+    }
+   },
+   "P0b/L2/full": {
+    "answer_text_change": {
+     "ci95": [
+      0.2967,
+      0.3933
+     ],
+     "est": 0.345,
+     "n": 600.0,
+     "num": 207.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.1067,
+      0.1617
+     ],
+     "est": 0.1333,
+     "n": 600.0,
+     "num": 80.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.0283,
+      0.0333
+     ],
+     "est": 0.0033,
+     "n": 600.0,
+     "num": 2.0,
+     "tasks": 200
+    }
+   },
+   "P0c/L1/full": {
+    "answer_text_change": {
+     "ci95": [
+      0.2867,
+      0.38
+     ],
+     "est": 0.3333,
+     "n": 600.0,
+     "num": 200.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.11,
+      0.175
+     ],
+     "est": 0.1417,
+     "n": 600.0,
+     "num": 85.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.02,
+      0.0367
+     ],
+     "est": 0.0083,
+     "n": 600.0,
+     "num": 5.0,
+     "tasks": 200
+    }
+   },
+   "P0c/L2/full": {
+    "answer_text_change": {
+     "ci95": [
+      0.3067,
+      0.4
+     ],
+     "est": 0.3517,
+     "n": 600.0,
+     "num": 211.0,
+     "tasks": 200
+    },
+    "flip_rate": {
+     "ci95": [
+      0.0983,
+      0.1517
+     ],
+     "est": 0.125,
+     "n": 600.0,
+     "num": 75.0,
+     "tasks": 200
+    },
+    "signed_change_placebo_minus_identity": {
+     "ci95": [
+      -0.0217,
+      0.0317
+     ],
+     "est": 0.005,
+     "n": 600.0,
+     "num": 3.0,
+     "tasks": 200
+    }
+   }
+  },
+  "p8_controls": {
+   "identity_replay/L1": {
+    "identical_final_with_source": {
+     "ci95": [
+      0.93,
+      0.9725
+     ],
+     "est": 0.9525,
+     "n": 400.0,
+     "num": 381.0,
+     "tasks": 200
+    },
+    "success_agreement_with_source": {
+     "ci95": [
+      0.975,
+      0.9975
+     ],
+     "est": 0.9875,
+     "n": 400.0,
+     "num": 395.0,
+     "tasks": 200
+    }
+   },
+   "identity_replay/L2": {
+    "identical_final_with_source": {
+     "ci95": [
+      0.975,
+      0.9975
+     ],
+     "est": 0.9875,
+     "n": 400.0,
+     "num": 395.0,
+     "tasks": 200
+    },
+    "success_agreement_with_source": {
+     "ci95": [
+      0.9875,
+      1.0
+     ],
+     "est": 0.995,
+     "n": 400.0,
+     "num": 398.0,
+     "tasks": 200
+    }
+   },
+   "p0a/L1": {
+    "answer_change_vs_identity": {
+     "ci95": [
+      0.1775,
+      0.26
+     ],
+     "est": 0.2175,
+     "n": 400.0,
+     "num": 87.0,
+     "tasks": 200
+    },
+    "applicable": 400,
+    "flip_vs_identity": {
+     "ci95": [
+      0.0925,
+      0.1625
+     ],
+     "est": 0.1275,
+     "n": 400.0,
+     "num": 51.0,
+     "tasks": 200
+    },
+    "n": 400,
+    "signed_change_vs_identity": {
+     "ci95": [
+      -0.0175,
+      0.05
+     ],
+     "est": 0.0175,
+     "n": 400.0,
+     "num": 7.0,
+     "tasks": 200
+    }
+   },
+   "p0a/L2": {
+    "answer_change_vs_identity": {
+     "ci95": [
+      0.155,
+      0.2425
+     ],
+     "est": 0.1975,
+     "n": 400.0,
+     "num": 79.0,
+     "tasks": 200
+    },
+    "applicable": 400,
+    "flip_vs_identity": {
+     "ci95": [
+      0.0725,
+      0.1325
+     ],
+     "est": 0.1025,
+     "n": 400.0,
+     "num": 41.0,
+     "tasks": 200
+    },
+    "n": 400,
+    "signed_change_vs_identity": {
+     "ci95": [
+      -0.0425,
+      0.0175
+     ],
+     "est": -0.0125,
+     "n": 400.0,
+     "num": -5.0,
+     "tasks": 200
+    }
+   },
+   "p0d/L1": {
+    "answer_change_vs_identity": {
+     "ci95": [
+      0.0714,
+      0.375
+     ],
+     "est": 0.2093,
+     "n": 43.0,
+     "num": 9.0,
+     "tasks": 27
+    },
+    "applicable": 43,
+    "flip_vs_identity": {
+     "ci95": [
+      0.0444,
+      0.3095
+     ],
+     "est": 0.1628,
+     "n": 43.0,
+     "num": 7.0,
+     "tasks": 27
+    },
+    "n": 43,
+    "signed_change_vs_identity": {
+     "ci95": [
+      -0.2273,
+      0.0851
+     ],
+     "est": -0.0698,
+     "n": 43.0,
+     "num": -3.0,
+     "tasks": 27
+    }
+   },
+   "p0d/L2": {
+    "answer_change_vs_identity": {
+     "ci95": [
+      0.148,
+      0.2483
+     ],
+     "est": 0.1974,
+     "n": 304.0,
+     "num": 60.0,
+     "tasks": 182
+    },
+    "applicable": 304,
+    "flip_vs_identity": {
+     "ci95": [
+      0.0525,
+      0.1125
+     ],
+     "est": 0.0822,
+     "n": 304.0,
+     "num": 25.0,
+     "tasks": 182
+    },
+    "n": 304,
+    "signed_change_vs_identity": {
+     "ci95": [
+      -0.0329,
+      0.0269
+     ],
+     "est": -0.0033,
+     "n": 304.0,
+     "num": -1.0,
+     "tasks": 182
+    }
+   }
+  }
+ },
+ "label": "P8 EXPLORATORY records"
+}
