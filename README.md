@@ -2,14 +2,21 @@
 
 Research infrastructure for studying how localized failures propagate through multi-agent LLM workflows, and how recovery performs under fixed resource budgets.
 
-**Status:** P0–P2 are complete (Gates G1 and G2 passed). The research focus is budget-matched recovery evaluation (D-001). No model inference has been run yet. See `docs/progress.md`.
+**Status (2026-12-02):**
+- **P0–P8 complete** (Gates G1–G8 passed). P9 consolidation: see `docs/p9_final_report.md`.
+- **Confirmatory study (P7, locally preregistered `main-study-v1`):** validated factual corruption of an inter-agent message lowers success vs a meaning-preserving placebo:
+  - by .157 at executor→verifier;
+  - by .070 at planner→executor (Holm-significant).
+- **Exploratory study (P8):** verifier reliability, topology, budget-constrained selective recovery, risk prediction, placebo robustness.
+- **Scope:** one model (Qwen2.5-7B-Instruct). Cross-model validation is blocked.
+- See `docs/progress.md`, `PLAN.md` and `docs/p9_reproducibility.md`.
 
 ## Quickstart (offline, no GPU)
 
 ```bash
 uv sync
-make test        # 152 tests (22 need Docker / pinned data; they skip if unavailable)
-make test-fast   # 130 tests, no Docker, no data
+make test        # 311 tests (Docker / pinned-data tests skip if unavailable)
+make test-fast   # no Docker, no data
 make data        # fetch pinned datasets (network) -> normalize -> sample (seed 42) -> splits
 make validate-humaneval   # sandbox positive/negative controls
 make dry-run   # plan the smoke experiment; makes no model calls
@@ -33,5 +40,12 @@ For a real vLLM endpoint, copy `.env.example` to `.env` and export the `AFB_*_BA
 | `docs/failure_applicability_matrix.md` | Domain × fault feasibility |
 | `docs/mast_analysis.md` | MAST observational statistics and operator mapping |
 | `docs/p3_design.md` | Next phase: prompts, baselines B0–B3, E0 pilot |
-| `paper/contributions.md` | Candidate contributions and recommendation |
+| `paper/contributions.md` | P0 candidate contributions (historical) |
+| `docs/p6_preregistration.md` | Local preregistration of the confirmatory study (frozen) |
+| `docs/p7_results.md`, `docs/p7_g7_report.md` | Confirmatory results and Gate G7 |
+| `docs/p8_*.md` | Exploratory reports (verifier, topology, recovery, risk, placebo, integrated) |
+| `docs/p9_*.md`, `docs/paper_contributions.md` | Related work, statistics review, reproducibility, final report, contributions |
+| `docs/rl_followup_design.md` | Follow-up proposal (design only) |
+| `paper/multiagentfail_draft.md`, `paper/figures/` | Paper draft; generated figures and tables |
+| `PLAN.md` | Reconstructed, versioned master plan |
 # multiagentfailbench

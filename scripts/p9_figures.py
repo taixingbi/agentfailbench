@@ -199,8 +199,17 @@ def fig_topology(p8, out):
 
 
 def fig_cost(p8, out):
-    pts = p8["b04"]["eval_points"]
-    front = {(p["budget"], p["policy"]) for p in p8["b04"]["eval_pareto_frontier"]}
+    seen, pts = set(), []
+    for p in p8["b04"]["eval_points"]:  # identical (policy, calls, success) across budgets: once
+        k = (p["policy"], p["extra_calls"], p["success"])
+        if k not in seen:
+            seen.add(k)
+            pts.append(p)
+    fr = p8["b04"]["eval_pareto_frontier"]
+    best_at = {}
+    for p in fr:  # one label per frontier coordinate
+        best_at.setdefault((p["extra_calls"], p["success"]), p)
+    front = {(p["budget"], p["policy"]) for p in best_at.values()}
     fig, ax = plt.subplots(figsize=(5.6, 3.2))
     for p in pts:
         on = (p["budget"], p["policy"]) in front

@@ -1,0 +1,300 @@
+# Placebo-Controlled Fault Injection in a Multi-Role LLM Workflow: Corrupted Handoffs, Harmful Verification, and the Limits of Selective Recovery
+
+*Working draft, 2026-12-02. The title is provisional; the working title "MultiAgent-Fail: Placebo-Controlled Reliability Evaluation and Selective Recovery in Multi-Agent LLM Workflows" was revised to match the findings.*
+
+## Abstract
+
+We study how a factual error in one inter-agent message affects a homogeneous planner→executor→verifier workflow built on a single 7B model (Qwen2.5-7B-Instruct), on GSM8K and HotpotQA. Each fault is a deterministic, reference-validated corruption of a typed message field. We compare it, within the same frozen source run, with a **meaning-preserving placebo** perturbation of the same message, and report the identity replay alongside.
+
+In a locally preregistered confirmatory study (600 clean runs; 10,019 counterfactual branches; 17,677 model calls), a validated factual corruption lowered final success relative to the matched placebo by:
+- **15.7 points [11.2, 20.2]** at the executor→verifier handoff;
+- **7.0 points [3.1, 10.9]** at the planner→executor handoff.
+
+Both effects are Holm-significant. Deleting required plan facts had no detectable effect when the executor also saw the full task (−2.3 [−6.5, 1.9]). The same deletion cost 24.8 points when it saw only the question: an interaction of 26.6 [19.3, 34.1]. Restricting the context had no clean cost.
+
+Two measurement findings:
+- Seed-matched identity replay reproduced outcomes in ≥ 98.5% of cases, whereas meaning-preserving placebos flipped 11–18% of outcomes, symmetrically.
+- The rewriting verifier turned 22.7% of correct clean candidates into wrong answers, and 46.8% when one supporting value in the reasoning had been corrupted.
+
+In exploratory follow-ups on a disjoint task split:
+- single-agent baselines outperformed every multi-role configuration;
+- detection-only and probability-scored verifiers did not improve accuracy;
+- a risk-aware selective recovery controller achieved a small net gain (+6.0 points [2.0, 10.0] at two extra calls), mainly by declining to act, but remained below simply removing the verifier;
+- whether a recovery action would damage a correct answer was not predictable from runtime signals (AUROC ≈ 0.5).
+
+We release the protocol, frozen manifests and analysis code.
+
+## 1. Introduction
+
+Multi-agent LLM workflows pass intermediate results between role-specialised agents. Observational studies catalogue how such systems fail (MAST), and controlled studies show that corrupted or partial messages degrade downstream performance (arXiv:2610.15459, 2609.36855, AgentChaos, ErrPropBench). Two measurement questions remain under-specified:
+
+1. **What is the right reference arm for a fault effect?** Once a message is perturbed, the downstream sample is re-drawn. A difference between a faulted branch and an identity replay therefore mixes the *semantic* content of the fault with the *generic* effect of perturbing the input.
+2. **What does verification and recovery buy, and at what cost?** Verifiers and recovery steps can repair errors, but they can also damage correct answers (SCoRe, DISC, SeVRA).
+
+We address both in a controlled, locally preregistered study of a single, homogeneous three-role chain. Our contributions are deliberately scoped (`docs/paper_contributions.md`):
+
+- **(C1) A placebo-controlled counterfactual protocol** for inter-agent faults. It combines deterministic, type-matched, reference-validated corruption with invalid-candidate accounting; identity, placebo and fault branches from the same frozen source; and paired task-level inference. The paired design and the statistical machinery are established; the placebo reference arm and per-branch semantic validation are what we add.
+- **(C2) Confirmatory estimates** of semantic fault effects at two handoffs of one chain (H1, H2), and a pre-registered test showing that context redundancy masks information loss.
+- **(C3) Measurement findings:** identity replay understates perturbation noise by roughly an order of magnitude; the noise is symmetric here, so it did not bias the estimates.
+- **(C4) Exploratory evidence on the verifier as a failure channel,** and on the limits of selective recovery under call budgets. This includes negative results for alternative verifiers, multi-role topologies and damage prediction.
+
+We make no claim of being first. We did not observe autonomous or heterogeneous agents, other model families (cross-model validation was blocked), or long-horizon tool use.
+
+
+
+## 3. Related Work
+
+**Observational failure analysis.** MAST catalogues 14 failure modes from 1,600+ annotated traces across seven multi-agent frameworks (Cemri et al., arXiv:2503.13657). Who&When studies failure attribution, and recent observational work maps communication failures in multi-round debate (Pitre et al., arXiv:2610.32060). These studies describe naturally occurring failures; they do not estimate the causal effect of a controlled fault.
+
+**Controlled fault injection in multi-agent systems.** Several systems inject faults at message or transport boundaries:
+- AgentChaos (ASE '26) and MAS-FIRE: programmatic injection across frameworks.
+- ErrPropBench-10: LLM-generated fact and hallucination perturbations, with propagation modelled node by node.
+- Zhou et al. (arXiv:2610.15459): semantic corruption, partial evidence and timeouts at the boundaries of a planner→worker→verifier→decision pipeline. They pair faulted runs with matched clean runs and analyse them with task-clustered bootstrap, sign-flip tests and Holm correction.
+- Gong et al. (arXiv:2609.36855): LLM-rewritten minimal edits of an upstream message override correct downstream answers on HotpotQA and other tasks.
+
+We adopt this paired design and statistical machinery and do not claim it. We differ in the reference arm and the corruption procedure. Our primary contrast is against a **meaning-preserving placebo** perturbation of the same message, rather than against an identity replay. Corruptions are **deterministic, type-matched and validated against the reference** for every branch.
+
+**Replay fidelity and validity of injection evidence.** Counterfactual replay is established for attribution (Causal Agent Replay, AgenTracer, ReplayRCA, minimal repair families, arXiv:2608.29228). Replay fidelity and the evidential validity of fault tests need explicit controls (arXiv:2611.05650, 2611.11216; SSCBench, arXiv:2610.11514). Redundancy confounds removal-based attribution (arXiv:2607.18255). Our identity-replay and placebo branches, and our context-restriction intervention, address these two concerns.
+
+**Prompt-format sensitivity.** LLM outputs are sensitive to meaning-preserving formatting (Sclar et al., ICLR 2024). We use this known sensitivity as a measurement *control*: whitespace-only perturbations of the inter-agent message estimate the perturbation noise floor against which semantic faults are compared.
+
+**Unreliable verification and harmful self-correction.** Intrinsic self-correction often fails to help. Correction can turn correct answers wrong (SCoRe reports Δc→i, arXiv:2409.12917; DISC, arXiv:2606.21724), and detection does not imply correction (arXiv:2605.27559). LLM-as-a-Verifier (arXiv:2607.05391) provides continuous scores from score-token probabilities. We reuse a probability-based score as one verifier arm and make no novelty claim for it.
+
+**Budget-aware verification and recovery.**
+- **Single agent:** SeVRA (arXiv:2606.19808) evaluates selective verification under token caps, reports harmful flips, and recommends comparing against a tuned initial budget. AVA (TMLR 2026) allocates compute across search and verification under budgets.
+- **Cost-aware routing and orchestration:** contextual bandits and RL (Router-R1, the Puppeteer orchestrator, CB-Orchestrator).
+
+We study a narrower question: single-step recovery decisions after a multi-role chain has produced a verified answer, with every action's outcome logged and damage to correct answers counted.
+
+## 4. Problem Formulation
+
+A task `x` with hidden reference `y*` is solved by a chain of role-specialised agents: planner P, executor E, verifier V. All roles use the same base model, so this is a homogeneous multi-role workflow, not a set of autonomous heterogeneous agents.
+- P emits a typed plan message `m₁` (facts, subtasks, assumptions).
+- E emits a typed candidate `m₂` (reasoning, intermediate results, answer).
+- V emits a verdict (accept / revise with an answer / reject).
+
+The handoffs are **L1** (P→E) and **L2** (E→V).
+
+**Counterfactual branches.** For a frozen clean source run `s` with seed `ω`, a branch replays `s` verbatim up to edge `L`, delivers a transformed message `T(m_L)`, and re-executes the downstream agents with the same seed `ω`. The transforms are:
+- identity `T = id`;
+- placebo `T = P` (whitespace-only, meaning-preserving; validated by whitespace-collapse equality and a hash change);
+- fault `T = F`: F1 information loss or F2 factual corruption, with reference-validated semantic change.
+
+The outcome `Y(T) ∈ {0, 1}` is final-answer success under the unchanged evaluators.
+
+**Estimands.** For location `L`, the primary semantic-fault effect is
+
+  Δ_L = E_t [ E_{s∈t} ( Ȳ_s(P) − Y_s(F2) ) ],
+
+where Ȳ_s(P) is the mean over the placebo variants of source `s`, and the inner expectation runs over the task's applicable (repetition, severity) pairs. Tasks are weighted equally. We report **clean − fault** and **clean − placebo** separately and never subtract placebo disagreement rates.
+
+**Context mechanism.** For F1 at L1:
+
+  I = (C10 − C11) − (C00 − C01),
+
+with full (C0·) vs restricted (C1·) executor context and identity (·0) vs F1 (·1) delivery. The clean restriction cost C00 − C10 is reported separately.
+
+**Recovery.** After the chain returns its final answer F, a controller observes signals `z` (verifier decision, detection-only confidence, logprob P(correct), message statistics; never references or fault labels). It chooses an action:
+
+| Action | Extra calls |
+|---|---:|
+| KEEP | 0 |
+| REVERIFY | 1 |
+| RETRY_EXECUTOR | 2 |
+| REPLAN | 3 |
+| STOP | 0 |
+
+The choice is subject to an additional call budget B. We log the outcome of every action for every state, so the value of any single-step policy is estimated without importance weighting. Recovery gain (wrong → correct) and recovery-induced damage (correct → wrong) are reported separately.
+
+## 5–6. Benchmark and Controlled Counterfactual Injection
+
+- **Tasks:** GSM8K (test) and HotpotQA (distractor, validation). Both are pinned by revision and sha256, and sampled outcome-independently (seed 42). HumanEval contributes to the clean baselines only: code F1/F2 lacked an independent semantic validator.
+- **Model and serving:** Qwen2.5-7B-Instruct (revision a09a3545…), served by vLLM 0.17.1 (float16, `max_model_len` 4096). Sampling: T = 0.7, top-p 0.8, top-k 20, repetition penalty 1.05, max 768 tokens. Outputs are server-enforced JSON schemas, with qualified v1 prompts.
+- **Operators** (protocol v2):
+  - **F2:** corrupts one (S1) or two (S2) plan facts at L1. At L2 it corrupts one non-answer value (S1) or the answer itself (S2).
+    - Numbers move by ±max(1, round(.25·|v|)). Years move ±1–10.
+    - Entities are replaced by a type-matched, non-supporting context title.
+    - Each candidate mutation is accepted only if a reference-based validator confirms the change is semantically false. For math, the reference calculation chain is recomputed.
+  - **F1:** deletes required facts or derivation steps. It is validated by the absence of the required unit.
+  - **Selection:** candidates are tried in seed order. The first valid one is used, and invalid candidates are counted.
+- **Isolation:** agents never see labels. Only evaluator-side code reads references, and this is enforced by test.
+- **Integrity:** every branch records lineage and hashes.
+
+## 7. Placebo-Controlled Reliability Evaluation
+
+**Why identity replay is not enough.** With seed-matched replay, an identity branch reproduces the source almost exactly (P5 development pilot: 36/36 success agreement). Any change to the delivered message, even a meaning-preserving one, re-samples the downstream generation and changes correctness in a non-trivial fraction of branches.
+
+**What this means for a fault effect.** A fault effect measured against identity replay therefore mixes two things: the semantic content of the corruption, and the generic perturbation of the downstream sample. The placebo arm absorbs the second.
+
+**Placebo variants:**
+- **P0a:** a double space after punctuation.
+- **P0b:** a trailing space.
+- **P0c:** one extra space at a seeded word boundary.
+- **P8 exploratory addition, P0d:** a line break after sentence punctuation.
+
+JSON key-order or indentation placebos are **not applicable**: messages are canonicalised before agents see them.
+
+
+
+## 8. Experimental Setup
+
+**Confirmatory study (P7, preregistered locally as `main-study-v1`).**
+- **Tasks:** 200 tasks (100 GSM8K, 100 HotpotQA) × 3 clean source runs (B3 chain) = 600 sources.
+- **Branch grid per source:**
+
+  | Location / context | Cells |
+  |---|---|
+  | L1, full | identity, P0a/b/c, F1-S1/S2, F2-S1/S2 |
+  | L1, restricted | identity, P0a, F1-S1/S2 |
+  | L2 | identity, P0a/b/c, F1-S1/S2, F2-S1/S2 |
+
+- **Execution:** 12,000 branches were planned. 10,019 were executable after deterministic applicability and semantic validation; 7,820 invalid candidate mutations were rejected before execution.
+- **Calls:** 17,677 in total (600 source runs, 1,800 calls; 10,019 branches, 15,877 calls). 0 outcomes were unscored.
+- **Server traffic:** the counter delta equalled our own call count in every session.
+- **Analysis:** the frozen plan (§4) uses a task-level sign-flip test (100,000 draws) and a task bootstrap (B = 10,000), with Holm correction over H1 and H2.
+
+## 9. Confirmatory Results
+
+**Table 1. Primary results (P7, confirmatory).** Positive = success lower under the F2 fault.
+
+| | placebo − fault | identity − fault | identity − placebo | Tasks | Holm p |
+|---|---|---|---|---:|---:|
+| **H1** executor→verifier (L2) | **.157 [.112, .202]** | .150 [.102, .198] | −.007 [−.031, .016] | 182 | 2.0e-5 |
+| **H2** planner→executor (L1) | **.070 [.031, .109]** | .067 [.022, .113] | −.007 [−.031, .018] | 164 | 6.6e-4 |
+
+**Both pre-registered hypotheses are supported.** A validated factual corruption of an inter-agent message lowers chain success relative to a meaning-preserving perturbation of the same message:
+- by 15.7 points at the executor→verifier handoff;
+- by 7.0 points at the planner→executor handoff.
+
+The effects are concentrated in GSM8K:
+
+| Handoff | GSM8K | HotpotQA |
+|---|---:|---:|
+| L2 | .259 | .032 |
+| L1 | .113 | .018 |
+
+These per-domain point estimates are descriptive (no domain-level test was pre-registered).
+
+On sources whose identity branch succeeded, the effects are larger: .306 at L2 and .176 at L1.
+
+**The placebo reference.**
+- Whitespace-only perturbations changed correctness in 13.3% [11.5, 15.1] of placebo branches.
+- They changed the answer key in 27% (1,137/4,190).
+- Yet their net effect on success was zero (identity − placebo ≈ −.007 at both handoffs).
+
+In this study, therefore, the placebo-referenced and identity-referenced fault effects nearly coincide (.157 vs .150; .070 vs .067). The placebo mainly establishes how much outcome churn any message perturbation induces, rather than shifting the estimates.
+
+**Information loss and context redundancy (key secondary, Table 2).**
+- Deleting required plan facts (F1) had **no detectable effect** when the executor also saw the full task: −.023 [−.065, .019].
+- It lowered success by .248 [.180, .315] when the executor saw only the question.
+- The interaction was .266 [.193, .341].
+- Restricting the executor's view by itself cost nothing on clean runs: .000 [−.038, .040].
+
+Information loss at a handoff is therefore masked when the receiver has redundant access to the task. This sensitivity difference does not make the restricted system a better measurement.
+
+**Propagation.**
+- Among F2 branches, the injected value or entity reappears downstream ("reproduced") in 448/847 branches at L2 and 411/794 at L1.
+- Annotation coverage is .978 and .970.
+- Verifier-induced degradation without a fault signature is rare (29 and 10 branches).
+- Text-signature evidence can miss paraphrased propagation. "No observable propagation" is not evidence of no propagation.
+
+**The verifier as a failure channel.**
+- On clean (identity) branches, the rewriting verifier turned 22.7% of correct candidates wrong. It repaired 21 of 213 incorrect candidates.
+- When one supporting value in the executor's reasoning was corrupted but the answer was still right (F2-L2-S1), it rewrote 130 of 278 correct answers to wrong ones (.468).
+- When the answer itself was corrupted (S2), it repaired 167 of 427 (.39).
+
+## 10. Verifier Reliability Analysis (exploratory)
+
+These analyses use a disjoint split of 200 GSM8K and HotpotQA tasks: 100 development tasks for tuning, and 100 evaluation tasks scored once. They also include descriptive re-analyses of P7 data, labelled as such.
+
+**Mechanisms.** On natural (non-injected) errors, the rewriting verifier:
+- damaged 22.6% [17.3, 28.1] of correct candidates;
+- repaired 15.4% [9.2, 22.7] of incorrect ones;
+- revised 43.0% of correct candidates.
+
+Its failures differ by domain:
+- **GSM8K:** mainly correction failure and over-revision (miss rate .21; unnecessary revision .55).
+- **HotpotQA:** mainly detection failure (miss rate .58).
+
+**Alternative architectures** (evaluation split, Table 3; all arms on the same frozen executor candidates):
+
+| Arm | Accuracy | Calls |
+|---|---:|---:|
+| No verifier | **.655** | 2 |
+| Rewriting verifier | .540 | 3 |
+| Selective revision (rewrite only when the probability-based score < τ, τ tuned on dev) | .620 | 3.24 |
+
+- Detection-only (prompted confidence) and probability-based (first-token Yes/No) scores detected wrong candidates only weakly: AUROC .558 and .637.
+- Both were over-confident: ECE .321 and .345.
+- We distinguish prompted confidence from probability-based scoring, and claim no novelty for the latter (cf. LLM-as-a-Verifier).
+
+## 11. Topology and Selective Recovery (exploratory)
+
+**Topology** (Table 4; same model and prompts):
+
+| Configuration | Accuracy | Calls |
+|---|---:|---:|
+| Single agent | .725 | 1 |
+| Self-consistency over three samples | .750 | 3 |
+| Planner + executor | .655 | 2 |
+| Single + verifier | .595 | 2 |
+| Planner + executor + verifier | .540 | 3 |
+| Strong single prompt (plan, solve, check in one response) | .650 | 1 |
+
+At matched calls, the three-role chain trailed self-consistency by 21.0 points [14.5, 28.5]. We do not generalize beyond this model and prompt family. The multi-role prompts were format-qualified, not accuracy-optimised.
+
+**Selective recovery** (Table 5, Figure 9). After the chain returns, a controller chooses among KEEP, REVERIFY (+1 call), RETRY_EXECUTOR (+2), REPLAN (+3) and STOP. Every action was executed from every one of 400 states, so single-step policies are evaluated without importance weighting.
+- **Always-act policies** damaged 19–23% of correct answers and had net gains with CIs including zero.
+- **A logistic risk model** (trained on development states only) picked an action when predicted success exceeded KEEP's by a dev-tuned margin. It gained **+6.0 points [2.0, 10.0]** at budget 2, with 2.8% degradation, acting on about a quarter of states.
+- **The oracle bound** was .775, so much of the loss is recoverable in principle.
+- **Predicting damage was not possible** with our features: AUROC .43–.62 across actions and models. Predicting whether the current answer is wrong reached AUROC .76.
+- **No recovery policy reached the .655 of simply omitting the verifier,** an option outside the controller's action set here.
+
+## 12. Discussion
+
+**Placebo controls.**
+- In this system, meaning-preserving perturbations re-sampled about 13% of outcomes with no net direction. The placebo- and identity-referenced estimates therefore nearly coincide.
+- The placebo arm is still informative. It shows how much churn any message change induces, so identity-replay noise (≈ 1.5%) must not be used as the noise floor for fault effects.
+- Where perturbation sensitivity is asymmetric, for example a format that systematically helps or hurts, the two references would diverge. The placebo arm is the safeguard for that case.
+
+**Where faults bite.**
+- Corrupting the candidate on its way to the verifier was about twice as damaging as corrupting the plan. This is a descriptive contrast.
+- Corruption of the candidate's reasoning also doubled the verifier's tendency to rewrite correct answers.
+- Information loss was masked whenever the receiver could re-derive it from the task. Fault studies that withhold context therefore measure a different, more fragile system.
+
+**Verification and recovery.**
+- For this 7B model and prompt set, verification as implemented was net harmful.
+- Selective recovery mostly helps by doing less.
+- The binding problem for budgeted recovery is *predicting damage*, which our runtime signals could not do. This motivates the follow-up (`docs/rl_followup_design.md`): recovery decisions that include reverting the verifier, with explicit damage penalties and broader action coverage.
+
+## 13. Limitations
+
+- **Scope:** one model (Qwen2.5-7B-Instruct), one homogeneous three-role chain, and two short-answer domains. **Cross-model validation was blocked:** no alternative model was available without downloads.
+- **Code:** HumanEval was excluded from the fault matrix because there was no independent semantic validator.
+- **Fault types:** only F1 and F2 at two handoffs. F3–F5, other topologies and long-horizon tasks were not studied.
+- **Measurement:** propagation evidence is text-based (coverage .97–.98) and can miss paraphrased propagation. HotpotQA scoring uses EM.
+- **Preregistration:** local, git-committed and checksummed. **Not deposited** with an external registry.
+- **Exploratory results** (Sections 10–11) involve many comparisons on 100 evaluation tasks, with single logged draws per action. They are hypothesis-generating.
+- **Prompts:** the verifier prompt and the multi-role prompts were qualified for format rather than optimised. Verifier harm may be prompt-specific.
+
+## 14. Conclusion
+
+In a controlled, preregistered study of one multi-role LLM workflow:
+- validated factual corruption of a handoff reliably lowered success beyond a meaning-preserving placebo, most at the executor→verifier boundary;
+- information loss was masked by context redundancy;
+- the verifier itself was a major failure channel;
+- selective recovery under small call budgets helped only modestly, and only by avoiding harm.
+
+Measuring perturbation noise with placebos rather than identity replay, and counting recovery-induced damage alongside repairs, are the methodological points we recommend for future multi-agent reliability studies.
+
+## 15. Reproducibility Appendix
+
+See `docs/p9_reproducibility.md`. In short:
+- **Frozen confirmatory package:** `data/manifests/main_study_v1.json` with 37-file checksums.
+- **Frozen analysis plan and code:** `configs/analysis/main_study_v1_analysis_plan.json` and `experiments/confirmatory.py`.
+- **Result tables:** checksummed under `results/tables/p7` and `results/tables/p8`.
+- **Figures and tables:** regenerated by `scripts/p9_figures.py`.
+- **Paper numbers:** checked by `scripts/p9_verify_paper.py`.
+- **Raw traces** (≈ 0.25 GB) are git-ignored and reproducible from the configs. Real-model execution needs a vLLM endpoint serving the pinned model revision.
+
+**Figures** (`paper/figures/`, generated): Fig. 1 architecture; Fig. 2 F2 effects; Fig. 3 F1 × context; Fig. 4 identity vs placebo; Fig. 5 verifier transitions; Fig. 6 verifier-induced degradation; Fig. 7 topology; Fig. 8 accuracy–cost; Fig. 9 selective recovery; Fig. 10 calibration. **Tables** T1–T6: `paper/figures/tables.md`.

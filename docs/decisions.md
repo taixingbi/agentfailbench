@@ -376,3 +376,10 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 ### D-056 · 2026-12-02 · Live cross-model validation BLOCKED — ACCEPTED (P9-B01)
 - gpu-node-1 holds only Qwen2.5-7B-Instruct (plus an embedding model). Downloads, gpu-node-2, Bedrock and paid APIs are excluded.
 - A design and a manifest draft are in `docs/p9_cross_model_design.md`. No cross-model evidence exists.
+
+### D-057 · 2026-12-02 · P9 consolidation; G9 PASS with cross-model validation BLOCKED — ACCEPTED (P9-B06)
+- **G9 criteria:** fixed in `docs/p9_plan.md` at the start of P9 consolidation. Live cross-model validation is applicable only if an alternative model is available locally. It was not (D-056), so it is reported as BLOCKED in every summary, and no cross-model claim is made.
+- **Paper:** draft `paper/multiagentfail_draft.md`, title revised to the findings. 42/42 numeric claims machine-checked. Figures and tables are generated from audited files only.
+- **Claims removed or qualified:** see `docs/p9_statistical_review.md` §3. In particular, the placebo did not change the conclusions, alternative verifiers did not help, and recovery damage was not predictable.
+- **Tracked records file:** `results/tables/p7/records/p5_analysis.json` (6.5 MB) stays in git. It is a derived branch-level table (no traces, references or secrets) needed to re-run the frozen analysis without raw traces. It has been tracked since the G7 commit.
+- **Fixes:** `p8_analysis.py` (P7 identity-replay agreement split by location and context) and `p9_figures.py` (deduplicated frontier labels). Both outputs were regenerated and checksummed.

@@ -575,3 +575,21 @@ Authorized 2026-12-02 ("Autonomous Overnight Execution: P7, P8, and P9").
 - Placebo churn is about 13%, with no bias.
 
 **Completion:** P7 100%; P8 100%; P9 about 35%.
+
+## P9 COMPLETE: consolidation — Gate G9 PASS (live cross-model validation BLOCKED, documented)
+
+- **Final report:** `docs/p9_final_report.md`. Criteria: `docs/p9_plan.md`.
+- **Documents:** `docs/p9_novelty_matrix.md`, `docs/p9_statistical_review.md`, `docs/p9_reproducibility.md`, `docs/p9_cross_model_design.md`, `docs/paper_contributions.md`, `docs/rl_followup_design.md`, `PLAN.md`.
+- **Paper:** `paper/multiagentfail_draft.md`; figures and tables in `paper/figures/`; claim check `results/tables/p9/paper_claim_check.json` (42/42).
+- **Resources:** 0 model calls.
+
+**Overnight totals:**
+- 28,067 calls (P7 17,677 + P8 10,390; ceiling 36,000).
+- 27.59 M input / 2.15 M output tokens.
+- About 130 GPU minutes on gpu-node-1.
+- Window 02:20:49 to about 04:52 UTC.
+
+**Completion:** P7 100%; P8 100%; P9 100% (with the cross-model limitation).
+
+### Next
+Cross-model validation, prompt-strengthening decisions and the recovery follow-up each need a separate authorization (`docs/p9_final_report.md` §10). Nothing is pushed.

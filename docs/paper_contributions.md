@@ -1,0 +1,35 @@
+# Paper contributions: evidence-based assessment (P9)
+
+Supersedes `paper/contributions.md` (P0 candidates), which is kept for history.
+
+**Inputs:**
+- evidence: `docs/p7_results.md`, `docs/p8_integrated_analysis.md`;
+- prior work: `docs/p9_novelty_matrix.md`;
+- statistical review: `docs/p9_statistical_review.md`.
+
+## Contributions with sufficient evidence
+
+| # | Contribution | Evidence class | Wording constraint |
+|---|---|---|---|
+| C1 | A placebo-controlled counterfactual protocol for inter-agent faults: deterministic, type-matched, reference-validated corruption with invalid-candidate accounting; identity, placebo and fault branches from the same frozen source; task-level paired inference; local preregistration and an execution gate | Method (implemented, audited) | Paired design, sign-flip tests and Holm are established (2610.15459). The new elements are the placebo reference arm and per-branch semantic validation, framed as "not found in the work we reviewed" |
+| C2 | Confirmatory effects: validated F2 corruption lowers success vs placebo by .157 at executor→verifier and .070 at planner→executor (Holm-significant) | Confirmatory (P7) | One model, one chain, GSM8K and HotpotQA. Location and domain contrasts are descriptive |
+| C3 | Context redundancy masks information loss: F1 × context interaction .266; F1 under full context null; clean restriction cost .000 | Confirmatory key secondary | A sensitivity difference between systems |
+| C4 | Identity replay understates perturbation noise roughly ten-fold (≥ .985 agreement vs .11–.18 placebo flips). The noise is symmetric here, so the conclusions are invariant to the reference arm | Exploratory, large n (P7 data + P8) | Do not claim the placebo "corrected" the estimates. It was a passed robustness check |
+| C5 | The rewriting verifier is a failure channel: clean degradation .227; .468 when supporting reasoning is corrupted; −.115 accuracy vs no verifier on new tasks | P7 descriptive + P8 exploratory | Harmful correction is established in prior work. This is a quantification under controlled faults for one verifier prompt |
+
+## Contributions with partial or negative evidence (report as findings, not claims)
+
+| Topic | Result |
+|---|---|
+| Budget-constrained selective recovery | Risk-aware policy +.06 [.02, .10] at B2, mainly by avoiding damage. Below the no-verifier arm. Oracle .775 |
+| Damage prediction | Not achieved (AUROC ≈ .5). Open problem |
+| Detection-only / continuous verifiers | No accuracy gain; weak detection; poor calibration |
+| Multi-role vs single-agent | Single and SC3 beat every multi-role configuration in this setup |
+
+## Not claimed
+
+- Any "first".
+- Generality across models: cross-model validation was **BLOCKED**.
+- Autonomous or heterogeneous multi-agent systems.
+- Code-domain fault effects.
+- Long-horizon tasks.
