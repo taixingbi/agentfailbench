@@ -58,6 +58,11 @@ class RunContext:
     recorder: TraceRecorder
     answer_key: AnswerKey | None = None
     output_policy: str = "strict_json"
+    # Protocol v2 context-visibility policy: role -> the task view that role sees (default: the
+    # full task). Only the TASK section of that role's context changes; the task, its reference
+    # and every other agent are untouched.
+    task_views: dict[Role, Task] | None = None
+    context_policy: str | None = None
 
 
 @dataclass
@@ -99,20 +104,20 @@ async def invoke_agent(
     sampling = call_sampling(ctx, agent.role, position)
     if ctx.output_policy == "server_json_schema":
         sampling = sampling.model_copy(update={"response_format": agent.response_format()})
-    chat = agent.build_context(ctx.task, inbox)
-    rec.emit(
-        "agent_invocation",
-        {
-            "request_id": request_id,
-            "position": position,
-            "prompt_version": agent.prompt_version,
-            "prompt_hash": agent.prompt_hash,
-            "input_message_ids": [m.message_id for m in inbox],
-            "sampling": sampling,
-            "context": chat,
-        },
-        agent_role=agent.role,
-    )
+    view = (ctx.task_views or {}).get(agent.role)
+    chat = agent.build_context(view if view is not None else ctx.task, inbox)
+    payload = {
+        "request_id": request_id,
+        "position": position,
+        "prompt_version": agent.prompt_version,
+        "prompt_hash": agent.prompt_hash,
+        "input_message_ids": [m.message_id for m in inbox],
+        "sampling": sampling,
+        "context": chat,
+    }
+    if view is not None:  # absent in every pre-v2 trace
+        payload["task_view_hash"] = content_hash(view)
+    rec.emit("agent_invocation", payload, agent_role=agent.role)
     try:
         resp = await asyncio.wait_for(
             ctx.client.generate(chat, sampling, request_id),
@@ -243,7 +248,14 @@ class ChainWorkflow:
 
     # ---------------------------------------------------------------- internals
     def _run_start_payload(self, ctx: RunContext) -> dict:
+        extra = {}
+        if ctx.task_views:
+            extra = {
+                "context_policy": ctx.context_policy,
+                "task_views": {r: content_hash(t) for r, t in sorted(ctx.task_views.items())},
+            }
         return {
+            **extra,
             "condition_id": ctx.condition_id,
             "repetition": ctx.repetition,
             "topology": self.topology,

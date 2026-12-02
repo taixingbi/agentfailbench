@@ -1,0 +1,223 @@
+{
+ "ok": true,
+ "checks": {
+  "fault_core_is_200": true,
+  "fault_core_subset_of_main_candidate": true,
+  "no_overlap_with_pilot_dev_or_heldout": true,
+  "only_gsm8k_and_hotpotqa": true,
+  "sources_config_is_draft": true,
+  "sources_tasks_equal_fault_core": true,
+  "sources_domains": true,
+  "sources_600_runs": true,
+  "injection_pins_source_hash": true,
+  "injection_grid_is_v2_default": true,
+  "injection_domains": true,
+  "injection_reps": true,
+  "real_backend_refused": true,
+  "no_source_namespace_created": true,
+  "no_injection_namespace_created": true,
+  "budget_matches_spec": true
+ },
+ "sources_dry_run": {
+  "experiment": "main_candidate_sources",
+  "config_hash": "sha256:a3ccad10df37b062a76e3f7d2191bce029161c14c2297dcfd5250f795edea82b",
+  "draft": true,
+  "real_model_execution_authorized": false,
+  "prompt_set": "v1",
+  "output_policy": "server_json_schema",
+  "tasks": 200,
+  "conditions": [
+   "b3_planner_executor_verifier"
+  ],
+  "repetitions": 3,
+  "planned_runs": 600,
+  "planned_runs_by_condition": {
+   "b3_planner_executor_verifier": 600
+  },
+  "planned_runs_by_domain": {
+   "math": 300,
+   "qa": 300
+  },
+  "estimated_agent_calls_max": 1800,
+  "estimated_sandbox_executions_max": 0,
+  "estimated_wall_clock": {
+   "label": "ESTIMATE (config.estimate.seconds_per_call assumption, not measured)",
+   "seconds_per_call": 2.75,
+   "max_concurrency": 8,
+   "hours": 0.17
+  },
+  "estimated_tokens": {
+   "label": "ESTIMATE (config.estimate assumptions, not measured)",
+   "input": 1791000,
+   "output": 131400
+  },
+  "model": {
+   "backend": "openai_compat",
+   "model_id": "Qwen/Qwen2.5-7B-Instruct",
+   "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "endpoint_env_var": "AFB_QWEN_BASE_URL"
+  },
+  "output_dir": "results/raw/main_candidate_sources/a3ccad10df37"
+ },
+ "grid": {
+  "cells_per_source": 20,
+  "nominal_branches": 12000,
+  "expected_executable_branches_at_pilot_applicability": 10083,
+  "expected_branch_calls": 15966,
+  "source_calls_max": 1800,
+  "max_output_token_budget": 13644288,
+  "cells": [
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "identity",
+    "severity": "S0",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "a"
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "b"
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "c"
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "F1",
+    "severity": "S1",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "F1",
+    "severity": "S2",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "F2",
+    "severity": "S1",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "full",
+    "kind": "F2",
+    "severity": "S2",
+    "variant": null
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "identity",
+    "severity": "S0",
+    "variant": null
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "a"
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "b"
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "c"
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "F1",
+    "severity": "S1",
+    "variant": null
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "F1",
+    "severity": "S2",
+    "variant": null
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "F2",
+    "severity": "S1",
+    "variant": null
+   },
+   {
+    "location": "L2",
+    "context": "full",
+    "kind": "F2",
+    "severity": "S2",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "restricted",
+    "kind": "identity",
+    "severity": "S0",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "restricted",
+    "kind": "P0",
+    "severity": "S0",
+    "variant": "a"
+   },
+   {
+    "location": "L1",
+    "context": "restricted",
+    "kind": "F1",
+    "severity": "S1",
+    "variant": null
+   },
+   {
+    "location": "L1",
+    "context": "restricted",
+    "kind": "F1",
+    "severity": "S2",
+    "variant": null
+   }
+  ]
+ },
+ "planned_non_applicable": [
+  "HumanEval: every cell (domain outside v2 fault matrix)",
+  "F2 x restricted context (not in design)",
+  "Any cell x L2 restricted (restriction defined for L1 only)",
+  "F3-F5, S3, paraphrase placebo (not implemented)",
+  "Runtime non-applicability (no eligible/valid unit) is recorded per branch, never substituted"
+ ],
+ "hashes": {
+  "sources": "sha256:a3ccad10df37b062a76e3f7d2191bce029161c14c2297dcfd5250f795edea82b",
+  "injection": "sha256:f22d55785dd86b1e1350b12f82f1d7ba8621648543dd80916ee7865473a0d970"
+ }
+}

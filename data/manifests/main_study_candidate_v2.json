@@ -1,0 +1,109 @@
+{
+ "kind": "main_study_candidate",
+ "manifest_version": "0.1",
+ "status": "CANDIDATE - requires P6 review; not the research freeze; no main-task inference authorized",
+ "created": "2026-12-02",
+ "protocol": "p5-fault-protocol-v2 (docs/p5_fault_protocol_v2.md)",
+ "configs": {
+  "sources": "configs/experiments/main_candidate_sources.draft.yaml",
+  "injection": "configs/injection/main_candidate_v2.draft.yaml",
+  "task_subset": "data/manifests/main_candidate_v2_fault_subset.json#fault_core"
+ },
+ "primary_domains": [
+  "gsm8k (math)",
+  "hotpotqa (qa)"
+ ],
+ "excluded_domains": {
+  "humaneval": "kept in the benchmark (E0 baselines, candidate E5); outside the v2 fault matrix: no independent semantic validator for F1 or F2-L2; F2-L1 restricted to restated docstring examples (1/6 dev plans) - not forced"
+ },
+ "task_selection": {
+  "rule": "all 200 main-candidate GSM8K+HotpotQA ids (P2 outcome-independent sampling, seed 42)",
+  "model_outcomes_inspected": false,
+  "model_dependent_applicability": "decided per branch at plan time from source traces (operator + validator); never used to select tasks"
+ },
+ "primary_hypotheses": {
+  "H1": "F2 factual corruption at L2 (executor->verifier, S1+S2 pooled) lowers task success relative to the matched identity branch, beyond the placebo noise floor (placebo-adjusted net degradation > 0)",
+  "H2": "F2 factual corruption at L1 (planner->executor, full context, S1+S2 pooled) lowers task success relative to identity, beyond placebo"
+ },
+ "primary_estimands": {
+  "H1": "Delta_H1 = E[success(identity)-success(F2,L2)] - E[success(identity)-success(P0,L2)]",
+  "H2": "same at L1 full context"
+ },
+ "secondary_analyses": [
+  "F1 at L1 full context (robustness; expected null, reported with re-derivation evidence)",
+  "F1 at L2",
+  "Context 2x2 for F1 at L1: Delta_full, Delta_restricted, interaction (diagnostic; also on solvable sources)",
+  "Per-severity and per-domain effects",
+  "Propagation taxonomy v2 category proportions with annotation coverage (descriptive)",
+  "Verifier transitions (C->C, C->I, I->C, I->I), decision split, false acceptance/rejection under both denominators, clean vs faulted",
+  "Conditional recovery on identity-correct sources",
+  "Placebo four-measure profile per variant"
+ ],
+ "operator_eligibility": {
+  "F1": "L1 full + L1 restricted + L2; validity per protocol v2 \u00a72-\u00a73",
+  "F2": "L1 full + L2; QA entity swaps type-matched; years +/-1..10",
+  "P0": "variants a,b,c at L1 full and L2; a at L1 restricted",
+  "identity": "L1 full, L1 restricted, L2"
+ },
+ "planned_non_applicable_combinations": [
+  "HumanEval: every cell (domain outside v2 fault matrix)",
+  "F2 x restricted context (not in design)",
+  "Any cell x L2 restricted (restriction defined for L1 only)",
+  "F3-F5, S3, paraphrase placebo (not implemented)",
+  "Runtime non-applicability (no eligible/valid unit) is recorded per branch, never substituted"
+ ],
+ "context_conditions": {
+  "full": "primary; executor sees full task",
+  "restricted": "diagnostic; executor sees question view only (L1 F1 + identity + P0a)"
+ },
+ "repetitions": {
+  "source_reps": 3,
+  "branches_per_source_cell": 1,
+  "seeds": "source run seeds from derive_seed(20261202, ...); branch downstream seeds = source run seed (matched)"
+ },
+ "paired_replay_strategy": "each branch replays its source trace verbatim up to the edge, delivers the identity / placebo / fault message, and re-runs downstream agents with the source run seed; pairing is within source and location/context",
+ "placebo_controls": "P0a/b/c per source at L1 full and L2; P0a at L1 restricted; placebo-adjusted primary estimands",
+ "model_configuration": {
+  "model_config": "configs/models/qwen2.5-7b-vllm-node1-e0.yaml",
+  "prompt_set": "v1 (qualified)",
+  "output_policy": "server_json_schema",
+  "sampling": "T 0.7, top_p 0.8, top_k 20, repetition_penalty 1.05, max_tokens 768",
+  "concurrency": 8,
+  "limits": "3 calls, 600 s per run"
+ },
+ "statistical_methodology": {
+  "unit": "paired branch within source; clustering by task",
+  "primary_test": "task-clustered bootstrap (B=10000) CI and test for the placebo-adjusted net degradation; sensitivity: mixed-effects logistic model with task random intercept",
+  "alpha": 0.05,
+  "multiplicity": "Holm over the 2 primary hypotheses; secondary analyses reported with CIs, unadjusted, labelled exploratory",
+  "sizing": "docs/p5_main_study_sizing.md (200 tasks x R=3: power >= .82 for Delta = .10 under pilot ICC)"
+ },
+ "exclusion_rules": [
+  "source runs that do not reach the edge -> branch not applicable (recorded)",
+  "infrastructure failures (model/sandbox) -> rerun via resume; never scored as task failures",
+  "branches with an unscored outcome excluded from paired analysis, counted and reported",
+  "no exclusion based on any branch outcome"
+ ],
+ "resource_budget": {
+  "source_runs": 600,
+  "branches_nominal": 12000,
+  "branches_expected": 10083,
+  "model_calls_expected": 17767,
+  "input_tokens_M": 17.7,
+  "output_tokens_M": 1.3,
+  "gpu_wall_min": "69 (pilot rate) - 121 (E0 rate)",
+  "storage_GB": 0.24
+ },
+ "stop_conditions": [
+  "traffic monitor start-up not confirmed or unexplained requests in a session -> stop, reconcile, report",
+  "invalid structured output > 5% of calls in a session -> stop (D-028 rule)",
+  "any audit failure (lineage, label leakage, reference canary, source immutability) -> stop",
+  "budget overrun > 25% of expected calls -> stop and re-estimate",
+  "no interim efficacy analysis; no stopping for effect size"
+ ],
+ "requires_before_execution": [
+  "P6 review and research freeze (manifest becomes non-draft, new hash)",
+  "separate authorization and gpu-node-1 reservation",
+  "broader novelty search (D-042)"
+ ]
+}

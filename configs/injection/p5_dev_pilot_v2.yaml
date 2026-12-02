@@ -1,0 +1,20 @@
+# P5 development-only injection pilot, protocol v2 (docs/p5_fault_protocol_v2.md, frozen at P5-B01).
+# Sources: frozen E0 namespace (pinned hash), B3 runs, prompt_dev GSM8K + HotpotQA tasks, reps 0-2.
+# Model / prompts / sampling / output policy / workflow / concurrency inherited unchanged from E0.
+# Grid: protocol v2 §6 default cells (20 per source). Traffic monitor is mandatory.
+name: p5_dev_pilot_v2
+protocol_version: p5-fault-protocol-v2
+source:
+  config: configs/experiments/e0_pilot.yaml
+  config_hash: sha256:99487b39ef440eabb4749547578f08b6bd81d2d5cc95725b19afadbbfe96f692
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1, 2]
+domains: [math, qa]
+tasks:
+  subset_manifest: data/manifests/pilot_prompt_dev_split.json
+  subset: prompt_dev
+max_candidates: 25
+base_seed: 20261128
+output_root: results/raw
+calls_per_s_estimate: 2.45
+traffic_interval_s: 15

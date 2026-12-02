@@ -21,6 +21,7 @@ from multiagentfailbench.evaluators.registry import evaluate
 from multiagentfailbench.evaluators.sandbox import SandboxUnavailable, run_program
 from multiagentfailbench.injection.operators import (
     Mutation,
+    entity_type,
     mentions,
     num_value,
     numbers,
@@ -282,3 +283,77 @@ def _validate_placebo(mut: Mutation, original: PlanContent | CandidateContent) -
             "content_changed": changed,
         },
     )
+
+
+# --------------------------------------------------------------------------- protocol v2
+def validate_v2(
+    task: Task,
+    store: ReferenceStore,
+    mut: Mutation,
+    original: PlanContent | CandidateContent,
+    executor_view: str | None = None,
+) -> Verdict:
+    """v1 validity plus the v2 rules (docs/p5_fault_protocol_v2.md §2–§3).
+
+    `executor_view` is the restricted TASK text when the branch runs in restricted context;
+    a unit counts as lost only if it is also absent from that view.
+    """
+    ok, why, ev = validate(task, store, mut, original)
+    if not ok or mut.operator == "P0":
+        return ok, why, ev
+    if task.domain == "qa":
+        for ch in mut.changes:
+            if ch.kind == "entity" and ch.mutated not in (None, "yes", "no"):
+                a, b = entity_type(task, ch.original), entity_type(task, ch.mutated)
+                ev = {**ev, "types": [a, b]}
+                if a is None or b is None:
+                    return False, "entity_type_unknown", ev
+                if a != b:
+                    return False, "entity_type_mismatch", ev
+    if executor_view is not None and mut.operator == "F1" and mut.location == "L1":
+        if task.domain == "math":
+            view_vals = {v for _, v in numbers(executor_view)}
+            lost = [x for x in ev.get("lost", []) if Fraction(x) not in view_vals]
+            need = 1 if mut.severity == "S1" else 2
+            ok = len(lost) >= need
+        else:
+            lost = [g for g in ev.get("gold_lost", []) if not _in_text(g, executor_view)]
+            ans_lost = bool(ref_answer(store, task)) and ref_answer(store, task) in lost
+            ok = bool(lost) if mut.severity == "S1" else (len(lost) >= 2 or ans_lost)
+        ev = {**ev, "lost_from_executor_view": [str(x) for x in lost]}
+        return ok, ("ok" if ok else "unit_visible_in_restricted_task_view"), ev
+    return ok, why, ev
+
+
+def ref_answer(store: ReferenceStore, task: Task) -> str | None:
+    return store.get(task.reference_id).answer
+
+
+def _in_text(unit: str, text: str) -> bool:
+    nu = normalize_answer(unit)
+    return bool(nu) and (nu in normalize_answer(text) or mentions(text, unit))
+
+
+def restricted_solvable(
+    task: Task, store: ReferenceStore, plan: PlanContent, view: str
+) -> tuple[bool, dict]:
+    """Protocol v2 §2: is (plan + question view) information-sufficient for the clean task?"""
+    ref = store.get(task.reference_id)
+    text = "\n".join([*plan.subtasks, *plan.assumptions, *plan.facts, view])
+    if task.domain == "math":
+        chain = annotation_chain(str(ref.extra.get("rationale", "")))
+        grounded = {v for _, v in numbers(task.input)}
+        required = sorted(chain["operands"] & grounded)
+        have = {v for _, v in numbers(text)}
+        missing = [str(v) for v in required if v not in have]
+        return (bool(required) and not missing), {
+            "required": [str(v) for v in required],
+            "missing": missing,
+        }
+    ans = ref.answer or ""
+    if normalize_answer(ans) in ("yes", "no"):
+        titles = sorted({t for t, _ in (ref.supporting_facts or ())})
+        missing = [t for t in titles if not mentions(text, t)]
+        return (bool(titles) and not missing), {"rule": "yes_no_titles", "missing": missing}
+    ok = _in_text(ans, text)
+    return ok, {"rule": "answer_in_plan_or_view", "answer_present": ok}

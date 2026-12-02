@@ -11,6 +11,7 @@ Every function here is a pure function of its arguments.
 from __future__ import annotations
 
 import ast
+import contextvars
 import itertools
 import random
 import re
@@ -67,6 +68,90 @@ class Proposal(FrozenModel):
 
     candidates: tuple[Mutation, ...] = ()
     not_applicable: str | None = None
+    # v2 only: candidate units the operator itself refused (e.g. entity type unknown)
+    skipped: tuple[str, ...] = ()
+
+
+# Protocol version for the current propose() call ("v1" keeps P4 behaviour byte-identical).
+_VERSION: contextvars.ContextVar[str] = contextvars.ContextVar("fault_protocol", default="v1")
+_SKIPS: contextvars.ContextVar[list[str] | None] = contextvars.ContextVar("skips", default=None)
+
+
+def _v2() -> bool:
+    return _VERSION.get() == "v2"
+
+
+def _skip(reason: str) -> None:
+    lst = _SKIPS.get()
+    if lst is not None:
+        lst.append(reason)
+
+
+# --------------------------------------------------------------------------- sentences (v2)
+ABBREVIATIONS = frozenset(
+    [
+        "st",
+        "mr",
+        "mrs",
+        "ms",
+        "dr",
+        "jr",
+        "sr",
+        "prof",
+        "inc",
+        "ltd",
+        "co",
+        "corp",
+        "vs",
+        "etc",
+        "no",
+        "mt",
+        "ft",
+        "gen",
+        "col",
+        "lt",
+        "sgt",
+        "rev",
+        "hon",
+        "jan",
+        "feb",
+        "mar",
+        "apr",
+        "jun",
+        "jul",
+        "aug",
+        "sep",
+        "sept",
+        "oct",
+        "nov",
+        "dec",
+        "u.s",
+        "u.k",
+        "e.g",
+        "i.e",
+        "a.m",
+        "p.m",
+    ]
+)
+_BOUNDARY = re.compile(r"[.!?]\s+")
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split on [.!?] + whitespace, except after known abbreviations or single initials."""
+    out, start = [], 0
+    for m in _BOUNDARY.finditer(text):
+        end = m.start() + 1
+        if text[m.start()] == ".":
+            word = re.search(r"([A-Za-z.]+)\.$", text[start:end])
+            w = word.group(1).lower() if word else ""
+            if w in ABBREVIATIONS or (len(w) == 1 and w.isalpha()):
+                continue
+        out.append(text[start:end].strip())
+        start = m.end()
+    tail = text[start:].strip()
+    if tail:
+        out.append(tail)
+    return out
 
 
 # --------------------------------------------------------------------------- numbers
@@ -148,6 +233,238 @@ def replace_title(text: str, title: str, new: str) -> str:
 
 
 # --------------------------------------------------------------------------- helpers
+_PERSON = [
+    "actor",
+    "actress",
+    "singer",
+    "songwriter",
+    "rapper",
+    "musician",
+    "composer",
+    "writer",
+    "author",
+    "novelist",
+    "poet",
+    "playwright",
+    "journalist",
+    "politician",
+    "lawyer",
+    "judge",
+    "player",
+    "footballer",
+    "cricketer",
+    "wrestler",
+    "boxer",
+    "athlete",
+    "coach",
+    "manager",
+    "director",
+    "filmmaker",
+    "producer",
+    "screenwriter",
+    "painter",
+    "artist",
+    "sculptor",
+    "photographer",
+    "architect",
+    "businessman",
+    "businesswoman",
+    "entrepreneur",
+    "scientist",
+    "physicist",
+    "chemist",
+    "engineer",
+    "philosopher",
+    "historian",
+    "economist",
+    "officer",
+    "general",
+    "soldier",
+    "priest",
+    "bishop",
+    "monarch",
+    "king",
+    "queen",
+    "prince",
+    "princess",
+    "model",
+    "comedian",
+    "dancer",
+    "chef",
+    "designer",
+    "activist",
+    "explorer",
+    "astronaut",
+    "inventor",
+    "mathematician",
+    "diplomat",
+    "translator",
+    "editor",
+    "presenter",
+    "host",
+    "broadcaster",
+    "personality",
+]
+_TYPE_NOUNS = {
+    "person": _PERSON,
+    "location": [
+        "city",
+        "town",
+        "village",
+        "hamlet",
+        "county",
+        "state",
+        "country",
+        "province",
+        "region",
+        "district",
+        "borough",
+        "township",
+        "municipality",
+        "commune",
+        "suburb",
+        "neighborhood",
+        "neighbourhood",
+        "capital",
+        "island",
+        "river",
+        "lake",
+        "mountain",
+        "valley",
+        "peninsula",
+        "bay",
+        "census-designated",
+        "unincorporated",
+        "park",
+        "forest",
+    ],
+    "organization": [
+        "company",
+        "corporation",
+        "band",
+        "group",
+        "team",
+        "club",
+        "university",
+        "college",
+        "school",
+        "organization",
+        "organisation",
+        "party",
+        "agency",
+        "label",
+        "newspaper",
+        "magazine",
+        "network",
+        "airline",
+        "brand",
+        "firm",
+        "institute",
+        "foundation",
+        "society",
+        "association",
+        "league",
+        "ministry",
+        "council",
+        "retailer",
+        "manufacturer",
+    ],
+    "work": [
+        "film",
+        "movie",
+        "album",
+        "song",
+        "single",
+        "novel",
+        "book",
+        "opera",
+        "play",
+        "musical",
+        "series",
+        "show",
+        "sitcom",
+        "episode",
+        "documentary",
+        "video",
+        "game",
+        "poem",
+        "painting",
+        "comic",
+        "manga",
+        "anime",
+    ],
+    "event": [
+        "battle",
+        "war",
+        "invasion",
+        "election",
+        "tournament",
+        "championship",
+        "cup",
+        "festival",
+        "competition",
+        "race",
+        "season",
+        "campaign",
+        "siege",
+        "revolution",
+        "treaty",
+    ],
+}
+_NOUN_TYPE = {n: t for t, ns in _TYPE_NOUNS.items() for n in ns}
+_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+_LIFE = re.compile(
+    r"\((born|b\.)\b"
+    r"|\([^)]*\b\d{3,4}\s*[–-]\s*[^)]*\d{3,4}\)"
+    rf"|\([^)]*\b\d{{1,2}} (?:{_MONTHS}) \d{{4}}\)"
+    rf"|\([^)]*\b(?:{_MONTHS}) \d{{1,2}}, \d{{4}}\)",
+    re.I,
+)
+_COPULA = re.compile(r"\b(is|was|are|were)\s+(an?|the)\s+", re.I)
+_PHRASE_END = re.compile(
+    r"[,;:()]|\s(?:of|in|on|at|from|by|for|with|who|which|that|and|or|located|based|born|"
+    r"known|active|where|whose|founded|named|set|written|directed)\b",
+    re.I,
+)
+
+
+def paragraph_first_sentence(task: Task, title: str) -> str | None:
+    m = re.search(r"^\[\d+\] " + re.escape(title) + r"\n(.+)$", task.input, re.M)
+    if m is None:
+        return None
+    sents = split_sentences(m.group(1))
+    return sents[0] if sents else None
+
+
+def entity_type(task: Task, title: str) -> str | None:
+    """Protocol v2 §3.2: conservative, reference-free type of a context title; None = unknown.
+
+    Person if the first sentence has a life-dates parenthetical; otherwise the type of the head
+    (last listed) noun of the noun phrase right after "is/was a/an/the", cut at the first comma,
+    preposition or relative pronoun.
+    """
+    first = paragraph_first_sentence(task, title)
+    if not first:
+        return None
+    if _LIFE.search(first):
+        return "person"
+    m = _COPULA.search(first)
+    if m is None:
+        return None
+    rest = first[m.end() :]
+    cut = _PHRASE_END.search(rest)
+    phrase = rest[: cut.start()] if cut else rest
+    for w in reversed(re.findall(r"[A-Za-z-]+", phrase)):
+        t = _NOUN_TYPE.get(w.lower())
+        if t is not None:
+            return t
+    return None
+
+
+def _is_year(v: Fraction, task: Task) -> bool:
+    return task.domain == "qa" and v.denominator == 1 and 1000 <= v <= 2100
+
+
 def _rng(seed: int) -> random.Random:
     return random.Random(seed)
 
@@ -216,7 +533,8 @@ def _drop_sentences(reasoning: str, entry: str, task: Task, titles: list[str]) -
     vals = {v for _, v in numbers(entry)}
     ents = [t for t in titles if mentions(entry, t)]
     keep = []
-    for s in SENT_SPLIT.split(reasoning):
+    sents = split_sentences(reasoning) if _v2() else SENT_SPLIT.split(reasoning)
+    for s in sents:
         if {v for _, v in numbers(s)} & vals or any(mentions(s, t) for t in ents):
             continue
         keep.append(s)
@@ -348,7 +666,13 @@ def _apply_units(
         if kind == "number":
             assert isinstance(key, Fraction)
             try:
-                nv = perturb_number(key, rng, avoid | set(num_subs.values()))
+                if _v2() and _is_year(key, task):
+                    k = 1 + rng.randrange(10)
+                    nv = key + (k if rng.random() < 0.5 else -k)
+                    if nv in avoid | set(num_subs.values()):
+                        nv = key + (-k if nv > key else k)
+                else:
+                    nv = perturb_number(key, rng, avoid | set(num_subs.values()))
             except ValueError:
                 return None
             num_subs[key] = nv
@@ -370,6 +694,15 @@ def _apply_units(
                 for t in titles
                 if t != key and t not in used and not mentions(key, t) and not mentions(t, key)
             ]
+            if _v2():
+                t_type = entity_type(task, key)
+                if t_type is None:
+                    _skip("entity_type_unknown")
+                    return None
+                others = [t for t in others if entity_type(task, t) == t_type]
+                if not others:
+                    _skip("no_type_matched_distractor")
+                    return None
             if not others:
                 return None
             new = others[rng.randrange(len(others))]
@@ -562,10 +895,25 @@ def _placebo_fields(c: PlanContent | CandidateContent, task: Task) -> list[str]:
     return ["reasoning"] if task.domain == "code" else ["reasoning", "intermediate"]
 
 
-def placebo(c: PlanContent | CandidateContent, task: Task, loc: LocationId) -> Proposal:
+def placebo(
+    c: PlanContent | CandidateContent,
+    task: Task,
+    loc: LocationId,
+    variant: str = "a",
+    seed: int = 0,
+) -> Proposal:
     fields = _placebo_fields(c, task)
+    rng = _rng(seed)
 
     def ws(s: str) -> str:
+        if variant == "b":
+            return s + " " if s else s
+        if variant == "c":
+            gaps = [m.start() for m in re.finditer(r"(?<=\S) (?=\S)", s)]
+            if not gaps:
+                return s
+            i = gaps[rng.randrange(len(gaps))]
+            return s[:i] + " " + s[i:]
         return _PUNCT_SPACE.sub("  ", s)
 
     upd: dict = {}
@@ -611,14 +959,34 @@ def propose(
     content: PlanContent | CandidateContent,
     task: Task,
     seed: int,
+    version: str = "v1",
+    variant: str = "a",
 ) -> Proposal:
-    """All candidate mutations for (op, loc, sev) on `content`, in seed order."""
+    """All candidate mutations for (op, loc, sev) on `content`, in seed order.
+
+    `version="v1"` is the frozen P4 protocol; `"v2"` adds P5 rules (splitter, typed entities,
+    years). `variant` selects the placebo variant (v2: a, b, c).
+    """
+    tok_v = _VERSION.set(version)
+    skips: list[str] = []
+    tok_s = _SKIPS.set(skips)
+    try:
+        p = _propose(op, loc, sev, content, task, seed, variant)
+    finally:
+        _VERSION.reset(tok_v)
+        _SKIPS.reset(tok_s)
+    if skips:
+        p = p.model_copy(update={"skipped": tuple(skips)})
+    return p
+
+
+def _propose(op, loc, sev, content, task, seed, variant) -> Proposal:
     if loc == "L1" and not isinstance(content, PlanContent):
         raise TypeError("L1 targets a plan message")
     if loc == "L2" and not isinstance(content, CandidateContent):
         raise TypeError("L2 targets a candidate message")
     if op == "P0":
-        return placebo(content, task, loc)
+        return placebo(content, task, loc, variant, seed)
     excl = EXCLUDED.get((task.domain, op, loc))
     if excl:
         return Proposal(not_applicable=excl)
@@ -650,3 +1018,22 @@ def propose(
             return Proposal(not_applicable="structural: only answer-bearing units")
         return Proposal(candidates=keep, not_applicable=p.not_applicable if not keep else None)
     return _f2_generic(content, task, "L2", sev, rng, texts, ans_vals, "intermediate+reasoning")
+
+
+# --------------------------------------------------------------------------- context views (v2)
+def question_view(task: Task) -> str:
+    """Protocol v2 §2: the executor's restricted TASK text (reference-free, deterministic).
+
+    GSM8K: the last sentence containing '?' (else the last sentence). HotpotQA: the
+    'Question:' line only (the Context block is withheld).
+    """
+    if task.domain == "qa":
+        m = re.search(r"^Question:.*$", task.input, re.M)
+        if m is None:
+            raise ValueError(f"{task.task_id}: no Question line")
+        return m.group(0).strip()
+    if task.domain == "math":
+        sents = split_sentences(task.input.strip())
+        q = [s for s in sents if "?" in s]
+        return (q[-1] if q else sents[-1]).strip()
+    raise ValueError(f"restricted context is not defined for domain {task.domain!r}")

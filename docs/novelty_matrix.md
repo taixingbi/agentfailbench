@@ -50,3 +50,12 @@ Verification tags are the same as in `literature_review.md`: [FT] full text, [PF
 | Recovery under hard token/call/latency limits | Self-Healing (single-agent, proxy cost) | **Open for MAS with measured resources** |
 | Equal-budget recovery comparisons | Self-Healing (attempt-matched only) | **Open** across resource dimensions and against matched-compute resampling |
 | Cross-model, cross-domain transfer | ErrPropBench (3 Qwen, QA only), AES (4 models, 1 task) | **Partly open** (math + code + QA with 2 model families) |
+
+## P5 addendum (2026-12-02): LLM-as-a-Verifier
+
+| Work | Task domain | Workflow | Failure types | Injection | Verification | Recovery | Resource constraint |
+|---|---|---|---|---|---|---|---|
+| LLM-as-a-Verifier [FT] (arXiv:2607.05391v2) | Terminal agents, SWE, robotics, medical agents | Single agent, best-of-N candidates | None (natural successes and failures) | **None** | Continuous score (score-token expectation), pairwise; **no rewriting** | **None**; selection among N only | Pairwise-comparison budget (PPT O(Nk)); adaptive compute only as future work |
+| **MultiAgentFailBench** | Math, supplied-context QA (v2 fault matrix) | Planner → executor → verifier chain | Controlled F1/F2 + placebo, natural errors kept separate | Typed messages at L1/L2, reference-validated | Binary rewriting verifier (E0); E5 candidate arms add detection-only, continuous and selective revision | Direction C: budget-constrained recovery (P6+) | Calls and tokens per run, matched baselines |
+
+The overlap is in verification **scoring**, which our candidate E5 would reuse. The paper does not cover fault injection, inter-agent propagation, rewriting-verifier degradation or recovery. Any novelty statement awaits the pre-P6 search.

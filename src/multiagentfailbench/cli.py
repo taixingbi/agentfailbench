@@ -143,11 +143,13 @@ def experiment_replay(
 
 def _load_injection(config: Path, backend: str | None):
     from multiagentfailbench.experiments.injection import load_injection
+    from multiagentfailbench.experiments.injection_v2 import is_v2_config, load_injection_v2
 
     if backend not in (None, "mock"):
         raise typer.BadParameter("--backend supports only 'mock'")
+    loader = load_injection_v2 if is_v2_config(config) else load_injection
     try:
-        return load_injection(config, backend)  # type: ignore[arg-type]
+        return loader(config, backend)  # type: ignore[arg-type]
     except (ConfigError, ExperimentError, ValueError) as e:
         typer.echo(f"INJECTION CONFIG ERROR: {e}", err=True)
         raise typer.Exit(2) from None
@@ -162,12 +164,15 @@ def experiment_inject(
     ] = False,
     limit: Annotated[int | None, typer.Option(help="Execute at most N pending branches")] = None,
 ) -> None:
-    """P4 fault-injection branches over frozen source traces (docs/p4_fault_protocol.md)."""
+    """Fault-injection branches over frozen source traces (protocol v1 or v2, from the config)."""
     from multiagentfailbench.experiments.injection import run_injection
+    from multiagentfailbench.experiments.injection_v2 import is_v2_config, run_injection_v2
 
+    v2 = is_v2_config(config)
     inj, src, model = _load_injection(config, backend)
+    run = run_injection_v2 if v2 else run_injection
     try:
-        summary = asyncio.run(run_injection(inj, src, model, limit=limit, dry=dry_run))
+        summary = asyncio.run(run(inj, src, model, limit=limit, dry=dry_run))
     except ExperimentError as e:
         typer.echo(f"INJECTION ERROR: {e}", err=True)
         raise typer.Exit(1) from None
@@ -182,9 +187,10 @@ def experiment_inject_audit(
     """Lineage, immutability, determinism and label-isolation audit of an injection namespace."""
     from multiagentfailbench.canonical import canonical_json
     from multiagentfailbench.experiments.injection import audit_injection
+    from multiagentfailbench.experiments.injection_v2 import audit_injection_v2, is_v2_config
 
     inj, src, _ = _load_injection(config, backend)
-    report = audit_injection(inj, src)
+    report = (audit_injection_v2 if is_v2_config(config) else audit_injection)(inj, src)
     (inj.namespace_dir / "audit_report.json").write_text(canonical_json(report), encoding="utf-8")
     _echo(report)
     if not report["ok"]:

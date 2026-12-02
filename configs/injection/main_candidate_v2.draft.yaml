@@ -1,0 +1,20 @@
+# P5-B05 CANDIDATE main-study injection config (protocol v2). REQUIRES P6 REVIEW; NOT FROZEN.
+# Sources: configs/experiments/main_candidate_sources.draft.yaml (draft: true, so real backends are
+# refused for sources and, through the source check, for these branches too).
+# Grid: protocol v2 §6 default cells (20 per source). Repetitions 0-2. Domains GSM8K + HotpotQA.
+name: main_candidate_v2
+protocol_version: p5-fault-protocol-v2
+source:
+  config: configs/experiments/main_candidate_sources.draft.yaml
+  config_hash: sha256:a3ccad10df37b062a76e3f7d2191bce029161c14c2297dcfd5250f795edea82b
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1, 2]
+domains: [math, qa]
+tasks:
+  subset_manifest: data/manifests/main_candidate_v2_fault_subset.json
+  subset: fault_core
+max_candidates: 25
+base_seed: 20261202
+output_root: results/raw
+calls_per_s_estimate: 2.45
+traffic_interval_s: 15

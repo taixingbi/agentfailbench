@@ -1,0 +1,2 @@
+{"executed": 603, "session": "20261202T011502Z", "traffic": {"clean": true, "counter_delta": 956, "counter_end": 212983, "counter_start": 212027, "max_running": 8.0, "max_waiting": 0.0, "own_calls": 956, "sample_errors": 0, "samples": 16, "unexplained_requests": 0}}
+{"executed": 0, "session": "20261202T011856Z", "traffic": {"clean": true, "counter_delta": 0, "counter_end": 212983, "counter_start": 212983, "max_running": 0.0, "max_waiting": 0.0, "own_calls": 0, "sample_errors": 0, "samples": 2, "unexplained_requests": 0}}

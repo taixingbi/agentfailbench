@@ -451,3 +451,35 @@ Authorized 2026-12-01 ("MultiAgent-Fail — G3 Acceptance and P4 Authorization")
 
 ### Next
 P5 needs its own authorization. Proposed blocks are in the P4 completion summary to the user. Nothing from P5 has been started.
+
+## P5 COMPLETE: protocol v2, context 2×2, dev pilot v2, main-study candidate — Gate G5 PASS
+
+Authorized 2026-12-02 ("MultiAgent-Fail — G4 Acceptance and P5 Authorization"), with a mid-phase status-check instruction after B03 was interrupted.
+- Real-model work ran on gpu-node-1 only, after the user confirmed the reservation. gpu-node-2 was not used. No serving, sampling or prompt changes.
+- Report: `docs/p5_g5_report.md`. Results: `docs/p5_pilot_results.md`, `docs/p5_context_analysis.md`, `docs/p5_main_study_sizing.md`. Design: `docs/p5_fault_protocol_v2.md`, `docs/p5_verifier_extension_design.md`. Tables: `results/tables/p5/`, `results/tables/p5_mock/`.
+- Local tag `p5-g5-pass`, **not pushed**.
+
+| Block | ETA | Actual (UTC) | Status |
+|---|---:|---|---|
+| P5-B01 protocol v2 | 10–20 min | 00:49:00–00:50:01 (1 m 01 s) | PASS |
+| P5-B02 implementation + mock | 10–25 min | 00:52:04–00:59:20 (7 m 16 s) | PASS |
+| P5-B03 dev pilot v2 | 5–15 min | 00:59:25–01:19:00; active ≈ 6.6 min (dry run/preflight 55 s; interrupted session; R01–R04: 16 s, 18 s, 3 m 44 s, 5 s). Excluded: the reservation wait and the post-interrupt pause | PASS |
+| P5-B04 analysis + sizing | 10–20 min | 01:19:13–01:22:59 (3 m 46 s) | PASS |
+| P5-B05 candidate manifest | 10–20 min | 01:22:59–01:23:54 (55 s; config drafting overlapped B03-R03) | PASS |
+| P5-B06 literature + G5 | 10–20 min | 01:23:54–01:25:18 (paper inspection and literature drafts overlapped B03-R03) | PASS |
+
+**Overlapping intervals:**
+- The paper fetch (subagent, 00:50–00:52) overlapped B01/B02.
+- B06 paper inspection, the literature, novelty and E5 drafts, and the B04/B05 scripts and configs overlapped B03-R03 (01:15–01:19). This was CPU work only.
+
+**Key results (dev, diagnostic; D-043):**
+- **Placebo:** correctness change .099. It is the noise floor.
+- **F2 at L2:** S2 net +.30 [.07, .57].
+- **F1:** Δ_full ≈ 0 because of re-derivation. Restricted interaction +.32 [.09, .55].
+- **Taxonomy coverage:** .947.
+- **Resources:** 958 calls; 952,958 / 70,018 tokens; 3 m 44 s of GPU wall clock for 603 branches.
+- **Main-study candidate:** 200 tasks × 3 reps, ≈ 17.8 K calls (D-044, requires P6 review).
+- **D-033 updated after reading the paper** (D-042).
+
+### Next
+P6 needs its own authorization. Nothing from P6 has been started. No main experiment has been run, and the protocol is not frozen.

@@ -244,3 +244,39 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
   4. selective, resource-constrained recovery that avoids modifying correct answers.
 
   Direction C remains the primary direction.
+
+### D-041 · 2026-12-02 · Fault protocol v2 frozen (context 2×2, typed QA distractors, taxonomy v2, placebo variants) — ACCEPTED (P5-B01)
+- `docs/p5_fault_protocol_v2.md` (`p5-fault-protocol-v2`) was frozen before any v2 branch ran. v1 and all P4 results are preserved, and the v1 code path stays byte-compatible.
+- **Restricted context** is a diagnostic intervention on the executor's TASK section only: the GSM8K question sentence, or the HotpotQA question line. The planner and verifier keep the full task, and **prompts are unchanged**. The full context remains the primary setting.
+- v2 fault domains are GSM8K and HotpotQA. HumanEval stays in the benchmark but is outside the v2 fault matrix.
+- The pilot uses E0 source repetitions 0–2 of the 12 GSM8K and HotpotQA dev tasks: 36 sources, at most 720 branches and 1,152 calls.
+
+### D-042 · 2026-12-02 · D-033 updated: LLM-as-a-Verifier read and tagged — ACCEPTED (P5-B06)
+- **Retrieval:** arXiv:2607.05391v2 was retrieved under the P5 authorization. I inspected the PDF directly: pp. 1–6 (abstract, §1–§3, Eq. 3.1–3.2, PPT), pp. 11–16 (§5.2–§9) and pp. 24–26 (Appendix A, B.1). §4's in-text numbers came via the retrieval agent's HTML reading, so they are [PFT]; Fig. 4 was read directly. Pp. 7–10 and 17–23 were not inspected directly.
+- **Content [FT]:**
+  - A training-free **continuous** verifier: the expectation over score-token probabilities, from a pairwise prompt, with Bradley–Terry preferences.
+  - Budgeted best-of-N selection (PPT, O(Nk)).
+  - Scaling over granularity, repetitions and criteria; a progress proxy (VOC); dense single-turn RL rewards.
+  - Appendix A lists logit access, non-exhaustive axes, **adaptive uncertainty-guided compute (future work)** and **multi-turn RL (future work)**.
+  - The paper has **no** answer-rewriting verifier, multi-agent propagation, fault injection or recovery policy.
+- **Relevance:** a scoring primitive for detection-only, continuous and selective-revision verifier arms. The candidate E5 is in `docs/p5_verifier_extension_design.md`. Nothing is implemented, and the E0 verifier is unchanged.
+- **Novelty:** no novelty claim is made from the paper's future-work list. A broader search is required before P6.
+
+### D-043 · 2026-12-02 · P5 pilot v2 findings recorded as development diagnostics — ACCEPTED (P5-B06)
+- **Data:** 605 branches and 958 calls on 12 dev tasks × 3 reps; P4 and P5 are not pooled.
+- **Placebo:** whitespace placebos change correctness in .099 [.036, .175] of branches (net ≈ 0), while seed-matched identity replay reproduces E0 in 36/36. The **placebo, not identity replay, is the noise floor**; main-study estimands are placebo-adjusted.
+- **F2:** F2 at L2 degrades success (S2 net +.30 [.07, .57]; S1 +.15 [.00, .33]). F2 at L1 full is smaller (+.07, +.11; CIs include 0).
+- **F1:** no detectable effect under full context (Δ_full ≈ 0). The executor re-derives the deleted unit (correct recovery 33/48). Under restricted context, Δ_restricted = +.32 [.06, .63] and the interaction is +.32 [.09, .55]; 43/44 matched mutations.
+- **F1's role:** a secondary robustness estimand (full context) and a diagnostic secondary (2×2). **Not a primary hypothesis.** This reconsideration is required by the authorization when F1 is behaviourally weak.
+- **Taxonomy v2 coverage:** .947 (13/245 indeterminate). "Recovery attempted, still wrong" separates 6 of 27 F2-L2-S2 outcomes that v1 would have called unrelated.
+- **Verifier:** clean-branch verifier-induced degradation is still present (3/24 per identity cell), consistent with D-036.
+- **Interrupted session:** 01:12:21 UTC, interrupted by the user. Resumed missing branches only, with the same hash. Counter reconciliation is 965 = 958 recorded + 7 in-flight. That session's monitoring gap is documented.
+
+### D-044 · 2026-12-02 · Candidate main-study manifest (requires P6 review) — ACCEPTED as CANDIDATE (P5-B05)
+- **Files:** `data/manifests/main_study_candidate_v2.json`, `data/manifests/main_candidate_v2_fault_subset.json` (all 200 GSM8K and HotpotQA main-candidate IDs, outcome-independent), `configs/experiments/main_candidate_sources.draft.yaml` (draft) and `configs/injection/main_candidate_v2.draft.yaml`.
+- **Design:**
+  - Primary: H1 (F2 at L2) and H2 (F2 at L1, full context), placebo-adjusted, Holm over 2.
+  - 200 tasks × 3 source reps; ≈ 10.1K branches; ≈ 17.8K calls.
+  - Power ≥ .82 at Δ = .10 under the pilot ICC. A Δ of .05 is not detectable with the available tasks.
+- **Validation:** offline, 16/16 checks; real backends refused.
+- **Not done:** no main-task inference and no freeze. P6 must review and re-hash it as non-draft.

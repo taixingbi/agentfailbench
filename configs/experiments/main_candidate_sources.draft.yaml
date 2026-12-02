@@ -1,0 +1,42 @@
+# P5-B05 CANDIDATE (requires P6 review; NOT the research freeze). `draft: true`: real backends are
+# refused (D-029); only --dry-run and --backend mock may use it.
+#
+# Clean source runs for the candidate main fault study (protocol v2): B3 chain on the 200
+# main-candidate GSM8K + HotpotQA tasks (subset fault_core), R = 3 repetitions = 600 source runs,
+# at most 1,800 model calls. Injection branches are planned later from these traces with
+# configs/injection/main_candidate_v2.draft.yaml. Model / prompts / sampling / output policy /
+# limits / concurrency are the E0-qualified values, unchanged.
+name: main_candidate_sources
+description: "CANDIDATE main-study clean sources (B3, 200 GSM8K+HotpotQA main-candidate tasks x 3 reps); P6 review required."
+draft: true
+tasks:
+  tasks_path: data/main/tasks.jsonl
+  references_path: data/main/references.jsonl
+  subset_manifest: data/manifests/main_candidate_v2_fault_subset.json
+  subset: fault_core
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml
+prompt_set: v1
+output_policy: server_json_schema
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 3
+seed: 20261202
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261202
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+estimate:
+  # Measured P5 v2 pilot per-call means (results/tables/p5/p5_analysis.json: 952,958 / 70,018
+  # tokens over 958 calls). seconds_per_call is the E0-measured value (B3 source calls resemble
+  # E0, not the shorter pilot branch calls). Estimates only.
+  input_tokens_per_call: 995
+  output_tokens_per_call: 73
+  seconds_per_call: 2.75

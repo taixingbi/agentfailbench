@@ -189,4 +189,17 @@ No URL in this document was invented. Every repository URL was checked with the 
 
 | Reference | Status | Why it may matter | Action |
 |---|---|---|---|
-| "LLM-as-a-Verifier", arXiv:2607.05391v2 | **Not read; not verified** (pointer supplied by the user on 2026-12-01; no [FT]/[PFT]/[ABS]/[SR] tag can be given yet) | Possibly relevant to later adaptive verification and continuous (non-binary) verifier scoring | Read and tag it during the pre-P6 literature re-run. It must not change the E0 protocol (D-033). |
+| "LLM-as-a-Verifier", arXiv:2607.05391v2 | **Read 2026-12-02 (P5-B06): [FT]** for PDF pp. 1–6, 11–16 and 24–26 (§1–3, §5.2–9, App. A, B.1); [PFT] for §4 in-text numbers (Fig. 4 read directly). See `docs/p5_verifier_extension_design.md` §1 | Training-free continuous verifier (an expectation over score-token probabilities) with budgeted pairwise best-of-N selection (PPT). Scaling over granularity, repetitions and criteria. Progress proxy; dense single-turn RL reward. **No** answer rewriting, multi-agent propagation, fault injection or recovery | Basis for the candidate E5 (detection-only / continuous / selective-revision arms). "Adaptive compute allocation guided by the verifier's own uncertainty" is listed as **future work** (App. A). That does **not** by itself establish our novelty; a broader search is due before P6 (D-033, D-042). |
+
+## 6. P5 literature update (2026-12-02)
+
+**LLM-as-a-Verifier (Kwok et al., arXiv:2607.05391v2) [FT; §4 details PFT]**
+- **Contribution:** continuous verification scores computed as the expectation of score-token probabilities (Eq. 3.1). Pairwise Bradley–Terry preferences (Eq. 3.2). A budgeted Probabilistic Pivot Tournament for best-of-N selection, O(N²) → O(Nk). Verification scaling over granularity G, repetitions K and criteria C.
+- **Results:** state-of-the-art selection on Terminal-Bench V2 (86.5%), SWE-Bench Verified (78.2%), RoboRewardBench (87.4%) and MedAgentBench (73.3%). Progress proxy (VOC). Dense rewards improve DSRL-SAC (≈1.8×) and GRPO (≈1.1×) sample efficiency.
+- **Stated limitations (App. A):** requires logits; the scaling axes are not exhaustive; adaptive, uncertainty-guided compute is future work; RL is single-turn only.
+- **Overlap with this project:**
+  - (i) It is a **selector and scorer**, not a rewriting verifier. Our E0/P4 degradation channel (answer-emitting `revise`) is absent there by design.
+  - (ii) It does not study multi-agent pipelines, injected faults or propagation.
+  - (iii) Budget appears as selection cost and future-work adaptive allocation, not as recovery under a call budget.
+- **Implication:** it supplies a scoring primitive for E5 (candidate, `docs/p5_verifier_extension_design.md`). It does not cover our fault-injection and recovery questions.
+- **Novelty caution:** adjacent work on adaptive or selective verification may exist outside this paper. The broader search listed in §5 is still required before P6.
