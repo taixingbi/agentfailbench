@@ -110,13 +110,70 @@ class SessionSummary:
     remaining: int
 
 
+APPROVAL_DIR = Path("approvals/execution")
+
+
+def approval_path(name: str, config_hash: str, root: Path = APPROVAL_DIR) -> Path:
+    return root / f"{name}_{config_hash.split(':')[-1][:12]}.json"
+
+
+def execution_approval_status(
+    name: str, config_hash: str, root: Path = APPROVAL_DIR
+) -> tuple[bool, str]:
+    """(approved, reason). A valid record names this exact config and its full hash."""
+    p = approval_path(name, config_hash, root)
+    if not p.is_file():
+        return False, f"no approval record at {p}"
+    try:
+        rec = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        return False, f"unreadable approval record {p}: {e}"
+    missing = [
+        k
+        for k in ("config_name", "config_hash", "approved_by", "approved_at", "authorization")
+        if not rec.get(k)
+    ]
+    if missing:
+        return False, f"approval record {p} lacks {missing}"
+    if rec["config_name"] != name or rec["config_hash"] != config_hash:
+        return False, f"approval record {p} is for {rec['config_name']} {rec['config_hash']}"
+    return True, f"approved by {rec['approved_by']} at {rec['approved_at']}"
+
+
+def require_execution_approval(
+    *, name: str, config_hash: str, required: bool, backend: str, root: Path = APPROVAL_DIR
+) -> None:
+    """Frozen configs (D-049) need an explicit, hash-bound approval record for real backends.
+
+    This gate is separate from `draft` (D-029): a frozen, non-draft config is still refused until
+    an approval record for its exact hash exists. Mock and dry runs are never gated.
+    """
+    if not required or backend == "mock":
+        return
+    ok, reason = execution_approval_status(name, config_hash, root)
+    if not ok:
+        raise ExperimentError(
+            f"{name}: frozen config requires a separate execution approval (D-049); {reason}. "
+            "Freezing a config does not authorize real-model execution."
+        )
+
+
 def ensure_execution_authorized(exp: ResolvedExperiment) -> None:
-    """A draft config may only run on the mock backend (D-029). Dry runs never reach here."""
+    """A draft config may only run on the mock backend (D-029). Dry runs never reach here.
+
+    A config with `requires_execution_approval` additionally needs an approval record (D-049).
+    """
     if exp.config.draft and exp.model.backend != "mock":
         raise ExperimentError(
             f"{exp.config.name}: draft config is not authorized for real-model execution; "
             "use --dry-run or --backend mock"
         )
+    require_execution_approval(
+        name=exp.config.name,
+        config_hash=exp.config_hash,
+        required=exp.config.requires_execution_approval,
+        backend=exp.model.backend,
+    )
 
 
 async def run_experiment(

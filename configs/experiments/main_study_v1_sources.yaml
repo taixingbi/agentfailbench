@@ -1,0 +1,39 @@
+# P6-B05 FROZEN confirmatory main-study clean sources (D-049; docs/p6_preregistration.md).
+# Non-draft, but `requires_execution_approval: true`: real backends are refused until a separate,
+# hash-bound approval record exists in approvals/execution/ (created only under an explicit P7
+# authorization). Freezing does NOT authorize execution. Never edit this file: changes need a new
+# versioned config. The P5 draft (main_candidate_sources.draft.yaml) is preserved unchanged.
+#
+# B3 chain on the 200 frozen GSM8K + HotpotQA tasks x R = 3 = 600 source runs, <= 1,800 calls.
+# Model / prompts / sampling / output policy / limits / concurrency: E0-qualified values, unchanged.
+name: main_study_v1_sources
+description: "FROZEN P6 confirmatory clean sources (B3, 200 GSM8K+HotpotQA tasks x 3 reps); execution needs a separate approval record."
+requires_execution_approval: true
+tasks:
+  tasks_path: data/main/tasks.jsonl
+  references_path: data/main/references.jsonl
+  subset_manifest: data/manifests/main_study_v1_task_subset.json
+  subset: fault_core
+model: configs/models/qwen2.5-7b-vllm-node1-e0.yaml
+prompt_set: v1
+output_policy: server_json_schema
+conditions:
+  - {id: b3_planner_executor_verifier, agents: [planner, executor, verifier]}
+repetitions: 3
+seed: 20261202
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repetition_penalty: 1.05
+  max_tokens: 768
+  seed: 20261202
+limits:
+  max_agent_calls: 3
+  max_duration_s: 600
+max_concurrency: 8
+sandbox_concurrency: 4
+estimate:
+  input_tokens_per_call: 995
+  output_tokens_per_call: 73
+  seconds_per_call: 2.75

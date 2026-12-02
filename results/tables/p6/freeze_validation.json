@@ -1,0 +1,76 @@
+{
+ "checks": {
+  "100_gsm8k_100_hotpotqa": true,
+  "all_package_checksums_verify": true,
+  "analysis_deterministic": true,
+  "checksum_file_reproduces": true,
+  "dev_application_reproduces_stored_output": true,
+  "dry_run_600_runs_not_authorized": true,
+  "frozen_configs_non_draft": true,
+  "frozen_configs_require_approval": true,
+  "grid_is_protocol_v2_default": true,
+  "historical_hash_e0_pilot": true,
+  "historical_hash_p4_dev_pilot": true,
+  "historical_hash_p5_dev_pilot_v2": true,
+  "historical_namespaces_match_frozen_digests": true,
+  "injection_hash_matches_manifest": true,
+  "injection_pins_frozen_source": true,
+  "manifest_and_digests_rebuild_byte_identical": true,
+  "manifest_task_ids_match": true,
+  "no_execution_approval_records": true,
+  "no_frozen_namespace_created": true,
+  "no_main_study_namespace": true,
+  "no_main_task_id_in_any_result_trace_or_status": true,
+  "no_new_namespace_since_freeze": true,
+  "no_overlap_with_pilot": true,
+  "operators_validators_unchanged_since_p5": true,
+  "p2_sampling_outcome_independent": true,
+  "p5_candidate_and_historical_files_preserved": true,
+  "preregistration_sections_present": true,
+  "protocol_v2_unchanged_since_p5": true,
+  "real_injection_refused": true,
+  "real_sources_refused": true,
+  "resources_consistent": true,
+  "source_hash_matches_manifest": true,
+  "tasks_equal_p5_candidate_ids": true,
+  "tasks_subset_of_p2_main_candidate": true,
+  "two_primary_hypotheses_fully_specified": true
+ },
+ "hashes": {
+  "injection": "sha256:6f6e9164d76126bfa1b315750c905f4d849da00b8857de47718a279fffe15987",
+  "injection_mock": "sha256:c87d4382d3c0542c671bc0e2fb8039143326ba3329b97100614a51a0a1daca2e",
+  "sources": "sha256:810042c8494d03e6945802817706d8efb812d81cfcce360e7c14059d85db96ce"
+ },
+ "historical_hashes": {
+  "configs/experiments/e0_pilot.yaml": [
+   "99487b39ef44"
+  ],
+  "configs/injection/p4_dev_pilot.yaml": [
+   "bb5390a49a69",
+   "70ae8cfec04e"
+  ],
+  "configs/injection/p5_dev_pilot_v2.yaml": [
+   "72c4cc3a84ba",
+   "917127dbebd9"
+  ]
+ },
+ "main_namespaces": [],
+ "ok": true,
+ "package_files": 37,
+ "resources": {
+  "branch_calls_expected": 15967,
+  "branches_expected": 10083,
+  "branches_nominal": 12000,
+  "calls_expected_total": 17767,
+  "calls_hard_ceiling": 21000,
+  "gpu_wall_min": [
+   74.6,
+   120.9
+  ],
+  "input_tokens_M_expected": 17.73,
+  "output_tokens_M_expected": 1.34,
+  "source_calls_max": 1800,
+  "source_runs": 600,
+  "storage_GB": 0.24
+ }
+}

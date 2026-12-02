@@ -1,0 +1,59 @@
+{
+ "frozen_at": "P6-B05 (2026-12-02)",
+ "kind": "historical_namespace_digests",
+ "namespaces": {
+  "e0_pilot/99487b39ef44": {
+   "digest": "sha256:a0334a4da5668afc8f2dec8b29c866c89761c5fa3ff280e2170c7b0181333b62",
+   "files": 912
+  },
+  "e0_pilot/e6bd5e9047fa": {
+   "digest": "sha256:1a5f43cd64f5111d56bff7b3863811c689718db25e77052b1860398ccaf1c094",
+   "files": 911
+  },
+  "p3_prompt_dev_v1d1/0ebe17d2b8d8": {
+   "digest": "sha256:1c95eefda5147a3d4faa08685ada951a6feaf3cb4a52c476bb61f1671ab88b15",
+   "files": 78
+  },
+  "p3_prompt_dev_v1d1/ca43eb36748c": {
+   "digest": "sha256:ff833be6fb22ea33cce805f2501639f4d34869032046336abc546fee34b31fe0",
+   "files": 80
+  },
+  "p3_prompt_dev_v1d2/2493fda3c758": {
+   "digest": "sha256:3e00ff4119e6c85bb5e24587192b47905c48ad8f2ba86bc77f794df24dfaf800",
+   "files": 80
+  },
+  "p3_prompt_dev_v1d2_sjs/8a3ea0f24ceb": {
+   "digest": "sha256:27e35a0cca0a07dbca985c37fbe4df8ca72888e406e92f5dc80c53ff78874133",
+   "files": 80
+  },
+  "p3_smoke_real/8fc1c1bb0262": {
+   "digest": "sha256:571dbb5c4f7faa1282cf425dabd052fce2b758ecdad825850fc9f44d7f642fee",
+   "files": 32
+  },
+  "p4_dev_pilot/70ae8cfec04e": {
+   "digest": "sha256:37cdcd7b3bbe2f9c7972249ef3f92b003d029f3d9b0c34b7a45f31fc7fae5479",
+   "files": 148
+  },
+  "p4_dev_pilot/bb5390a49a69": {
+   "digest": "sha256:8492a4dc582ae1c85210a50bdb46284a1ce304f8b1897149fbfa3b7d36560b54",
+   "files": 148
+  },
+  "p5_dev_pilot_v2/72c4cc3a84ba": {
+   "digest": "sha256:b969c2d5b398297f0944b09c670f38f21be3d3a18bc658ece6eb64b0cec19792",
+   "files": 612
+  },
+  "p5_dev_pilot_v2/917127dbebd9": {
+   "digest": "sha256:6b925dd65dd306e3bf323ba29e866494dfc856d1ccbf98dc02524984e2cc2e38",
+   "files": 610
+  },
+  "smoke/4a8be566086c": {
+   "digest": "sha256:dad71763e0207ebffd0f8c5e6e88e3bbd7fe49d9c643f42337b697aa0a4bd93b",
+   "files": 23
+  },
+  "smoke_p3/70c6016d6e1f": {
+   "digest": "sha256:77a49ae7af2f0e45678b7c11498cc2ad987fed1bae3ee45e30313b0a909a9a1b",
+   "files": 45
+  }
+ },
+ "rule": "sha256 over sorted '<sha256>  <relative path>' lines of every file in the namespace except audit_report.json (rewritten by audits; its content is compared separately)"
+}

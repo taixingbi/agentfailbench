@@ -483,3 +483,45 @@ Authorized 2026-12-02 ("MultiAgent-Fail — G4 Acceptance and P5 Authorization")
 
 ### Next
 P6 needs its own authorization. Nothing from P6 has been started. No main experiment has been run, and the protocol is not frozen.
+
+## P6 COMPLETE: protocol preparation and research freeze `main-study-v1` — Gate G6 PASS
+
+Authorized 2026-12-02 ("MultiAgent-Fail — P5 Review and P6 Research Freeze Authorization").
+
+**Scope:** protocol preparation and freeze only.
+- No model inference, GPU use or serving changes.
+- No main-candidate source runs or fault experiments; those move to P7.
+
+**Outputs:**
+- Report: `docs/p6_g6_report.md`. Preregistration (local, v1.0, not externally deposited): `docs/p6_preregistration.md`.
+- Literature and novelty: `docs/p6_literature_update.md`, `docs/p6_novelty_review.md`. Power: `docs/p6_power_analysis.md`.
+- Frozen package: `data/manifests/main_study_v1.json` + `.sha256` (37 files). Tables: `results/tables/p6/`.
+- Local tag `p6-g6-pass`, **not pushed**.
+
+| Block | ETA | Actual (UTC) | Status |
+|---|---:|---|---|
+| P6-B01 G5 verification | 3–5 min | 01:34:43–01:37:06 (2 m 23 s) | PASS |
+| P6-B02 literature and novelty | 20–40 min | 01:37:06–01:42:26 (5 m 20 s; 6 parallel retrieval agents) | PASS |
+| P6-B03 hypotheses, estimands, statistics | 15–25 min | 01:42:26–01:46:40 (4 m 14 s; preregistration text written inside B05) | PASS |
+| P6-B04 power and resources | 10–20 min | 01:46:40–01:47:40 (1 m; power doc written inside B05) | PASS |
+| P6-B05 freeze package | 10–20 min | 01:47:40–01:52:09 (4 m 29 s) | PASS |
+| P6-B06 audit, G6, commit | 5–10 min | 01:52:09 to the commit (see `block_tracking.jsonl`) | PASS |
+
+Total active time was about 21 min, against a preliminary ETA of 63–120 min. Literature reading was parallelised, and the documents are tagged by reading depth.
+
+**Key results:**
+- **Primaries** (Holm over 2):
+  - H1: F2 at L2 (executor→verifier).
+  - H2: F2 at L1, full context (planner→executor).
+  - Estimand: task mean of (placebo-arm − fault success). Clean-vs-fault and clean-vs-placebo are reported separately (D-047).
+  - **Open interpretation:** the authorization wording "executor-to-verifier" for both primaries. A v1.1 is needed before execution if two L2 hypotheses were intended.
+- **Key secondary:** the F1 context interaction, with restriction-induced and injection-induced degradation reported separately.
+- **MDE** (80%, Holm worst case): ≈ .07–.12. Δ = .05 is not reliably detectable (D-048).
+- **Budget:** 600 source runs + ≈ 10,083 branches = ≈ 17,767 calls (ceiling 21,000); 17.7 M / 1.3 M tokens; 75–121 GPU minutes.
+- **Execution gate** (D-049): frozen configs are non-draft but refused for real backends until a hash-bound approval record exists. None exists.
+- **Regression:** 309 tests passed, 0 skipped; Docker 14/14; lint clean; freeze validation 35/35.
+- **Historical results:** byte-identical (3,759 raw files).
+- **Environment:** `make test` needs `uv run python -m pytest` until the venv is rebuilt (D-045).
+
+### Next
+P7 (main-study execution) needs its own authorization and a gpu-node-1 reservation. Nothing from P7 has been started.

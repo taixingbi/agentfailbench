@@ -1,0 +1,772 @@
+{
+ "analysis_version": "p6-analysis-v1",
+ "inputs": {
+  "plan": "configs/analysis/main_study_v1_analysis_plan.json",
+  "plan_sha256": "sha256:96a1b0e3d2a86ecaff39a57f8e3df1391be401385ef95ffbbfff4bc0025467ec",
+  "records": "results/tables/p5/p5_analysis.json",
+  "records_sha256": "sha256:c8114c56903848b70143ee18a29610ae869f9e916cea5377a6c73d251b014853",
+  "source_config_hash": "sha256:72c4cc3a84baa7ac766092a38f73d7bd84b940dd3417e826b69b88b014230f9d"
+ },
+ "label": "DEV pilot v2 (12 prompt_dev tasks) - development diagnostic, NOT confirmatory",
+ "labels": {
+  "primary": "confirmatory only when run on the frozen main-study namespace",
+  "secondary": "unadjusted; key secondary tested at its own alpha; others descriptive"
+ },
+ "plan_id": "main-study-v1-analysis-plan",
+ "primary": {
+  "H1": {
+   "clean_vs_fault": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.305556,
+      "pairs": 36,
+      "tasks": 6
+     },
+     "qa": {
+      "estimate": 0.15,
+      "pairs": 23,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     0.05303,
+     0.439394
+    ],
+    "estimate": 0.234848,
+    "missingness": {
+     "fault_branches": 59
+    },
+    "p_two_sided": 0.045748,
+    "pairs": 59,
+    "task_sd": 0.335034,
+    "tasks": 11
+   },
+   "clean_vs_placebo": {
+    "by_domain": {
+     "math": {
+      "estimate": -0.018519,
+      "pairs": 18,
+      "tasks": 6
+     },
+     "qa": {
+      "estimate": -0.018519,
+      "pairs": 18,
+      "tasks": 6
+     }
+    },
+    "ci95": [
+     -0.055556,
+     0.027778
+    ],
+    "estimate": -0.018519,
+    "missingness": {
+     "sources": 36
+    },
+    "p_two_sided": 0.689766,
+    "pairs": 36,
+    "task_sd": 0.079749,
+    "tasks": 12
+   },
+   "holm_adjusted_p": 0.03614,
+   "primary_fault_vs_placebo": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.324074,
+      "pairs": 36,
+      "tasks": 6
+     },
+     "qa": {
+      "estimate": 0.161111,
+      "pairs": 23,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     0.088384,
+     0.431818
+    ],
+    "estimate": 0.25,
+    "missingness": {
+     "fault_branches": 59
+    },
+    "p_two_sided": 0.01807,
+    "pairs": 59,
+    "task_sd": 0.304037,
+    "tasks": 11
+   },
+   "propagation": {
+    "annotation_coverage": 0.9492,
+    "branches": 59,
+    "categories": {
+     "correct_recovery": 7,
+     "indeterminate": 3,
+     "no_observable_propagation": 5,
+     "recovery_attempted_incorrect": 8,
+     "reproduced": 34,
+     "transformed": 1,
+     "unrelated_downstream_error": 1
+    },
+    "indeterminate": 3,
+    "note": "absence of observed propagation is not evidence that propagation did not occur"
+   },
+   "sensitivity": {
+    "clean_qualified_sources": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.493056,
+       "pairs": 22,
+       "tasks": 4
+      },
+      "qa": {
+       "estimate": 0.236111,
+       "pairs": 18,
+       "tasks": 4
+      }
+     },
+     "ci95": [
+      0.159722,
+      0.576389
+     ],
+     "estimate": 0.364583,
+     "p_two_sided": 0.022749,
+     "pairs": 40,
+     "task_sd": 0.323069,
+     "tasks": 8
+    },
+    "placebo_variant_a_only": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.361111,
+       "pairs": 36,
+       "tasks": 6
+      },
+      "qa": {
+       "estimate": 0.15,
+       "pairs": 23,
+       "tasks": 5
+      }
+     },
+     "ci95": [
+      0.106061,
+      0.454545
+     ],
+     "estimate": 0.265152,
+     "p_two_sided": 0.013999,
+     "pairs": 59,
+     "task_sd": 0.309161,
+     "tasks": 11
+    },
+    "severity_S1": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.185185,
+       "pairs": 18,
+       "tasks": 6
+      },
+      "qa": {
+       "estimate": 0.166667,
+       "pairs": 14,
+       "tasks": 5
+      }
+     },
+     "ci95": [
+      0.025253,
+      0.338384
+     ],
+     "estimate": 0.176768,
+     "p_two_sided": 0.088846,
+     "pairs": 32,
+     "task_sd": 0.286333,
+     "tasks": 11
+    },
+    "severity_S2": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.462963,
+       "pairs": 18,
+       "tasks": 6
+      },
+      "qa": {
+       "estimate": 0.055556,
+       "pairs": 9,
+       "tasks": 4
+      }
+     },
+     "ci95": [
+      0.077778,
+      0.555556
+     ],
+     "estimate": 0.3,
+     "p_two_sided": 0.063847,
+     "pairs": 27,
+     "task_sd": 0.405889,
+     "tasks": 10
+    },
+    "unscored_fault_as_success": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.324074,
+       "pairs": 36,
+       "tasks": 6
+      },
+      "qa": {
+       "estimate": 0.161111,
+       "pairs": 23,
+       "tasks": 5
+      }
+     },
+     "ci95": [
+      0.088384,
+      0.431818
+     ],
+     "estimate": 0.25,
+     "p_two_sided": 0.016499,
+     "pairs": 59,
+     "task_sd": 0.304037,
+     "tasks": 11
+    }
+   },
+   "supported": true,
+   "verifier": {
+    "F2": {
+     "decisions": {
+      "accept": 9,
+      "revise": 50
+     },
+     "n": 59,
+     "transitions": {
+      "C->C": 17,
+      "C->I": 7,
+      "I->C": 9,
+      "I->I": 26
+     },
+     "verifier_induced_degradation_rate": 0.2917
+    },
+    "P0": {
+     "decisions": {
+      "accept": 57,
+      "revise": 51
+     },
+     "n": 108,
+     "transitions": {
+      "C->C": 63,
+      "C->I": 9,
+      "I->C": 5,
+      "I->I": 31
+     },
+     "verifier_induced_degradation_rate": 0.125
+    },
+    "identity": {
+     "decisions": {
+      "accept": 17,
+      "revise": 19
+     },
+     "n": 36,
+     "transitions": {
+      "C->C": 21,
+      "C->I": 3,
+      "I->C": 1,
+      "I->I": 11
+     },
+     "verifier_induced_degradation_rate": 0.125
+    }
+   }
+  },
+  "H2": {
+   "clean_vs_fault": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.041667,
+      "pairs": 24,
+      "tasks": 4
+     },
+     "qa": {
+      "estimate": 0.1,
+      "pairs": 21,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     -0.092593,
+     0.240741
+    ],
+    "estimate": 0.074074,
+    "missingness": {
+     "fault_branches": 45
+    },
+    "p_two_sided": 0.563072,
+    "pairs": 45,
+    "task_sd": 0.264983,
+    "tasks": 9
+   },
+   "clean_vs_placebo": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.018519,
+      "pairs": 18,
+      "tasks": 6
+     },
+     "qa": {
+      "estimate": 0.0,
+      "pairs": 18,
+      "tasks": 6
+     }
+    },
+    "ci95": [
+     -0.055556,
+     0.083333
+    ],
+    "estimate": 0.009259,
+    "missingness": {
+     "sources": 36
+    },
+    "p_two_sided": 1.0,
+    "pairs": 36,
+    "task_sd": 0.129389,
+    "tasks": 12
+   },
+   "holm_adjusted_p": 0.566844,
+   "primary_fault_vs_placebo": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.013889,
+      "pairs": 24,
+      "tasks": 4
+     },
+     "qa": {
+      "estimate": 0.1,
+      "pairs": 21,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     -0.104938,
+     0.228395
+    ],
+    "estimate": 0.061728,
+    "missingness": {
+     "fault_branches": 45
+    },
+    "p_two_sided": 0.566844,
+    "pairs": 45,
+    "task_sd": 0.268519,
+    "tasks": 9
+   },
+   "propagation": {
+    "annotation_coverage": 0.9556,
+    "branches": 45,
+    "categories": {
+     "correct_recovery": 19,
+     "indeterminate": 2,
+     "no_observable_propagation": 2,
+     "recovery_attempted_incorrect": 3,
+     "reproduced": 18,
+     "transformed": 1
+    },
+    "indeterminate": 2,
+    "note": "absence of observed propagation is not evidence that propagation did not occur"
+   },
+   "sensitivity": {
+    "clean_qualified_sources": {
+     "by_domain": {
+      "math": {
+       "estimate": -0.055556,
+       "pairs": 16,
+       "tasks": 3
+      },
+      "qa": {
+       "estimate": 0.180556,
+       "pairs": 17,
+       "tasks": 4
+      }
+     },
+     "ci95": [
+      -0.119048,
+      0.261905
+     ],
+     "estimate": 0.079365,
+     "p_two_sided": 0.564322,
+     "pairs": 33,
+     "task_sd": 0.279361,
+     "tasks": 7
+    },
+    "placebo_variant_a_only": {
+     "by_domain": {
+      "math": {
+       "estimate": -0.041667,
+       "pairs": 24,
+       "tasks": 4
+      },
+      "qa": {
+       "estimate": 0.1,
+       "pairs": 21,
+       "tasks": 5
+      }
+     },
+     "ci95": [
+      -0.148148,
+      0.222222
+     ],
+     "estimate": 0.037037,
+     "p_two_sided": 0.874456,
+     "pairs": 45,
+     "task_sd": 0.297883,
+     "tasks": 9
+    },
+    "severity_S1": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.055556,
+       "pairs": 12,
+       "tasks": 4
+      },
+      "qa": {
+       "estimate": 0.066667,
+       "pairs": 15,
+       "tasks": 5
+      }
+     },
+     "ci95": [
+      -0.08642,
+      0.197531
+     ],
+     "estimate": 0.061728,
+     "p_two_sided": 0.59202,
+     "pairs": 27,
+     "task_sd": 0.236429,
+     "tasks": 9
+    },
+    "severity_S2": {
+     "by_domain": {
+      "math": {
+       "estimate": -0.027778,
+       "pairs": 12,
+       "tasks": 4
+      },
+      "qa": {
+       "estimate": 0.277778,
+       "pairs": 6,
+       "tasks": 2
+      }
+     },
+     "ci95": [
+      -0.185185,
+      0.333333
+     ],
+     "estimate": 0.074074,
+     "p_two_sided": 0.747713,
+     "pairs": 18,
+     "task_sd": 0.362887,
+     "tasks": 6
+    },
+    "unscored_fault_as_success": {
+     "by_domain": {
+      "math": {
+       "estimate": 0.013889,
+       "pairs": 24,
+       "tasks": 4
+      },
+      "qa": {
+       "estimate": 0.1,
+       "pairs": 21,
+       "tasks": 5
+      }
+     },
+     "ci95": [
+      -0.104938,
+      0.228395
+     ],
+     "estimate": 0.061728,
+     "p_two_sided": 0.561472,
+     "pairs": 45,
+     "task_sd": 0.268519,
+     "tasks": 9
+    }
+   },
+   "supported": false,
+   "verifier": {
+    "F2": {
+     "decisions": {
+      "accept": 20,
+      "revise": 25
+     },
+     "n": 45,
+     "transitions": {
+      "C->C": 27,
+      "C->I": 3,
+      "I->C": 2,
+      "I->I": 13
+     },
+     "verifier_induced_degradation_rate": 0.1
+    },
+    "P0": {
+     "decisions": {
+      "accept": 56,
+      "revise": 52
+     },
+     "n": 108,
+     "transitions": {
+      "C->C": 62,
+      "C->I": 11,
+      "I->C": 3,
+      "I->I": 32
+     },
+     "verifier_induced_degradation_rate": 0.1507
+    },
+    "identity": {
+     "decisions": {
+      "accept": 17,
+      "revise": 19
+     },
+     "n": 36,
+     "transitions": {
+      "C->C": 21,
+      "C->I": 3,
+      "I->C": 1,
+      "I->I": 11
+     },
+     "verifier_induced_degradation_rate": 0.125
+    }
+   }
+  }
+ },
+ "records": 605,
+ "secondary": {
+  "S1_F1_context_interaction": {
+   "injection_induced_degradation_full": {
+    "by_domain": {
+     "math": {
+      "estimate": -0.111111,
+      "pairs": 27,
+      "tasks": 6
+     },
+     "qa": {
+      "estimate": 0.133333,
+      "pairs": 21,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     -0.212121,
+     0.257576
+    ],
+    "estimate": 0.0,
+    "missingness": {
+     "fault_branches": 48
+    },
+    "p_two_sided": 1.0,
+    "pairs": 48,
+    "task_sd": 0.414997,
+    "tasks": 11
+   },
+   "injection_induced_degradation_restricted": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.4,
+      "pairs": 23,
+      "tasks": 5
+     },
+     "qa": {
+      "estimate": 0.246667,
+      "pairs": 21,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     0.046667,
+     0.623333
+    ],
+    "estimate": 0.323333,
+    "missingness": {
+     "fault_branches": 44
+    },
+    "p_two_sided": 0.092895,
+    "pairs": 44,
+    "task_sd": 0.500383,
+    "tasks": 10
+   },
+   "interaction_vs_identity": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.533333,
+      "pairs": 23,
+      "tasks": 5
+     },
+     "qa": {
+      "estimate": 0.113333,
+      "pairs": 21,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     0.1,
+     0.55
+    ],
+    "estimate": 0.323333,
+    "missingness": {
+     "full_branches": 48,
+     "not_applicable_in_both_contexts": 4
+    },
+    "p_two_sided": 0.028999,
+    "pairs": 44,
+    "task_sd": 0.381372,
+    "tasks": 10
+   },
+   "interaction_vs_identity_solvable_only": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.533333,
+      "pairs": 23,
+      "tasks": 5
+     },
+     "qa": {
+      "estimate": 0.083333,
+      "pairs": 17,
+      "tasks": 4
+     }
+    },
+    "ci95": [
+     0.074074,
+     0.574074
+    ],
+    "estimate": 0.333333,
+    "p_two_sided": 0.046898,
+    "pairs": 40,
+    "task_sd": 0.408248,
+    "tasks": 9
+   },
+   "interaction_vs_placebo": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.466667,
+      "pairs": 23,
+      "tasks": 5
+     },
+     "qa": {
+      "estimate": -0.086667,
+      "pairs": 21,
+      "tasks": 5
+     }
+    },
+    "ci95": [
+     -0.153333,
+     0.483333
+    ],
+    "estimate": 0.19,
+    "missingness": {
+     "full_branches": 48,
+     "not_applicable_in_both_contexts": 4
+    },
+    "p_two_sided": 0.322834,
+    "pairs": 44,
+    "task_sd": 0.543662,
+    "tasks": 10
+   },
+   "restriction_induced_degradation_clean": {
+    "by_domain": {
+     "math": {
+      "estimate": 0.0,
+      "pairs": 18,
+      "tasks": 6
+     },
+     "qa": {
+      "estimate": 0.111111,
+      "pairs": 18,
+      "tasks": 6
+     }
+    },
+    "ci95": [
+     0.0,
+     0.138889
+    ],
+    "estimate": 0.055556,
+    "missingness": {
+     "sources": 36
+    },
+    "p_two_sided": 0.501425,
+    "pairs": 36,
+    "task_sd": 0.12975,
+    "tasks": 12
+   }
+  },
+  "S2_F1_L1_full_vs_placebo": {
+   "by_domain": {
+    "math": {
+     "estimate": -0.111111,
+     "pairs": 27,
+     "tasks": 6
+    },
+    "qa": {
+     "estimate": 0.066667,
+     "pairs": 21,
+     "tasks": 5
+    }
+   },
+   "ci95": [
+    -0.166667,
+    0.136364
+   ],
+   "estimate": -0.030303,
+   "missingness": {
+    "fault_branches": 48
+   },
+   "p_two_sided": 0.811309,
+   "pairs": 48,
+   "propagation": {
+    "annotation_coverage": 1.0,
+    "branches": 48,
+    "categories": {
+     "correct_recovery": 33,
+     "no_observable_propagation": 2,
+     "recovery_attempted_incorrect": 11,
+     "reproduced": 2
+    },
+    "indeterminate": 0,
+    "note": "absence of observed propagation is not evidence that propagation did not occur"
+   },
+   "task_sd": 0.270589,
+   "tasks": 11
+  },
+  "S3_F1_L2_vs_placebo": {
+   "by_domain": {
+    "math": {
+     "estimate": -0.038889,
+     "pairs": 26,
+     "tasks": 6
+    },
+    "qa": {
+     "estimate": 0.040741,
+     "pairs": 23,
+     "tasks": 6
+    }
+   },
+   "ci95": [
+    -0.05463,
+    0.055556
+   ],
+   "estimate": 0.000926,
+   "missingness": {
+    "fault_branches": 49
+   },
+   "p_two_sided": 1.0,
+   "pairs": 49,
+   "propagation": {
+    "annotation_coverage": 0.8776,
+    "branches": 49,
+    "categories": {
+     "correct_recovery": 10,
+     "indeterminate": 6,
+     "no_observable_propagation": 21,
+     "recovery_attempted_incorrect": 2,
+     "reproduced": 6,
+     "unrelated_downstream_error": 2,
+     "verifier_induced_degradation": 2
+    },
+    "indeterminate": 6,
+    "note": "absence of observed propagation is not evidence that propagation did not occur"
+   },
+   "task_sd": 0.101665,
+   "tasks": 12
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# P6-B05 FROZEN confirmatory main-study injection config (protocol v2, unchanged; D-049).
+# Pins the frozen source config hash. `requires_execution_approval: true`: real backends need a
+# hash-bound approval record for BOTH this config and the source config (approvals/execution/).
+# Freezing does NOT authorize execution. Never edit; changes need a new versioned config.
+# Grid: protocol v2 §6 default cells (20 per source). Repetitions 0-2. Domains GSM8K + HotpotQA.
+name: main_study_v1
+protocol_version: p5-fault-protocol-v2
+requires_execution_approval: true
+source:
+  config: configs/experiments/main_study_v1_sources.yaml
+  config_hash: sha256:810042c8494d03e6945802817706d8efb812d81cfcce360e7c14059d85db96ce
+  condition: b3_planner_executor_verifier
+repetitions: [0, 1, 2]
+domains: [math, qa]
+tasks:
+  subset_manifest: data/manifests/main_study_v1_task_subset.json
+  subset: fault_core
+max_candidates: 25
+base_seed: 20261202
+output_root: results/raw
+calls_per_s_estimate: 2.45
+traffic_interval_s: 15

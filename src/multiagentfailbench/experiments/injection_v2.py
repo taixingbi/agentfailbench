@@ -59,6 +59,7 @@ from multiagentfailbench.experiments.runner import (
     finish_run,
     load_status,
     namespace_lock,
+    require_execution_approval,
     write_or_verify_json,
 )
 from multiagentfailbench.experiments.traffic import TrafficMonitor, mock_fetch, vllm_fetch
@@ -120,6 +121,9 @@ class InjectionConfigV2(FrozenModel):
     output_root: Path = Path("results/raw")
     calls_per_s_estimate: float = Field(default=2.45, gt=0)
     traffic_interval_s: float = Field(default=15.0, gt=0)
+    # P6 (D-049): frozen injection configs need a separate, hash-bound execution approval.
+    # Dropped from the hashed view at its default, so pre-P6 hashes are unchanged.
+    requires_execution_approval: bool = False
 
 
 class BranchV2(FrozenModel):
@@ -188,8 +192,11 @@ def load_injection_v2(path: Path, backend_override: Literal["mock"] | None = Non
     if not isinstance(src.workflows.get(cfg.source.condition), ChainWorkflow):
         raise ExperimentError(f"{cfg.source.condition!r} is not a chain condition of the source")
     model = load_model_config(MOCK_MODEL_CONFIG) if backend_override == "mock" else src.model
+    dumped = cfg.model_dump(mode="json")
+    if not dumped.get("requires_execution_approval"):
+        dumped.pop("requires_execution_approval", None)
     resolved = {
-        "injection": cfg.model_dump(mode="json"),
+        "injection": dumped,
         "source_resolved": src.resolved,
         "execution_model": model.model_dump(mode="json"),
         "backend_override": backend_override,
@@ -471,6 +478,18 @@ async def run_injection_v2(
 ) -> dict:
     if src.config.draft and model.backend != "mock":
         raise ExperimentError("source config is a draft; real backends are refused (D-029)")
+    require_execution_approval(
+        name=src.config.name,
+        config_hash=src.config_hash,
+        required=src.config.requires_execution_approval,
+        backend=model.backend,
+    )
+    require_execution_approval(
+        name=inj.config.name,
+        config_hash=inj.config_hash,
+        required=inj.config.requires_execution_approval,
+        backend=model.backend,
+    )
     ns = inj.namespace_dir
     with namespace_lock(ns):
         manifest = plan_injection_v2(inj, src)

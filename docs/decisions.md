@@ -280,3 +280,58 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
   - Power ≥ .82 at Δ = .10 under the pilot ICC. A Δ of .05 is not detectable with the available tasks.
 - **Validation:** offline, 16/16 checks; real backends refused.
 - **Not done:** no main-task inference and no freeze. P6 must review and re-hash it as non-draft.
+
+### D-045 · 2026-12-02 · G5 status re-verified at P6 start — ACCEPTED (P6-B01)
+- **Status:** G5 is formally passed:
+  - tag `p5-g5-pass` on `def7d46`; working tree clean;
+  - 301 tests passed, 0 skipped; Docker 14/14;
+  - audits ok for E0, P4 and P5 (real and mock);
+  - 3,759 raw files byte-identical before and after the audits;
+  - no main-task outputs.
+- **Environment note:** `make test` cannot spawn `pytest`, because the `.venv` shebangs point to the pre-rename path. `uv run python -m pytest` is used instead. The venv was not rebuilt.
+
+### D-046 · 2026-12-02 · P6 literature and novelty update — ACCEPTED (P6-B02)
+- **Scope:** 19 papers read through retrieval agents (tags in `docs/p6_literature_update.md`).
+- **Now established, used as method and not claimed:**
+  - paired message-level fault injection in planner→worker→verifier chains, with task-clustered bootstrap, sign-flip tests and Holm (arXiv:2610.15459);
+  - corrupted upstream messages overriding correct answers on HotpotQA (2609.36855);
+  - deterministic programmatic injection (AgentChaos, ASE '26);
+  - harmful self-correction and gated correction (DISC, SeVRA);
+  - single-agent budget-aware selective verification with harmful-flip accounting (SeVRA, AVA).
+- **Candidate gaps (G1–G4 in `docs/p6_novelty_review.md`):**
+  - a placebo reference arm for message faults;
+  - reference-validated, type-matched typed-field corruption;
+  - a within-chain location contrast with verifier degradation on clean and faulted branches;
+  - MAS budget-constrained recovery with measured costs (future E5/E6). Any recovery claim must beat a tuned initial-budget baseline (SeVRA).
+- **Venues:** MAST and MultiAgentBench venues are not stated on arXiv; confirm them before citing.
+
+### D-047 · 2026-12-02 · Frozen primary estimand: direct fault-vs-placebo contrast at task level — ACCEPTED (P6-B03)
+- **Primaries:**
+  - **H1:** F2 at L2.
+  - **H2:** F2 at L1 full.
+- **Estimand:** for each, the task mean of (placebo-arm success − fault success). The placebo arm is the mean over scored P0a/b/c at the same source and location.
+- **Inference:** two-sided sign-flip test on task means (100,000 draws); task bootstrap CI (B = 10,000); Holm over 2.
+- **Decision rule:** supported iff Holm p < .05 and the estimate is > 0.
+- **Separate reporting:** clean-vs-fault and clean-vs-placebo are reported separately and never subtracted.
+- **What it supersedes:** the P5 "placebo-adjusted" formulation, including its independent-arm variance model and its Holm over 3.
+- **F1:** key secondary S1 is the context interaction at its own α. Restriction-induced (C00 − C10) and injection-induced degradation are reported separately.
+- **Interpretation recorded:** the authorization wording "executor-to-verifier" for both primaries was read as D-044's H1/H2. A v1.1 is needed before execution if two L2 hypotheses were intended.
+
+### D-048 · 2026-12-02 · Power and resource review — ACCEPTED (P6-B04)
+- **Method:** task-level σ_T at R = 3 from the dev pilot, with uncertainty propagated through χ² bounds, bootstrap, ×1.25 inflation and 0–10% task loss.
+- **MDE (80%, α′ = .025):** H1 .069–.116; H2 .068–.122. Δ = .05 is not reliably detectable (power ≤ .52). The P5 ".82" is not used.
+- **Resources:**
+  - 600 source runs (≤ 1,800 calls) + ≈ 10,083 branches (≈ 15,967 calls) = ≈ 17,767 calls; ceiling 21,000.
+  - 17.7 M input / 1.3 M output tokens; 75–121 GPU minutes.
+- **Stop rule:** P5's "+25% of expected calls" rule is replaced by plan-time and run-time stop rules, because its 22,208 threshold lay above the ceiling.
+
+### D-049 · 2026-12-02 · Execution approval gate separate from `draft` — ACCEPTED (P6-B05)
+- **New flag:** `requires_execution_approval` on experiment and v2 injection configs. It is hash-neutral at its default, so all historical hashes are unchanged (verified).
+- **Gate:** real backends are refused unless `approvals/execution/<name>_<hash12>.json` names the exact config and its full hash, the approver, the time and the authorization. The check runs in `runner.ensure_execution_authorized` and in both injection engines, before any namespace is created. Mock runs and dry runs are not gated.
+- **Use:** frozen configs are non-draft and gated. Approval records are created only under an explicit P7 authorization. None exists at freeze time.
+
+### D-050 · 2026-12-02 · Research freeze `main-study-v1` (local preregistration) — ACCEPTED (P6-B05/B06)
+- **Package:** `docs/p6_preregistration.md` v1.0; `data/manifests/main_study_v1.json`; task subset; historical digests; `main_study_v1.sha256` (37 files); analysis plan; frozen configs (sources `sha256:810042c8…`, injection `sha256:6f6e9164…`).
+- **Preserved unchanged:** the P5 candidate and draft files.
+- **Not deposited externally:** no external preregistration claim may be made.
+- **Validation:** G6 PASS (`docs/p6_g6_report.md`), 35/35 freeze checks.

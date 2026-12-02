@@ -1,0 +1,40 @@
+{
+ "plan_id": "main-study-v1-analysis-plan",
+ "analysis_version": "p6-analysis-v1",
+ "status": "FROZEN at P6-B05 (2026-12-02); changes require a new versioned plan before any main-study outcome is observed",
+ "preregistration": "docs/p6_preregistration.md",
+ "implementation": "src/multiagentfailbench/experiments/confirmatory.py::run_plan",
+ "record_extractor": "scripts/p5_analysis.py (branches list; frozen by sha256 in the freeze package)",
+ "statistics": {
+  "unit": "task (pairs averaged within task first; equal task weights)",
+  "test": "two-sided Monte Carlo sign-flip permutation test on task means",
+  "ci": "95% percentile bootstrap over tasks",
+  "n_perm_primary": 100000,
+  "n_perm_secondary": 20000,
+  "bootstrap_b": 10000,
+  "seed": 20261202,
+  "familywise_alpha": 0.05,
+  "multiplicity": "Holm over the 2 primary hypotheses; a hypothesis is supported iff Holm-adjusted p < .05 AND estimate > 0",
+  "key_secondary_alpha": 0.05,
+  "key_secondary_note": "S1 is tested at its own alpha .05, outside the primary family; it cannot support a primary claim"
+ },
+ "primary_hypotheses": [
+  {
+   "id": "H1",
+   "label": "F2 factual corruption of the executor->verifier candidate (L2) vs matched placebo",
+   "contrast": {"kind": "F2", "loc": "L2", "ctx": "full", "severities": ["S1", "S2"], "placebo_variants": ["a", "b", "c"]},
+   "direction": "positive (placebo-arm success > fault success)"
+  },
+  {
+   "id": "H2",
+   "label": "F2 factual corruption of the planner->executor plan (L1, full context) vs matched placebo",
+   "contrast": {"kind": "F2", "loc": "L1", "ctx": "full", "severities": ["S1", "S2"], "placebo_variants": ["a", "b", "c"]},
+   "direction": "positive"
+  }
+ ],
+ "secondary": [
+  {"id": "S1_F1_context_interaction", "type": "f1_context_interaction", "severities": ["S1", "S2"], "role": "key secondary (diagnostic mechanism test)"},
+  {"id": "S2_F1_L1_full_vs_placebo", "type": "fault_vs_placebo", "kind": "F1", "loc": "L1", "ctx": "full", "severities": ["S1", "S2"], "placebo_variants": ["a", "b", "c"], "role": "descriptive robustness"},
+  {"id": "S3_F1_L2_vs_placebo", "type": "fault_vs_placebo", "kind": "F1", "loc": "L2", "ctx": "full", "severities": ["S1", "S2"], "placebo_variants": ["a", "b", "c"], "role": "descriptive"}
+ ]
+}

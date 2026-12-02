@@ -120,7 +120,12 @@ class EstimateConfig(FrozenModel):
 
 OutputPolicy = Literal["strict_json", "server_json_schema"]
 # Top-level fields added in P3; dropped from the hashed view at these defaults.
-_EXPERIMENT_HASH_DEFAULTS = {"prompt_set": "v0", "output_policy": "strict_json", "draft": False}
+_EXPERIMENT_HASH_DEFAULTS = {
+    "prompt_set": "v0",
+    "output_policy": "strict_json",
+    "draft": False,
+    "requires_execution_approval": False,
+}
 
 
 class ExperimentConfig(FrozenModel):
@@ -145,6 +150,16 @@ class ExperimentConfig(FrozenModel):
     output_policy: OutputPolicy = "strict_json"
     # A draft config may be validated, dry-run and run on the mock backend only (D-029).
     draft: bool = False
+    # P6 (D-049): a frozen confirmatory config is non-draft but still needs a separate execution
+    # approval record (experiments/runner.py::require_execution_approval) before any real backend
+    # may run it. Freezing never authorizes execution. Hash-neutral at its default.
+    requires_execution_approval: bool = False
+
+    @model_validator(mode="after")
+    def _approval_needs_non_draft(self) -> ExperimentConfig:
+        if self.draft and self.requires_execution_approval:
+            raise ValueError("requires_execution_approval applies to non-draft configs only")
+        return self
 
     @field_validator("prompt_set")
     @classmethod

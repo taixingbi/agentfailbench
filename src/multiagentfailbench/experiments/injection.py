@@ -48,6 +48,7 @@ from multiagentfailbench.experiments.runner import (
     finish_run,
     load_status,
     namespace_lock,
+    require_execution_approval,
     write_or_verify_json,
 )
 from multiagentfailbench.injection.operators import (
@@ -450,6 +451,12 @@ async def run_injection(
 ) -> dict:
     if src.config.draft and model.backend != "mock":
         raise ExperimentError("source config is a draft; real backends are refused (D-029)")
+    require_execution_approval(
+        name=src.config.name,
+        config_hash=src.config_hash,
+        required=src.config.requires_execution_approval,
+        backend=model.backend,
+    )
     ns = inj.namespace_dir
     with namespace_lock(ns):
         manifest = plan_injection(inj, src)
