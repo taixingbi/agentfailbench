@@ -39,3 +39,8 @@ results/processed/
 results/tables/p11/jobs_*.jsonl
 results/tables/p11/*records*.json
 results/tables/p11/*.out
+
+# P12 (D-070 precedent): agent-visible job inputs and per-attempt ledgers stay local; hashes in plan.json
+results/tables/p12/jobs_*.jsonl
+results/tables/p12/*ledger*.jsonl
+results/tables/p12/*.lock

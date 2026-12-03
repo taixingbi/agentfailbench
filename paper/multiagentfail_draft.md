@@ -28,6 +28,10 @@ In a cross-model replication with Mistral-7B-Instruct-v0.3, run under the same f
 In a separate, locally preregistered extension (P11; new disjoint split; thresholds frozen on 200 dev tasks before 300 eval tasks), we tested an adaptive multi-tier verification design (AMTV). An independent same-model resample triggers a non-rewriting, order-counterbalanced pairwise judge only on disagreement, and the controller only ever selects an existing candidate. AMTV did **not** outperform adaptive self-consistency (H11-1: −.017 [−.047, .010]; ASC was also cheaper). It reduced damage to correct executor answers relative to the rewriting verifier (H11-2: .114 [.062, .171]). It was more robust to injected handoff faults (placebo-controlled difference-in-differences .080 [.031, .130]). The judge tier itself added no detectable accuracy over a third sample for either model.
 <!-- P11-ABSTRACT-END -->
 
+<!-- P12-ABSTRACT-BEGIN -->
+A follow-up (P12) asked whether that negative finding is specific to 7B verifiers. Five substantially larger verifier backbones served through Amazon Bedrock (Gemma 3 27B, Qwen3-32B, gpt-oss-120b, Mistral Large 3, DeepSeek V3.2) re-judged the identical frozen P11 candidate pairs with the frozen P11 prompts. They picked the correct candidate more often than the 7B verifiers (.792–.854 vs .604–.625 on one-correct pairs; +.167–.229, not significant after Holm correction). End to end, however, AMTV with the dev-selected strong verifier (gpt-oss-120b) reached .773 [.723, .820], still not significantly better than adaptive self-consistency (.760 [.713, .807]; difference .013 [−.017, .043]). Spending the same provider budget on generation was at least as good: gpt-oss-120b answering directly reached .797 [.750, .843] at one call, and its own adaptive self-consistency .810 [.763, .853]. Larger verifiers lowered placebo-controlled fault damage within AMTV (.049 [.017, .084] for the 7B verifier vs .011–.021), but the frozen contrast was not significant after Holm correction. These are capability comparisons across model families, not a parameter-count scaling law.
+<!-- P12-ABSTRACT-END -->
+
 ## 1. Introduction
 
 Multi-agent LLM workflows pass intermediate results between role-specialised agents. Observational studies catalogue how such systems fail (MAST), and controlled studies show that corrupted or partial messages degrade downstream performance (arXiv:2610.15459, 2609.36855, AgentChaos, ErrPropBench). Two measurement questions remain under-specified:
@@ -343,6 +347,45 @@ Before any eval analysis, the SV variant, τ and the ASC k_max were frozen per m
 **Reading.** In this setting, the useful part of multi-tier verification is the cheapest one: an independent resample plus a vote. A same-size pairwise judge added no detectable accuracy beyond it. The benefit of AMTV over the chain comes from **not rewriting**, not from better judging.
 <!-- P11-SECTION-END -->
 
+<!-- P12-SECTION-BEGIN -->
+## 11d. Stronger-Verifier Follow-Up (P12)
+
+**Question and design.** P11 found that a same-size (7B) strong-verifier tier added no accuracy over a third sample, and that AMTV did not beat adaptive self-consistency (ASC). P12 tests whether this changes with more capable verifiers.
+- **Design:** a follow-up on the **same** 300 P11 eval tasks and frozen Qwen2.5-7B candidate pools; it is not a new sample. Five Bedrock models (Converse API, us-east-1) and a local Mistral-7B judged the identical 'sep' disagreement pairs (62 dev, 81 eval) in both candidate orders, with the frozen P11 SV1/SV3 prompts. The P11 controller was replayed unchanged; only the verifier backend was swapped.
+- **Freeze:** the protocol was frozen before the first Bedrock call. Per-model variant and the primary strong verifier were then chosen on dev only (write-once; gpt-oss-120b, SV1). SV2 was excluded because Converse exposes no token log-probabilities.
+- **Generation baselines:** the three strong models also answered every eval task three times, giving direct answering (sample 1) and their own ASC/majority voting.
+
+**Verifier capability.**
+- Selection accuracy on one-correct eval pairs (n = 48): Bedrock verifiers .792–.854; local 7B verifiers .604–.625.
+- Paired against the local Qwen2.5-7B verifier (H12-1): +.167–.229. 4/5 contrasts have unadjusted p < .05; none survives Holm correction over five (smallest adjusted p = .063).
+- The larger verifiers resolved fewer pairs: they abstained or split across orders more often (resolved rate .593–.741 vs .938). Their harmful-selection rates were .062–.146 vs .312 for the local Qwen verifier (Table P12-1).
+
+**End to end (n = 300; frozen primaries, Holm over four).**
+- AMTV with any Bedrock verifier: .763–.777, at .00017–.00050 Bedrock $ per task. AMTV with the local 7B verifier: .743 [.693, .793]. ASC: .760 [.713, .807].
+- H12-2 (AMTV with gpt-oss-120b − ASC): .013 [−.017, .043], Holm p = .588. **The P11 negative finding persists.**
+- H12-3 (− AMTV with the local 7B verifier): .030 [.007, .057], Holm p = .145.
+- **Ceiling:** only .27 of tasks escalate, and the oracle over the local pool is .813 [.767, .857]. Even perfect selection has little room to act.
+
+**Verification vs generation.**
+- H12-4 (AMTV with gpt-oss-120b − gpt-oss-120b answering directly): −.023 [−.060, .013], Holm p = .588.
+- Direct answering reached .797 [.750, .843] at 1 Bedrock call and $0.00065 per task. Its ASC (k_max 3) reached .810 [.763, .853] at 2.07 calls and $0.00135, close to the oracle over the local pool. AMTV with gpt-oss-120b cost $0.00050 per task **plus** 3.09 local 7B calls.
+- By the frozen dominance rule (accuracy ≥ and $ ≤), AMTV is not strictly dominated, because direct answering costs slightly more $. But no AMTV configuration is more accurate than spending the provider budget on generation, which also needs no local calls. We therefore do not claim an efficient system improvement.
+- **Format confound (D-077):** Mistral Large 3 direct answering was .543 [.483, .597] as run. 226/900 replies were invalid prompt-only JSON, mostly raw newlines inside strings. Under a lenient-parse sensitivity analysis it was .790 [.743, .837].
+
+**Injected faults (B05; 160 outcome-independently sampled tasks; identical faulted pairs).**
+- Placebo-controlled damage within AMTV: .049 [.017, .084] with the 7B verifier vs .011–.021 with Bedrock verifiers. The B4 rewriting chain: .148 [.086, .209].
+- H12-5 (DID, 7B − gpt-oss-120b): .033 [.001, .064], Holm p = .150.
+- **Exploratory:** under final-answer corruption at the executor handoff (L2 F2-S2), AMTV success was .719 [.637, .793] with the 7B verifier and .830–.859 with Bedrock verifiers. This is consistent with a capable judge resisting a corrupted answer better than a same-size one (not a primary test).
+
+**Cost.** All P12 Bedrock work took 9,538 attempts for $6.56, with two of five prices as unverified upper bounds. The matched-pair Mistral-7B baseline used 572 local calls.
+
+**Interpretation.**
+- More capable verifiers are better *selectors*, and they are more robust to corrupted answers (descriptive; the frozen contrasts are not Holm-significant).
+- In this setting the gain is capped by how rarely the pipeline escalates and by the candidate pool itself.
+- The same provider budget buys at least as much accuracy through direct generation.
+- The P11 conclusion holds at higher verifier capability: AMTV does not significantly beat adaptive self-consistency, and verification is not the efficient way to spend a stronger model.
+<!-- P12-SECTION-END -->
+
 ## 12. Discussion
 
 **Placebo controls.**
@@ -377,6 +420,16 @@ Before any eval analysis, the SV variant, τ and the ASC k_max were frozen per m
   - a single score-token request design for SV2, which failed on Mistral's tokenizer;
   - L4 is a simulation, and L5 was not applicable;
   - AMTV is a research reference implementation, **not** production-ready.
+<!-- P12-LIMITATIONS-BEGIN -->
+- **P12 scope:**
+  - verifiers differ in family, training, provider API and inference settings, so there is no scaling-law claim;
+  - the follow-up reuses the P11 eval tasks;
+  - no logprobs on Converse, so SV2 was excluded;
+  - JSON was prompt-only, with a large format effect on Mistral Large 3 generation (D-077);
+  - reasoning tokens differ by model, and one gpt-oss-120b eval verdict and five injection verdicts hit the frozen token cap (D-076);
+  - two of five prices are unverified upper bounds, and prices and latency vary over time;
+  - root credentials were used by owner decision (D-072).
+<!-- P12-LIMITATIONS-END -->
 
 ## 14. Conclusion
 
@@ -386,6 +439,9 @@ In a controlled, preregistered study of one multi-role LLM workflow:
 - the verifier itself was a major failure channel;
 - selective recovery under small call budgets helped only modestly, and only by avoiding harm.
 - adaptive multi-tier verification (P11) beat the rewriting chain but not adaptive self-consistency (Section 11c).
+<!-- P12-CONCLUSION-BEGIN -->
+- with substantially larger verifiers (P12), selection improved and fault damage fell, but AMTV still did not beat adaptive self-consistency, and direct generation by a strong model was at least as accurate for the same provider budget (Section 11d).
+<!-- P12-CONCLUSION-END -->
 
 Measuring perturbation noise with placebos rather than identity replay, and counting recovery-induced damage alongside repairs, are the methodological points we recommend for future multi-agent reliability studies.
 

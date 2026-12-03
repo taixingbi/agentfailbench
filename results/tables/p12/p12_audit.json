@@ -1,0 +1,285 @@
+{
+ "bedrock_sv": {
+  "deepseek_v32/dev": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 124,
+   "logged": 124,
+   "verifier_failures": 0
+  },
+  "deepseek_v32/eval": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 81,
+   "logged": 81,
+   "verifier_failures": 0
+  },
+  "deepseek_v32/inj": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 477,
+   "logged": 477,
+   "verifier_failures": 0
+  },
+  "gemma3_27b/dev": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 124,
+   "logged": 124,
+   "verifier_failures": 0
+  },
+  "gemma3_27b/eval": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 81,
+   "logged": 81,
+   "verifier_failures": 0
+  },
+  "gemma3_27b/inj": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 477,
+   "logged": 477,
+   "verifier_failures": 0
+  },
+  "gpt_oss_120b/dev": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 124,
+   "logged": 124,
+   "verifier_failures": 0
+  },
+  "gpt_oss_120b/eval": {
+   "accounted": true,
+   "complete": false,
+   "error_records": 1,
+   "extra": 0,
+   "jobs": 81,
+   "logged": 80,
+   "verifier_failures": 1
+  },
+  "gpt_oss_120b/inj": {
+   "accounted": true,
+   "complete": false,
+   "error_records": 5,
+   "extra": 0,
+   "jobs": 477,
+   "logged": 472,
+   "verifier_failures": 5
+  },
+  "mistral_large_3/dev": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 124,
+   "logged": 124,
+   "verifier_failures": 0
+  },
+  "mistral_large_3/eval": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 81,
+   "logged": 81,
+   "verifier_failures": 0
+  },
+  "mistral_large_3/inj": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 477,
+   "logged": 477,
+   "verifier_failures": 0
+  },
+  "qwen3_32b/dev": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 124,
+   "logged": 124,
+   "verifier_failures": 0
+  },
+  "qwen3_32b/eval": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 81,
+   "logged": 81,
+   "verifier_failures": 0
+  },
+  "qwen3_32b/inj": {
+   "accounted": true,
+   "complete": true,
+   "error_records": 0,
+   "extra": 0,
+   "jobs": 477,
+   "logged": 477,
+   "verifier_failures": 0
+  }
+ },
+ "generation": {
+  "deepseek_v32": {
+   "audit": {
+    "complete": true,
+    "completed_runs": 900,
+    "config_hash": "sha256:3ac49598c0f15521cbe2cc169237d9f213fea2d8051d0441db4c04a590d06bbc",
+    "missing_runs": 0,
+    "namespace": "results/raw/p12_deepseek_v32_gen/3ac49598c0f1",
+    "ok": true,
+    "planned_runs": 900,
+    "replay_sets": [],
+    "terminal_states": {
+     "completed": 897,
+     "invalid_output": 3
+    },
+    "tmp_leftovers": [],
+    "trace_schema_versions": {
+     "0.2.0": 900
+    },
+    "unscored_runs": 0
+   },
+   "ok": true,
+   "rc": 0
+  },
+  "gpt_oss_120b": {
+   "audit": {
+    "complete": true,
+    "completed_runs": 900,
+    "config_hash": "sha256:e719cd2d52ecb7f22f5b9276898c10433084804464666406b45dde7bcae4ad2f",
+    "missing_runs": 0,
+    "namespace": "results/raw/p12_gpt_oss_120b_gen/e719cd2d52ec",
+    "ok": true,
+    "planned_runs": 900,
+    "replay_sets": [],
+    "terminal_states": {
+     "completed": 882,
+     "invalid_output": 18
+    },
+    "tmp_leftovers": [],
+    "trace_schema_versions": {
+     "0.2.0": 900
+    },
+    "unscored_runs": 0
+   },
+   "ok": true,
+   "rc": 0
+  },
+  "mistral_large_3": {
+   "audit": {
+    "complete": true,
+    "completed_runs": 900,
+    "config_hash": "sha256:c079138e4e9193e6f2cd74055f0f01e97c653a842baacace2cabc96ffdd158e3",
+    "missing_runs": 0,
+    "namespace": "results/raw/p12_mistral_large_3_gen/c079138e4e91",
+    "ok": true,
+    "planned_runs": 900,
+    "replay_sets": [],
+    "terminal_states": {
+     "completed": 674,
+     "invalid_output": 226
+    },
+    "tmp_leftovers": [],
+    "trace_schema_versions": {
+     "0.2.0": 900
+    },
+    "unscored_runs": 0
+   },
+   "ok": true,
+   "rc": 0
+  }
+ },
+ "historical": {
+  "frozen_namespaces": "13/13",
+  "historical_diff_files": [],
+  "ok": true,
+  "p10": "54/54",
+  "p11": "46/46",
+  "p6": "37/37",
+  "p7": "9/9",
+  "p8": "13/13",
+  "tags": 11
+ },
+ "job_inputs_agent_visible_only": true,
+ "ledgers": {
+  "ledger.jsonl": {
+   "attempts": 6838,
+   "failed": 6,
+   "failed_by_kind": {
+    "empty_output": 6
+   },
+   "ok": 6832,
+   "usage_missing_on_ok": 0,
+   "usd": 4.5555
+  },
+  "ledger_gen_deepseek_v32.jsonl": {
+   "attempts": 900,
+   "failed": 0,
+   "failed_by_kind": {},
+   "ok": 900,
+   "usage_missing_on_ok": 0,
+   "usd": 0.795
+  },
+  "ledger_gen_gpt_oss_120b.jsonl": {
+   "attempts": 900,
+   "failed": 0,
+   "failed_by_kind": {},
+   "ok": 900,
+   "usage_missing_on_ok": 0,
+   "usd": 0.5813
+  },
+  "ledger_gen_mistral_large_3.jsonl": {
+   "attempts": 900,
+   "failed": 0,
+   "failed_by_kind": {},
+   "ok": 900,
+   "usage_missing_on_ok": 0,
+   "usd": 0.6285
+  }
+ },
+ "local_mistral7b": {
+  "approved_calls": 572,
+  "calls": 572,
+  "jobs_logged": 286,
+  "traffic": [
+   {
+    "clean": true,
+    "counter_delta": 572,
+    "counter_end": 36570,
+    "counter_start": 35998,
+    "max_running": 8.0,
+    "max_waiting": 1.0,
+    "own_calls": 572,
+    "sample_errors": 0,
+    "samples": 18,
+    "unexplained_requests": 0
+   }
+  ],
+  "traffic_clean": true,
+  "within_approval": true
+ },
+ "ok": true,
+ "secret_scan": {
+  "clean": true,
+  "files_scanned": 80,
+  "hits": []
+ }
+}

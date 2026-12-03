@@ -1,0 +1,12 @@
+{
+ "allow_root": true,
+ "approved_at": "2026-12-03T02:48:03Z",
+ "approved_by": "user (project owner), via written authorization",
+ "authorization": "'P12 is fully authorized' (2026-12-02 ET): default AWS root credentials of the owner's personal account authorized (overrides the non-root restriction); us-east-1; no fixed monetary or call ceiling; all five Bedrock models; 572 local GPU calls for the matched-pair Mistral baseline; both GPU nodes; no IAM/credential/quota/billing/infrastructure changes",
+ "ceiling_note": "runaway guard only (about 10x the planned worst case); NOT a budget. Hitting it is treated as a defect (D-072).",
+ "ceiling_usd": 400.0,
+ "max_calls": 30000,
+ "protocol": "docs/p12_protocol.md",
+ "protocol_sha256": "64c72676644ea04cf0fc9b627cf64fec6297b90c9570518e2a08395241afb462",
+ "region": "us-east-1"
+}

@@ -1,0 +1,931 @@
+{
+ "frozen_at_utc": "2026-12-03T02:54:43Z",
+ "local_qwen7b": {
+  "frozen_variant": "SV3",
+  "source": "P11 frozen_thresholds.json"
+ },
+ "models": {
+  "deepseek_v32": {
+   "backend": "bedrock",
+   "dev_one_correct_accuracy": {
+    "SV1": 0.8611,
+    "SV3": 0.6667
+   },
+   "dev_qualification": {
+    "SV1": {
+     "P_first_position_chosen": 0.4839,
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0,
+       0.1389
+      ],
+      "est": 0.0556,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_tokens": 2770.9,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "order_consistent_rate": {
+      "ci95": [
+       0.7581,
+       0.9355
+      ],
+      "est": 0.8548,
+      "n": 62,
+      "tasks": 62
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.6452,
+       0.871
+      ],
+      "est": 0.7581,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.75,
+       0.9722
+      ],
+      "est": 0.8611,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.6667,
+       0.9167
+      ],
+      "est": 0.8056,
+      "n": 36,
+      "tasks": 36
+     }
+    },
+    "SV3": {
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.1667,
+       0.4444
+      ],
+      "est": 0.3056,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_position_bias": 2.629,
+     "mean_tokens": 2813.3,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "pairwise_ranking_accuracy": {
+      "ci95": [
+       0.5,
+       0.8125
+      ],
+      "est": 0.6562,
+      "n": 32,
+      "tasks": 32
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.8065,
+       0.9516
+      ],
+      "est": 0.8871,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.5278,
+       0.8333
+      ],
+      "est": 0.6667,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.4167,
+       0.75
+      ],
+      "est": 0.5833,
+      "n": 36,
+      "tasks": 36
+     }
+    }
+   },
+   "dev_strict_accuracy": {
+    "SV1": {
+     "ci95": [
+      0.6667,
+      0.9167
+     ],
+     "est": 0.8056,
+     "n": 36,
+     "tasks": 36
+    },
+    "SV3": {
+     "ci95": [
+      0.4167,
+      0.75
+     ],
+     "est": 0.5833,
+     "n": 36,
+     "tasks": 36
+    }
+   },
+   "frozen_variant": "SV1",
+   "tier": "strong"
+  },
+  "gemma3_27b": {
+   "backend": "bedrock",
+   "dev_one_correct_accuracy": {
+    "SV1": 0.7778,
+    "SV3": 0.6944
+   },
+   "dev_qualification": {
+    "SV1": {
+     "P_first_position_chosen": 0.4919,
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0278,
+       0.2222
+      ],
+      "est": 0.1111,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_tokens": 2807.7,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "order_consistent_rate": {
+      "ci95": [
+       0.7097,
+       0.9032
+      ],
+      "est": 0.8065,
+      "n": 62,
+      "tasks": 62
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.6935,
+       0.8871
+      ],
+      "est": 0.7903,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.6389,
+       0.9167
+      ],
+      "est": 0.7778,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.5278,
+       0.8333
+      ],
+      "est": 0.6944,
+      "n": 36,
+      "tasks": 36
+     }
+    },
+    "SV3": {
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0833,
+       0.3611
+      ],
+      "est": 0.2222,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_position_bias": 0.1048,
+     "mean_tokens": 2905.3,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "pairwise_ranking_accuracy": {
+      "ci95": [
+       0.5517,
+       0.8621
+      ],
+      "est": 0.7241,
+      "n": 29,
+      "tasks": 29
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.6935,
+       0.8871
+      ],
+      "est": 0.7903,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.5278,
+       0.8333
+      ],
+      "est": 0.6944,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.4167,
+       0.75
+      ],
+      "est": 0.5833,
+      "n": 36,
+      "tasks": 36
+     }
+    }
+   },
+   "dev_strict_accuracy": {
+    "SV1": {
+     "ci95": [
+      0.5278,
+      0.8333
+     ],
+     "est": 0.6944,
+     "n": 36,
+     "tasks": 36
+    },
+    "SV3": {
+     "ci95": [
+      0.4167,
+      0.75
+     ],
+     "est": 0.5833,
+     "n": 36,
+     "tasks": 36
+    }
+   },
+   "frozen_variant": "SV1",
+   "tier": "medium"
+  },
+  "gpt_oss_120b": {
+   "backend": "bedrock",
+   "dev_one_correct_accuracy": {
+    "SV1": 0.9444,
+    "SV3": 0.9444
+   },
+   "dev_qualification": {
+    "SV1": {
+     "P_first_position_chosen": 0.4274,
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0,
+       0.0833
+      ],
+      "est": 0.0278,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_tokens": 3464.9,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "order_consistent_rate": {
+      "ci95": [
+       0.9194,
+       1.0
+      ],
+      "est": 0.9677,
+      "n": 62,
+      "tasks": 62
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.7258,
+       0.9194
+      ],
+      "est": 0.8226,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.8611,
+       1.0
+      ],
+      "est": 0.9444,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.8611,
+       1.0
+      ],
+      "est": 0.9444,
+      "n": 36,
+      "tasks": 36
+     }
+    },
+    "SV3": {
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0,
+       0.1389
+      ],
+      "est": 0.0556,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_position_bias": -0.2661,
+     "mean_tokens": 3974.8,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "pairwise_ranking_accuracy": {
+      "ci95": [
+       0.8571,
+       1.0
+      ],
+      "est": 0.9429,
+      "n": 35,
+      "tasks": 35
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.8871,
+       1.0
+      ],
+      "est": 0.9516,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.8611,
+       1.0
+      ],
+      "est": 0.9444,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.8333,
+       1.0
+      ],
+      "est": 0.9167,
+      "n": 36,
+      "tasks": 36
+     }
+    }
+   },
+   "dev_strict_accuracy": {
+    "SV1": {
+     "ci95": [
+      0.8611,
+      1.0
+     ],
+     "est": 0.9444,
+     "n": 36,
+     "tasks": 36
+    },
+    "SV3": {
+     "ci95": [
+      0.8333,
+      1.0
+     ],
+     "est": 0.9167,
+     "n": 36,
+     "tasks": 36
+    }
+   },
+   "frozen_variant": "SV1",
+   "tier": "strong"
+  },
+  "local_mistral7b": {
+   "backend": "local",
+   "dev_one_correct_accuracy": {
+    "SV1": 0.6111,
+    "SV3": 0.5278
+   },
+   "dev_qualification": {
+    "SV1": {
+     "P_first_position_chosen": 0.4516,
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0278,
+       0.2222
+      ],
+      "est": 0.1111,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_tokens": 3140.1,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "order_consistent_rate": {
+      "ci95": [
+       0.371,
+       0.629
+      ],
+      "est": 0.5,
+      "n": 62,
+      "tasks": 62
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.3387,
+       0.5806
+      ],
+      "est": 0.4677,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.4444,
+       0.7778
+      ],
+      "est": 0.6111,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.2222,
+       0.5556
+      ],
+      "est": 0.3889,
+      "n": 36,
+      "tasks": 36
+     }
+    },
+    "SV3": {
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.25,
+       0.5556
+      ],
+      "est": 0.3889,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_position_bias": 0.0081,
+     "mean_tokens": 3231.2,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "pairwise_ranking_accuracy": {
+      "ci95": [
+       0.375,
+       0.7188
+      ],
+      "est": 0.5625,
+      "n": 32,
+      "tasks": 32
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.7581,
+       0.9355
+      ],
+      "est": 0.8548,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.3611,
+       0.6944
+      ],
+      "est": 0.5278,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.3333,
+       0.6667
+      ],
+      "est": 0.5,
+      "n": 36,
+      "tasks": 36
+     }
+    }
+   },
+   "dev_strict_accuracy": {
+    "SV1": {
+     "ci95": [
+      0.2222,
+      0.5556
+     ],
+     "est": 0.3889,
+     "n": 36,
+     "tasks": 36
+    },
+    "SV3": {
+     "ci95": [
+      0.3333,
+      0.6667
+     ],
+     "est": 0.5,
+     "n": 36,
+     "tasks": 36
+    }
+   },
+   "frozen_variant": "SV1",
+   "tier": "local"
+  },
+  "mistral_large_3": {
+   "backend": "bedrock",
+   "dev_one_correct_accuracy": {
+    "SV1": 0.8056,
+    "SV3": 0.7222
+   },
+   "dev_qualification": {
+    "SV1": {
+     "P_first_position_chosen": 0.4758,
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0278,
+       0.2222
+      ],
+      "est": 0.1111,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_tokens": 2907.0,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "order_consistent_rate": {
+      "ci95": [
+       0.7903,
+       0.9516
+      ],
+      "est": 0.8871,
+      "n": 62,
+      "tasks": 62
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.7419,
+       0.9194
+      ],
+      "est": 0.8387,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.6667,
+       0.9167
+      ],
+      "est": 0.8056,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.6389,
+       0.9167
+      ],
+      "est": 0.7778,
+      "n": 36,
+      "tasks": 36
+     }
+    },
+    "SV3": {
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.1389,
+       0.4444
+      ],
+      "est": 0.2778,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_position_bias": 1.7742,
+     "mean_tokens": 2958.6,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "pairwise_ranking_accuracy": {
+      "ci95": [
+       0.5588,
+       0.8529
+      ],
+      "est": 0.7059,
+      "n": 34,
+      "tasks": 34
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.871,
+       0.9839
+      ],
+      "est": 0.9355,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.5556,
+       0.8611
+      ],
+      "est": 0.7222,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.5,
+       0.8056
+      ],
+      "est": 0.6667,
+      "n": 36,
+      "tasks": 36
+     }
+    }
+   },
+   "dev_strict_accuracy": {
+    "SV1": {
+     "ci95": [
+      0.6389,
+      0.9167
+     ],
+     "est": 0.7778,
+     "n": 36,
+     "tasks": 36
+    },
+    "SV3": {
+     "ci95": [
+      0.5,
+      0.8056
+     ],
+     "est": 0.6667,
+     "n": 36,
+     "tasks": 36
+    }
+   },
+   "frozen_variant": "SV1",
+   "tier": "strong"
+  },
+  "qwen3_32b": {
+   "backend": "bedrock",
+   "dev_one_correct_accuracy": {
+    "SV1": 0.8333,
+    "SV3": 0.6667
+   },
+   "dev_qualification": {
+    "SV1": {
+     "P_first_position_chosen": 0.4677,
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.0,
+       0.1944
+      ],
+      "est": 0.0833,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_tokens": 2855.7,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "order_consistent_rate": {
+      "ci95": [
+       0.7419,
+       0.9194
+      ],
+      "est": 0.8387,
+      "n": 62,
+      "tasks": 62
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.6774,
+       0.8871
+      ],
+      "est": 0.7903,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.6944,
+       0.9444
+      ],
+      "est": 0.8333,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.6111,
+       0.8889
+      ],
+      "est": 0.75,
+      "n": 36,
+      "tasks": 36
+     }
+    },
+    "SV3": {
+     "harmful_selection_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5
+      ],
+      "est": 0.3333,
+      "n": 36,
+      "tasks": 36
+     },
+     "light_rule_always_first_accuracy_one_correct": {
+      "ci95": [
+       0.1944,
+       0.5278
+      ],
+      "est": 0.3611,
+      "n": 36,
+      "tasks": 36
+     },
+     "mean_calls": 2.0,
+     "mean_position_bias": 0.4435,
+     "mean_tokens": 2914.4,
+     "n_one_correct": 36,
+     "n_pairs": 62,
+     "pairwise_ranking_accuracy": {
+      "ci95": [
+       0.5,
+       0.8056
+      ],
+      "est": 0.6667,
+      "n": 36,
+      "tasks": 36
+     },
+     "resolved_rate": {
+      "ci95": [
+       0.9516,
+       1.0
+      ],
+      "est": 0.9839,
+      "n": 62,
+      "tasks": 62
+     },
+     "selection_accuracy_one_correct(unresolved->first)": {
+      "ci95": [
+       0.5,
+       0.8056
+      ],
+      "est": 0.6667,
+      "n": 36,
+      "tasks": 36
+     },
+     "selection_accuracy_one_correct(unresolved=wrong)": {
+      "ci95": [
+       0.5,
+       0.8056
+      ],
+      "est": 0.6667,
+      "n": 36,
+      "tasks": 36
+     }
+    }
+   },
+   "dev_strict_accuracy": {
+    "SV1": {
+     "ci95": [
+      0.6111,
+      0.8889
+     ],
+     "est": 0.75,
+     "n": 36,
+     "tasks": 36
+    },
+    "SV3": {
+     "ci95": [
+      0.5,
+      0.8056
+     ],
+     "est": 0.6667,
+     "n": 36,
+     "tasks": 36
+    }
+   },
+   "frozen_variant": "SV1",
+   "tier": "medium"
+  }
+ },
+ "primary_medium": "qwen3_32b",
+ "primary_strong": "gpt_oss_120b",
+ "rule": "docs/p12_protocol.md \u00a74; dev only; metric = P11 freeze metric 'selection_accuracy_one_correct(unresolved->first)' on the 62 sep dev pairs (D-075); ties -> SV1",
+ "sha256": "605535fb7b3b55026c0e4d22423d20cd0b41c60b77fb23722464f42695fa8101"
+}

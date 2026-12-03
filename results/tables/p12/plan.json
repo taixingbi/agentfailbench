@@ -1,0 +1,228 @@
+{
+ "inj_cells": {
+  "L1|F2|S1": 62,
+  "L1|F2|S2": 56,
+  "L1|P0|S0": 47,
+  "L1|identity|S0": 48,
+  "L2|F2|S1": 34,
+  "L2|F2|S2": 134,
+  "L2|P0|S0": 48,
+  "L2|identity|S0": 48
+ },
+ "inputs": {
+  "config_sha256": "53efbf460649db520961748454dfcbd0d205612c5340658efca02e46d2d4f588",
+  "p11_jobs_sha256": {
+   "jobs_sv_inj_qwen.jsonl": "ac54a44c6029e9079272dc707a76d3e0bb63b08a374ceb80fb797b3c959f15f3",
+   "jobs_sv_qwen_qwen.jsonl": "5cd357218af57ee91e5d7bba42e57c61ba8b83acbe5b4540ff3bbdf2ff0cd629"
+  }
+ },
+ "jobs": {
+  "dev_pairs": 62,
+  "eval_pairs": 81,
+  "gen_tasks": 300,
+  "inj_jobs": 477,
+  "inj_tasks": 160
+ },
+ "jobs_sha256": {
+  "dev": "7b24b0e2e3db4e315c1d5f1bd77d2f095bfdb1acdf4d4fed278948308d8233c2",
+  "eval": "9c02cacb6540e156481f499bb9ec759bd721cdcb3505a5290b03e331c460847d",
+  "inj": "46223e2b4c7711bf3df907be04f373ce1ec2480fbbf9b0c016ae1c20d9f7f7a7"
+ },
+ "limits": {
+  "call_cap": 5000,
+  "ceiling_usd": 25.0
+ },
+ "rules": {
+  "inj_sample": "eval tasks ordered by sha256('p12-inj-v1|task_id'); all priority-cell escalation jobs per task; stop before exceeding 480 jobs; no outcome read",
+  "pairs": "every unique Qwen-pool 'sep' disagreement pair of the split (as in P11)",
+  "worst_case": "input chars/2.5+64 tokens; every call hits maxTokens; placeholders priced at the most expensive model of the tier"
+ },
+ "table": [
+  {
+   "calls": 4,
+   "expected_usd": 0.01,
+   "model": "qwen3_32b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "qwen3_32b",
+   "stage": "smoke",
+   "worst_usd": 0.01
+  },
+  {
+   "calls": 4,
+   "expected_usd": 0.01,
+   "model": "gpt_oss_120b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "gpt_oss_120b",
+   "stage": "smoke",
+   "worst_usd": 0.01
+  },
+  {
+   "calls": 4,
+   "expected_usd": 0.0,
+   "model": "mistral_large_3",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "mistral_large_3",
+   "stage": "smoke",
+   "worst_usd": 0.0
+  },
+  {
+   "calls": 4,
+   "expected_usd": 0.01,
+   "model": "deepseek_v32",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "deepseek_v32",
+   "stage": "smoke",
+   "worst_usd": 0.02
+  },
+  {
+   "calls": 4,
+   "expected_usd": 0.0,
+   "model": "gemma3_27b",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "gemma3_27b",
+   "stage": "smoke",
+   "worst_usd": 0.0
+  },
+  {
+   "calls": 248,
+   "expected_usd": 0.57,
+   "model": "qwen3_32b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "qwen3_32b",
+   "stage": "B03_dev_SV1_SV3",
+   "worst_usd": 1.02
+  },
+  {
+   "calls": 248,
+   "expected_usd": 0.45,
+   "model": "gpt_oss_120b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "gpt_oss_120b",
+   "stage": "B03_dev_SV1_SV3",
+   "worst_usd": 0.8
+  },
+  {
+   "calls": 248,
+   "expected_usd": 0.26,
+   "model": "mistral_large_3",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "mistral_large_3",
+   "stage": "B03_dev_SV1_SV3",
+   "worst_usd": 0.47
+  },
+  {
+   "calls": 248,
+   "expected_usd": 0.74,
+   "model": "deepseek_v32",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "deepseek_v32",
+   "stage": "B03_dev_SV1_SV3",
+   "worst_usd": 1.29
+  },
+  {
+   "calls": 162,
+   "expected_usd": 0.36,
+   "model": "qwen3_32b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "qwen3_32b",
+   "stage": "B04_eval_frozen",
+   "worst_usd": 0.65
+  },
+  {
+   "calls": 162,
+   "expected_usd": 0.29,
+   "model": "gpt_oss_120b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "gpt_oss_120b",
+   "stage": "B04_eval_frozen",
+   "worst_usd": 0.51
+  },
+  {
+   "calls": 162,
+   "expected_usd": 0.16,
+   "model": "mistral_large_3",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "mistral_large_3",
+   "stage": "B04_eval_frozen",
+   "worst_usd": 0.29
+  },
+  {
+   "calls": 162,
+   "expected_usd": 0.47,
+   "model": "deepseek_v32",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "deepseek_v32",
+   "stage": "B04_eval_frozen",
+   "worst_usd": 0.82
+  },
+  {
+   "calls": 900,
+   "expected_usd": 2.71,
+   "model": "deepseek_v32",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "<primary_strong>",
+   "stage": "B04_gen_primary_strong",
+   "worst_usd": 6.03
+  },
+  {
+   "calls": 954,
+   "expected_usd": 2.06,
+   "model": "qwen3_32b",
+   "optional": false,
+   "price_status": "upper_bound_unverified",
+   "slot": "<primary_medium>",
+   "stage": "B05_inj_two_primaries",
+   "worst_usd": 3.71
+  },
+  {
+   "calls": 954,
+   "expected_usd": 2.61,
+   "model": "deepseek_v32",
+   "optional": false,
+   "price_status": "verified_page",
+   "slot": "<primary_strong>",
+   "stage": "B05_inj_two_primaries",
+   "worst_usd": 4.64
+  },
+  {
+   "calls": 248,
+   "expected_usd": 0.11,
+   "model": "gemma3_27b",
+   "optional": true,
+   "price_status": "verified_page",
+   "slot": "gemma3_27b",
+   "stage": "OPT_gemma_B03_dev",
+   "worst_usd": 0.18
+  },
+  {
+   "calls": 162,
+   "expected_usd": 0.06,
+   "model": "gemma3_27b",
+   "optional": true,
+   "price_status": "verified_page",
+   "slot": "gemma3_27b",
+   "stage": "OPT_gemma_B04_eval",
+   "worst_usd": 0.11
+  }
+ ],
+ "totals_required": {
+  "calls": 4468,
+  "expected_usd": 10.7,
+  "worst_usd": 20.27
+ },
+ "version": "p12-plan-v1"
+}

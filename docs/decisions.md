@@ -508,3 +508,70 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - **Addendum (timing):**
   - The B03 light-verification descriptives, including eval agreement and AUROC for the fixed key-match rule, were computed at about 2026-12-03T00:06Z, **before** the Qwen freeze at 00:22Z. The light rule has no tunable parameter, and the freeze rules (§5, §7) read only dev strong-verifier logs and dev pools. Those eval numbers therefore could not influence any frozen choice. The timing is disclosed for completeness.
   - No eval policy accuracy was computed before the freezes.
+
+### D-071 · 2026-12-03 · Repository framed as a platform with a paper portfolio — PROPOSED
+- **What:** the evidence from P6–P11 is assigned to separate papers (A handoff faults, B harmful verification, C budgeted recovery / negative result, D platform, E follow-up design) in `papers/portfolio.yaml`, explained in `docs/paper_portfolio.md`.
+- **Rules:** each claim has exactly one home paper; confirmatory status stays with the protocol that tested it; shared runs are disclosed. `tests/research/test_portfolio.py` enforces one home per claim and that all listed evidence exists.
+- **Not changed:** `paper/` drafts and figures, frozen manifests, protocols, results and tags. No new runs.
+- **Open:** owner approval of the split and the paper priority order.
+
+### D-072 · 2026-12-03 · P12 owner authorization: root credentials, no monetary ceiling — ACCEPTED (P12-B01)
+- **Authorization:** the owner explicitly authorized the default AWS **root** credentials of their personal account, overriding the P12 brief's non-root restriction. Region us-east-1. No fixed monetary or call ceiling. All five Bedrock models (Gemma included). 572 local GPU calls on gpu-node-2 for the matched-pair Mistral-7B verifier baseline.
+- **Controls kept:**
+  - credentials are never read, logged or stored, and only the identity *type* is checked;
+  - no IAM, quota, billing or infrastructure change;
+  - every attempt is ledgered and costed.
+- **Runaway guard:** the runner still needs a ceiling value, so the approval file (`approvals/execution/p12_bedrock_budget.json`) sets $400 / 30,000 calls, about 10× the planned worst case. It is a bug guard, not a budget. Experiments are not reduced for cost.
+- **Note:** AWS recommends against using root access keys. The owner accepted that risk.
+
+### D-073 · 2026-12-03 · P12 protocol frozen v1 before the first Bedrock call — ACCEPTED (P12-B01)
+- **Hash:** `docs/p12_protocol.md` sha256 `64c72676644ea04cf0fc9b627cf64fec6297b90c9570518e2a08395241afb462`.
+- **Scope widened per D-072:** B05 runs all five Bedrock verifiers; all three strong models answer directly (×3); local Mistral-7B runs on the identical pairs. H12-1 is Holm over 5.
+- **Unchanged:** the job manifests (`plan.json` hashes). The stage table and cost columns of `plan.json` describe the earlier, budget-limited plan; the actual costs are in `docs/p12_cost_analysis.md`.
+
+### D-075 · 2026-12-03 · P12 metric clarifications, recorded before the dev freeze was computed — ACCEPTED (P12-B03)
+- **Freeze and H12-1 metric:** protocol §4 and §6 say "one-correct accuracy" without saying how unresolved verdicts count. P12 uses the **P11 freeze metric verbatim**: `selection_accuracy_one_correct(unresolved->first)` from `p11_analysis.sv_qual`, on the sep pairs. The strict variant (unresolved = wrong) is reported alongside as secondary.
+- **Eval verifier logs for both variants:** the local Mistral-7B matched-pair run logged SV1 and SV3 on dev **and** eval in one job file, as P11 did. The eval variant is still chosen from dev only, by `scripts/p12_analysis.py --stage freeze`, before any eval metric is computed.
+- **B05 variant:** each Bedrock verifier runs the injection jobs under its frozen variant only. Local Mistral-7B is not run on injected pairs; its approval covers clean matched pairs only.
+- **Timing:** written before `frozen_p12.json` existed. No dev or eval accuracy of any P12 verifier had been computed.
+
+### D-076 · 2026-12-03 · Verifier replies with no final answer at the frozen maxTokens are failures, not retried — ACCEPTED (P12-B04)
+- **Observation:** one gpt-oss-120b eval call (`gsm8k_test_000611`, order BA) spent its full 2,048-token cap on reasoning and returned no final-text block. The adapter classified it `empty_output`, ledgered it and charged it.
+- **Rule (same for all models and stages):**
+  - such a job is a **verifier failure**;
+  - it is not retried (a retry would be an extra, unplanned sample) and the frozen cap is not raised;
+  - in AMTV replay it is `unresolved` (the P11 `LogSV` behaviour for a missing decision), so the controller asks for the third sample;
+  - in H12-1 it counts as unresolved → first, so failures count against the verifier and are not dropped.
+- **Reporting:** per-model failure counts are reported (`p12_audit.json`, cost and qualification reports).
+
+### D-077 · 2026-12-03 · Strong-model generation: prompt-only JSON artifacts; lenient-parse sensitivity — ACCEPTED (P12-B04)
+- **Observation (debug run, partial data):** Mistral Large 3 returned `invalid_output` on 226 of 900 generation runs. In every case inspected, the reply is a complete JSON object whose `reasoning` string contains raw newline characters, which strict JSON forbids. P11's local pools never hit this, because vLLM enforced the schema server-side (`server_json_schema`); Converse has no equivalent (protocol §7, "prompt-only JSON").
+  - gpt-oss-120b: 18 invalid outputs of other kinds.
+  - DeepSeek V3.2: 3 invalid outputs, 2 of them at the token cap.
+- **Primary analysis (unchanged):** the as-run outcome, where an invalid output is a failure, exactly as in P7–P11. H12-4 uses the frozen primary strong model (gpt-oss-120b).
+- **Sensitivity analysis (added, labelled `_lenient`):**
+  - only for runs that ended `invalid_output`, the last reply is re-parsed with `json.loads(strict=False)`. This tolerates control characters only and invents nothing.
+  - the `answer` string is scored by the official `evaluators.registry.evaluate`.
+  - it is reported alongside, never in place of, the primary analysis, and it is excluded from the dominance rule.
+- **Debug-run disclosure (as D-069):** the eval stage was run on partial B05 and generation data, writing to scratch only, to debug the code. This happened after `frozen_p12.json` was written. Primaries, frozen variants, the primary strong model and the tests were not changed.
+
+### D-078 · 2026-12-03 · Two presentation fixes in the P12 analysis after the first final run — ACCEPTED (P12-B06)
+- **Pareto frontiers:** the evaluation-only oracle (cost 0, highest accuracy) and the `_lenient` sensitivity rows were removed from the frontier computation. The first run listed only the oracle, which is not deployable.
+- **Latency column:** `mean_lat_ms` is defined as Bedrock latency per task. The `single` and `executor_alone` rows had carried *local* vLLM latency. They now carry 0, as every other local-only policy does. Local latency is not mixed with Bedrock latency.
+- **Unchanged:** accuracies, every primary test, the Holm results and the decision flags. Both runs had identical `primary`, `primary_holm` and `decision` blocks.
+- **Addendum (same block, before the reports were finalized):**
+  - AMTV Bedrock latency now comes from the ledger's per-attempt `wall_ms`, measured inside the client after the concurrency slot is acquired. The runner's per-job timer included queueing.
+  - Mean $ per task is kept to 6 decimals; it was 4.
+  - Primaries, Holm results, decisions, H12-1 and injection are byte-identical across the runs.
+
+### D-074 · 2026-12-03 · Bedrock generation backend for strong-model baselines — ACCEPTED (P12-B04; recorded late, at G12)
+- **What:** `ModelConfig.backend` gains `bedrock_converse`. Its settings (region, prices, price status, concurrency, retries, `send_top_p`) live in the existing `serving` map, so no new hashed field is added and every earlier config hash is unchanged.
+- **Configs:** `configs/models/bedrock-*.yaml` and `configs/experiments/p12_*_gen.yaml`, using the frozen `v1` single-agent prompt, `strict_json`, temperature 0.7, top-p 0.8, and the p11_eval subset × 3 repetitions. Converse has no seed.
+- **Ledgers:** one per model (`ledger_gen_<model>.jsonl`), so three concurrent processes never append to one file.
+- **Late record:** the configs and code cited D-074 from about 9:50 PM ET, but this entry was written only during G12 finalization. The content matches what was run.
+
+### D-079 · 2026-12-03 · Frozen runner restored; Bedrock client injected through `client_factory` — ACCEPTED (P12-B07)
+- **Finding (G12 audit):** `data/manifests/main_study_v1.sha256` (P6 freeze) checksums `src/multiagentfailbench/experiments/runner.py`. P12 had added a 4-line `bedrock_converse` branch to `build_client`, so the P6 check read 36/37.
+- **Fix:** `runner.py` is restored byte-for-byte (P6 back to 37/37). The Bedrock client is now injected through the runner's existing `client_factory` argument by `scripts/p12_gen_run.py`, using the same `build_bedrock_client` function the generation runs used.
+- **Effect on results:** none. The generation namespaces, traces and ledgers are unchanged. A resume through the wrapper found 900/900 runs complete and made 0 calls. The removed branch only dispatched to the same constructor.
+- **Lesson:** before editing `src/`, check the frozen-package checksum list.

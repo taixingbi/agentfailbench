@@ -44,7 +44,7 @@ class ConfigError(ValueError):
 
 class ModelConfig(FrozenModel):
     name: str = Field(pattern=ID_PATTERN)
-    backend: Literal["mock", "openai_compat"]
+    backend: Literal["mock", "openai_compat", "bedrock_converse"]
     model_id: str
     model_revision: str | None = None
     tokenizer_revision: str | None = None
@@ -58,6 +58,13 @@ class ModelConfig(FrozenModel):
 
     @model_validator(mode="after")
     def _backend_fields(self) -> ModelConfig:
+        if self.backend == "bedrock_converse":
+            # P12 (D-074): Bedrock settings live in `serving` so no new hashed field is added.
+            need = {"region", "price_input_per_m", "price_output_per_m", "price_status"}
+            if missing := need - set(self.serving):
+                raise ValueError(f"bedrock_converse backend requires serving.{sorted(missing)}")
+            if self.base_url_env or self.mock is not None:
+                raise ValueError("bedrock_converse takes no base_url_env or mock script")
         if self.backend == "openai_compat":
             if not self.base_url_env:
                 raise ValueError("openai_compat backend requires base_url_env")

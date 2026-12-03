@@ -47,3 +47,13 @@ See `docs/p10_novelty_update.md`. Summary of the changes:
 See `docs/p11_novelty_update.md`, which is generated from `results/tables/p11/p11_analysis.json`. Summary of the changes:
 - **C6** is added: a matched-budget, fault-injected evaluation of a non-rewriting adaptive multi-tier verification design. It carries a negative headline against adaptive self-consistency.
 - Every AMTV component is established prior work and is **not** claimed.
+
+## P12 update (2026-12-03)
+
+See `docs/p12_final_report.md`, rendered from `results/tables/p12/p12_analysis.json`. Summary of the changes:
+- **C7 is added (negative headline, follow-up on the P11 tasks):**
+  - larger Bedrock verifier backbones select better on identical frozen pairs, but this is not Holm-significant;
+  - they do not make AMTV beat adaptive self-consistency;
+  - strong-model direct generation or adaptive self-consistency is at least as accurate per provider dollar.
+- **C6 is strengthened:** the P11 limitation is not explained by verifier size.
+- **Not claimed:** a parameter-count scaling law; an efficient system improvement; any confirmatory P12 effect.

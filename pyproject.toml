@@ -15,6 +15,11 @@ dependencies = [
 [project.scripts]
 multiagentfailbench = "multiagentfailbench.cli:app"
 
+[project.optional-dependencies]
+bedrock = [
+    "boto3>=1.35",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8",

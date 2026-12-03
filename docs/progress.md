@@ -667,3 +667,32 @@ Reports: `docs/p11_g11_report.md` and `docs/p11_final_report.md`.
 - D-066: the freeze runs per model and is write-once.
 - D-067: Mistral injection uses a structural applicability subset.
 - D-068: the live pilot ran clean on its third attempt; 14 calls were wasted.
+
+## P12: Stronger verifier scaling validation (complete; G12 — see `docs/p12_g12_report.md`)
+
+**Authorization:**
+- P12 brief received 9:29 PM ET on 2026-12-02.
+- Full owner authorization (D-072) at about 9:46 PM: root credentials of the personal account, no monetary or call ceiling, all five models, and 572 local GPU calls.
+
+**Protocol:** `docs/p12_protocol.md`, frozen v1 before the first Bedrock call (D-073).
+**State:** `results/tables/p12/state.json`. Times are ET; machine logs stay in UTC.
+
+| Block | ETA | Actual (ET) | Status | Bedrock calls | Input / output tokens | $ |
+|---|---|---|---|---:|---:|---:|
+| B01 preflight | 10–15 min (revised: + owner decision) | 9:29–9:48 PM | PASS | 20 | 11.5K / 5.3K | 0.01 |
+| B02 adapter | 15–25 min | 9:37–9:52 PM | PASS (offline tests; live at smoke) | 0 | — | — |
+| B03 dev qualification + local Mistral-7B matched pairs | 20–40 min | 9:48–9:54 PM | PASS | 1,240 (+572 local) | 1.66M / 0.22M | 0.97 |
+| B04 eval verification + strong-model generation | 30–60 min | 9:50–10:14 PM | PASS | 3,510 | 3.44M / 0.70M | 2.59 |
+| B05 failure injection | 30–60 min | 9:58–10:15 PM | PASS | 4,768 | 5.00M / 0.72M | 2.99 |
+| B06 analysis and figures | 10–20 min | 9:58–10:20 PM | PASS | 0 | — | — |
+| B07 paper and G12 | 15–30 min | 10:20–10:26 PM | PASS | 0 | — | — |
+
+**Total:** 9,538 Bedrock calls, $6.56; 572 local GPU calls (traffic clean). The runaway guard was never approached.
+
+**Results:** `docs/p12_final_report.md`.
+- **Selection:** larger verifiers select better, .79–.85 vs .60–.63 on one-correct pairs. Not Holm-significant (n = 48).
+- **H12-2:** AMTV(gpt-oss-120b) − ASC = +.013 [−.017, .043]. **The P11 negative finding persists.**
+- **Generation:** strong-model direct answering (.797) and its ASC (.810) are at least as accurate as any AMTV configuration.
+- **Faults:** placebo-controlled fault damage within AMTV is .049 with the local 7B verifier vs .011–.021 with Bedrock verifiers. H12-5 is not Holm-significant.
+
+**Deviations:** D-072, D-073, D-075, D-076, D-077, D-078, D-079 (frozen runner restored).

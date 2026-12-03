@@ -1,0 +1,16 @@
+# P12 (D-074) Bedrock Converse generation backend. Prices: see configs/p12/bedrock_models.yaml.
+# Credentials: AWS default chain (owner-authorized, D-072). No endpoint or secret is stored here.
+name: bedrock_mistral_large_3
+backend: bedrock_converse
+model_id: mistral.mistral-large-3-675b-instruct
+serving:
+  provider: aws-bedrock
+  api: converse
+  region: us-east-1
+  price_input_per_m: 0.50
+  price_output_per_m: 1.50
+  price_status: verified_page
+  max_concurrency: 4
+  max_retries: 2
+  send_top_p: true
+request_timeout_s: 180

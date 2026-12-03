@@ -1,0 +1,16 @@
+# P12 (D-074) Bedrock Converse generation backend. Prices: see configs/p12/bedrock_models.yaml.
+# Credentials: AWS default chain (owner-authorized, D-072). No endpoint or secret is stored here.
+name: bedrock_gpt_oss_120b
+backend: bedrock_converse
+model_id: openai.gpt-oss-120b-1:0
+serving:
+  provider: aws-bedrock
+  api: converse
+  region: us-east-1
+  price_input_per_m: 0.309
+  price_output_per_m: 1.236
+  price_status: upper_bound_unverified
+  max_concurrency: 4
+  max_retries: 2
+  send_top_p: true
+request_timeout_s: 180

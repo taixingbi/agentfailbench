@@ -1,0 +1,16 @@
+{
+ "analysis_rerun_identical": true,
+ "p12_paper_blocks_check": true,
+ "p11_paper_section_check": true,
+ "p9_paper_check": true,
+ "audit_ok": true,
+ "historical_ok": true,
+ "tests": "345 passed in 11.95s",
+ "tests_passed": true,
+ "lint": "clean",
+ "lint_ok": true,
+ "figures": 10,
+ "deliverables_missing": [],
+ "deliverables_present": "10/10 reports/tables, 10 figures",
+ "all_ok": true
+}

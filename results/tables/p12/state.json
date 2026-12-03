@@ -1,0 +1,94 @@
+{
+ "phase": "P12",
+ "updated_utc": "2026-12-03T03:26:38Z",
+ "authorization": "user P12 brief + full authorization (root creds, us-east-1, no fixed $ ceiling; runaway guard $400 / 30,000 calls)",
+ "blocks": {
+  "B01": {
+   "name": "Bedrock preflight",
+   "eta": "10\u201315 min",
+   "revised_eta": "+ owner action (root/budget)",
+   "start_et": "21:29",
+   "end_et": "21:48:27",
+   "status": "PASS",
+   "bedrock_calls": 20,
+   "in_tok": 11522,
+   "out_tok": 5283,
+   "usd": 0.0118,
+   "note": "CPU part 21:29\u201321:45; blocked on owner decision; smoke 21:48:09\u201321:48:27"
+  },
+  "B02": {
+   "name": "Bedrock adapter",
+   "eta": "15\u201325 min",
+   "start_et": "21:37",
+   "end_et": "21:52",
+   "status": "PASS",
+   "bedrock_calls": 0,
+   "note": "offline tests 21:37\u201321:45; live-verified at smoke; generation backend added 21:50\u201321:52"
+  },
+  "B03": {
+   "name": "Strong-verifier qualification (dev) + local Mistral-7B matched pairs",
+   "eta": "20\u201340 min",
+   "start_et": "21:48:51",
+   "end_et": "21:54",
+   "status": "PASS",
+   "bedrock_calls": 1240,
+   "in_tok": 1662160,
+   "out_tok": 220941,
+   "usd": 0.9672,
+   "local_gpu_calls": 572
+  },
+  "B04": {
+   "name": "Verifier scaling comparison (eval SV + strong generation)",
+   "eta": "30\u201360 min",
+   "start_et": "21:50:08",
+   "end_et": "22:14:14",
+   "status": "PASS",
+   "bedrock_calls": 3510,
+   "in_tok": 3440631,
+   "out_tok": 704505,
+   "usd": 2.5872
+  },
+  "B05": {
+   "name": "Failure-injection validation",
+   "eta": "30\u201360 min",
+   "start_et": "21:57:57",
+   "end_et": "22:14:36",
+   "status": "PASS",
+   "bedrock_calls": 4768,
+   "in_tok": 5003804,
+   "out_tok": 715681,
+   "usd": 2.9942
+  },
+  "B06": {
+   "name": "Accuracy\u2013cost and scaling analysis",
+   "eta": "10\u201320 min",
+   "start_et": "21:58",
+   "end_et": "22:20",
+   "status": "PASS",
+   "bedrock_calls": 0
+  },
+  "B07": {
+   "name": "Paper integration and G12",
+   "eta": "15\u201330 min",
+   "start_et": "22:20",
+   "end_et": "22:26",
+   "status": "PASS",
+   "bedrock_calls": 0,
+   "note": "finalize: integrity_checks all_ok; D-079 runner restore"
+  }
+ },
+ "plan": "results/tables/p12/plan.json",
+ "protocol": {
+  "path": "docs/p12_protocol.md",
+  "status": "FROZEN v1",
+  "sha256": "64c72676644ea04cf0fc9b627cf64fec6297b90c9570518e2a08395241afb462",
+  "frozen_utc": "2026-12-03T02:48:03Z"
+ },
+ "totals": {
+  "bedrock_calls": 9538,
+  "usd": 6.5604,
+  "local_gpu_calls": 572,
+  "runaway_guard": "never approached"
+ },
+ "g12": "PASS"
+}

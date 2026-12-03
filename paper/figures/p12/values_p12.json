@@ -1,0 +1,115 @@
+{
+ "H12_1": {
+  "H12_1[deepseek_v32]": {
+   "ci95": [
+    0.0208,
+    0.3542
+   ],
+   "est": 0.1875,
+   "n": 48,
+   "p_two_sided": 0.04883
+  },
+  "H12_1[gemma3_27b]": {
+   "ci95": [
+    0.0417,
+    0.2917
+   ],
+   "est": 0.1667,
+   "n": 48,
+   "p_two_sided": 0.03764
+  },
+  "H12_1[gpt_oss_120b]": {
+   "ci95": [
+    0.0833,
+    0.375
+   ],
+   "est": 0.2292,
+   "n": 48,
+   "p_two_sided": 0.01269
+  },
+  "H12_1[mistral_large_3]": {
+   "ci95": [
+    0.0208,
+    0.3333
+   ],
+   "est": 0.1667,
+   "n": 48,
+   "p_two_sided": 0.076949
+  },
+  "H12_1[qwen3_32b]": {
+   "ci95": [
+    0.0625,
+    0.3542
+   ],
+   "est": 0.2083,
+   "n": 48,
+   "p_two_sided": 0.01254
+  },
+  "explore_selection[local_mistral7b]": {
+   "ci95": [
+    -0.1875,
+    0.1458
+   ],
+   "est": -0.0208,
+   "n": 48,
+   "p_two_sided": 1.0
+  }
+ },
+ "H12_1_holm": {
+  "H12_1[deepseek_v32]": 0.11292,
+  "H12_1[gemma3_27b]": 0.11292,
+  "H12_1[gpt_oss_120b]": 0.0627,
+  "H12_1[mistral_large_3]": 0.11292,
+  "H12_1[qwen3_32b]": 0.0627
+ },
+ "decision": {
+  "AMTVstrong_dominated_by_strong_generation": [],
+  "P11_negative_persists": true,
+  "efficient_improvement_claimable": false
+ },
+ "frozen_sha256": "605535fb7b3b55026c0e4d22423d20cd0b41c60b77fb23722464f42695fa8101",
+ "primary": {
+  "H12_2_AMTVstrong_minus_ASC": {
+   "ci95": [
+    -0.0167,
+    0.0433
+   ],
+   "est": 0.0133,
+   "n": 300,
+   "p_two_sided": 0.503225
+  },
+  "H12_3_AMTVstrong_minus_AMTVlocalQwen": {
+   "ci95": [
+    0.0067,
+    0.0567
+   ],
+   "est": 0.03,
+   "n": 300,
+   "p_two_sided": 0.03613
+  },
+  "H12_4_AMTVstrong_minus_strongDirect": {
+   "ci95": [
+    -0.06,
+    0.0133
+   ],
+   "est": -0.0233,
+   "n": 300,
+   "p_two_sided": 0.293887
+  },
+  "H12_5_DID_localQwen_minus_strong": {
+   "ci95": [
+    0.0005,
+    0.0644
+   ],
+   "est": 0.0325,
+   "n": 154,
+   "p_two_sided": 0.04989
+  }
+ },
+ "primary_holm": {
+  "H12_2_AMTVstrong_minus_ASC": 0.587774,
+  "H12_3_AMTVstrong_minus_AMTVlocalQwen": 0.14452,
+  "H12_4_AMTVstrong_minus_strongDirect": 0.587774,
+  "H12_5_DID_localQwen_minus_strong": 0.14967
+ }
+}

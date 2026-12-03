@@ -1,0 +1,55 @@
+# P12 Bedrock verifier models (draft until B01 smoke + spending approval).
+# Catalog: taixingbi/bedrock-runtime@9170c0000b75008d3142e0b17d1336c7c170131e, models.json sha256
+# c2304cb28594bb3ad37dea852de10ce5dc6ae2d93646402e4e544be1ec072ffb (verified 2026-12-02 under ROOT
+# credentials; access must be re-verified under the non-root P12 identity).
+# Prices: USD per 1M tokens, us-east-1 on-demand Standard, read from https://aws.amazon.com/bedrock/pricing/
+# on 2026-12-03 (UTC). `upper_bound_unverified` = no us-east-1 row found; the figure is 2x the highest
+# row seen for that model on the page (Sydney Standard / US model-customization inference) and is
+# used only for budgeting. Ledger cost for those models is labelled with the same status.
+draft: true
+region: us-east-1
+api: bedrock-runtime converse
+reasoning_note: >-
+  Converse usage reports inputTokens/outputTokens; reasoning tokens are counted (and billed) inside
+  outputTokens where a model emits them. Worst-case budgets therefore assume every call hits maxTokens.
+
+models:
+  qwen3_32b:
+    model_id: qwen.qwen3-32b-v1:0
+    tier: medium
+    priority: 1
+    price: {input_per_m: 0.40, output_per_m: 1.56, status: upper_bound_unverified}
+    may_reason: true
+  gpt_oss_120b:
+    model_id: openai.gpt-oss-120b-1:0
+    tier: strong
+    priority: 1
+    price: {input_per_m: 0.309, output_per_m: 1.236, status: upper_bound_unverified}
+    may_reason: true
+  mistral_large_3:
+    model_id: mistral.mistral-large-3-675b-instruct
+    tier: strong
+    priority: 1
+    price: {input_per_m: 0.50, output_per_m: 1.50, status: verified_page}
+    may_reason: false
+  deepseek_v32:
+    model_id: deepseek.v3.2
+    tier: strong
+    priority: 1
+    price: {input_per_m: 0.62, output_per_m: 1.85, status: verified_page}
+    may_reason: true
+  gemma3_27b:
+    model_id: google.gemma-3-27b-it
+    tier: medium
+    priority: 2   # optional: dropped first under budget pressure (P12 spec)
+    price: {input_per_m: 0.23, output_per_m: 0.38, status: verified_page}
+    may_reason: false
+
+# maxTokens caps (final answer + any reasoning). Higher for models that may reason.
+max_tokens:
+  verify: {non_reasoning: 512, reasoning: 2048}
+  generate: {non_reasoning: 1024, reasoning: 3072}
+
+concurrency: {initial: 2, max: 4}
+timeout_s: 120
+max_retries: 2

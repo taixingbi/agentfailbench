@@ -1,0 +1,50 @@
+{
+ "identity_type": "root (owner-authorized, D-072)",
+ "stage": "eval",
+ "results": [
+  {
+   "model": "qwen3_32b",
+   "done": 81,
+   "errors": 0,
+   "skipped": 0,
+   "budget_stop": false,
+   "out": "results/raw/p12_sv/qwen3_32b_eval/live/sv.jsonl"
+  },
+  {
+   "model": "gemma3_27b",
+   "done": 81,
+   "errors": 0,
+   "skipped": 0,
+   "budget_stop": false,
+   "out": "results/raw/p12_sv/gemma3_27b_eval/live/sv.jsonl"
+  },
+  {
+   "model": "gpt_oss_120b",
+   "done": 80,
+   "errors": 1,
+   "skipped": 0,
+   "budget_stop": false,
+   "out": "results/raw/p12_sv/gpt_oss_120b_eval/live/sv.jsonl"
+  },
+  {
+   "model": "mistral_large_3",
+   "done": 81,
+   "errors": 0,
+   "skipped": 0,
+   "budget_stop": false,
+   "out": "results/raw/p12_sv/mistral_large_3_eval/live/sv.jsonl"
+  },
+  {
+   "model": "deepseek_v32",
+   "done": 81,
+   "errors": 0,
+   "skipped": 0,
+   "budget_stop": false,
+   "out": "results/raw/p12_sv/deepseek_v32_eval/live/sv.jsonl"
+  }
+ ],
+ "ledger_calls": 2070,
+ "ledger_spent_usd": 1.5613,
+ "remaining_usd": 398.4387,
+ "wall_s": 183.2
+}

@@ -3,12 +3,14 @@
 Research infrastructure for studying how localized failures propagate through multi-agent LLM workflows, and how recovery performs under fixed resource budgets.
 
 **Status (2026-12-02):**
-- **P0–P10 complete** (Gates G1–G10 passed). P9: `docs/p9_final_report.md`; P10: `docs/p10_g10_report.md`.
+- **P0–P12 complete** (Gates G1–G12). P9: `docs/p9_final_report.md`; P10: `docs/p10_g10_report.md`.
 - **Confirmatory study (P7, locally preregistered `main-study-v1`):** validated factual corruption of an inter-agent message lowers success vs a meaning-preserving placebo:
   - by .157 at executor→verifier;
   - by .070 at planner→executor (Holm-significant).
 - **Exploratory study (P8):** verifier reliability, topology, budget-constrained selective recovery, risk prediction, placebo robustness.
-- **Scope:** two 7B models (Qwen2.5-7B-Instruct; Mistral-7B-Instruct-v0.3 replication in P10). P11 (Adaptive Multi-Tier Verification) is design only.
+- **P11 (complete, G11):** adaptive multi-tier verification did not beat adaptive self-consistency.
+- **P12 (complete, G12):** five larger Bedrock verifiers select better but do not change that, and strong-model generation is at least as accurate per provider dollar (`docs/p12_final_report.md`).
+- **Scope:** candidate generation by two local 7B models (Qwen2.5-7B-Instruct; Mistral-7B-Instruct-v0.3); P12 adds Bedrock verifiers and strong-model baselines (optional extra: `uv sync --extra bedrock`).
 - See `docs/progress.md`, `PLAN.md` and `docs/p9_reproducibility.md`.
 
 ## Quickstart (offline, no GPU)
@@ -48,4 +50,5 @@ For a real vLLM endpoint, copy `.env.example` to `.env` and export the `AFB_*_BA
 | `docs/rl_followup_design.md` | Follow-up proposal (design only) |
 | `paper/multiagentfail_draft.md`, `paper/figures/` | Paper draft; generated figures and tables |
 | `PLAN.md` | Reconstructed, versioned master plan |
+| `docs/paper_portfolio.md`, `papers/portfolio.yaml` | Platform → paper portfolio (A–E): claim homes, evidence, status |
 # multiagentfailbench

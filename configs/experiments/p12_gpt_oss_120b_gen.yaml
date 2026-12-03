@@ -1,0 +1,25 @@
+# P12-B04 (D-073/D-074): strong-model direct answering (rep 0) and independent resampling (reps 0-2)
+# on the 300 p11_eval tasks. Frozen v1 single-agent prompt; prompt-only JSON (Converse has no schema).
+name: p12_gpt_oss_120b_gen
+description: "P12 strong-model generation baseline (openai.gpt-oss-120b-1:0)"
+conditions:
+  - {id: b0_single, agents: [single]}
+repetitions: 3
+model: configs/models/bedrock-gpt_oss_120b.yaml
+prompt_set: v1
+output_policy: strict_json
+sampling:
+  temperature: 0.7
+  top_p: 0.8
+  max_tokens: 3072
+seed: 20261231
+limits:
+  max_agent_calls: 3
+  max_duration_s: 900
+max_concurrency: 4
+sandbox_concurrency: 4
+tasks:
+  tasks_path: data/p11/tasks.jsonl
+  references_path: data/p11/references.jsonl
+  subset_manifest: data/manifests/p11_split.json
+  subset: p11_eval
