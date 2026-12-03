@@ -41,3 +41,9 @@ See `docs/p10_novelty_update.md`. Summary of the changes:
 - **C5** is qualified as prompt- and pairing-dependent.
 - **Selective recovery** is partially supported: +.060 [.020, .100] over no verifier at +2 calls, driven by a same-model resample.
 - **Cross-model** is no longer blocked: two 7B families, with a serving-version confound.
+
+## P11 update (2026-12-03)
+
+See `docs/p11_novelty_update.md`, which is generated from `results/tables/p11/p11_analysis.json`. Summary of the changes:
+- **C6** is added: a matched-budget, fault-injected evaluation of a non-rewriting adaptive multi-tier verification design. It carries a negative headline against adaptive self-consistency.
+- Every AMTV component is established prior work and is **not** claimed.

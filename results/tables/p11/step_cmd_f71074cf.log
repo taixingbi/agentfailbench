@@ -1,0 +1,20 @@
+{
+  "namespace": "results/raw/p11_inj_qwen_pilot/b92486e5abf3",
+  "planned_branches": 360,
+  "executable": 283,
+  "already_completed": 0,
+  "executed": 283,
+  "remaining": 0,
+  "traffic": {
+    "samples": 9,
+    "sample_errors": 0,
+    "counter_start": 255801,
+    "counter_end": 256238,
+    "counter_delta": 437,
+    "own_calls": 437,
+    "unexplained_requests": 0,
+    "max_running": 8.0,
+    "max_waiting": 0.0,
+    "clean": true
+  }
+}

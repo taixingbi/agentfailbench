@@ -21,6 +21,7 @@ data/pilot/
 data/main/
 data/p8/
 data/p10/
+data/p11/
 results/raw/
 results/processed/
 *.tmp
@@ -31,3 +32,10 @@ results/processed/
 *.gguf
 
 .DS_Store
+
+# P11 derived records / SV job files (contain task text and candidate views; regenerable from
+# results/raw via scripts/p11_records.py, p11_inj_records.py, p11_sv_jobs.py, p11_inj_sv_jobs.py;
+# sha256 kept in results/tables/p11/p11_checksums.sha256) -- D-070
+results/tables/p11/jobs_*.jsonl
+results/tables/p11/*records*.json
+results/tables/p11/*.out

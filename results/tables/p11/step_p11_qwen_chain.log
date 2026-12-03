@@ -1,0 +1,31 @@
+{"preflight": {"ok": true, "checks": {"engine_version": true, "model_served": true, "max_model_len": true}, "engine_version": "0.17.1"}}
+{
+ "session": "20261202T234111Z",
+ "config_hash": "sha256:b9da6899b54ada26b4cb109ca17b9ec16db7548b18893f23ffa6162d6190c063",
+ "executed": 500,
+ "own_calls": 1500,
+ "input_tokens_server_reported": 1567415,
+ "output_tokens_server_reported": 146344,
+ "calls_server_reported": 1500,
+ "calls_usage_unavailable": 0,
+ "traffic": {
+  "samples": 47,
+  "sample_errors": 0,
+  "counter_start": 251350,
+  "counter_end": 252850,
+  "counter_delta": 1500,
+  "own_calls": 1500,
+  "unexplained_requests": 0,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": true
+ },
+ "error": null,
+ "summary": {
+  "namespace_dir": "results/raw/p11_qwen_chain/b9da6899b54a",
+  "planned": 500,
+  "already_completed": 0,
+  "executed": 500,
+  "remaining": 0
+ }
+}

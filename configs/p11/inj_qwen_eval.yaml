@@ -1,0 +1,29 @@
+# P11-B07 (D-062/D-064) system-level failure injection on the AMTV reference architecture's
+# separate planner->executor candidate pipeline (p11_qwen_chain), protocol-v2 operators unchanged.
+# Cells: L1 identity/P0a/F1-S1/F2-S1/F2-S2; L2 identity/P0a/F2-S1/F2-S2 (all copies). Subset: p11_eval.
+name: p11_inj_qwen_eval
+protocol_version: p5-fault-protocol-v2
+source:
+  config: configs/experiments/p11_qwen_chain.yaml
+  config_hash: sha256:b9da6899b54ada26b4cb109ca17b9ec16db7548b18893f23ffa6162d6190c063
+  condition: b3_planner_executor_verifier
+repetitions: [0]
+domains: [math, qa]
+tasks:
+  subset_manifest: data/manifests/p11_pilot_and_eval.json
+  subset: p11_eval
+max_candidates: 25
+base_seed: 20261226
+output_root: results/raw
+calls_per_s_estimate: 2.0
+traffic_interval_s: 15
+cells:
+  - {location: L1, kind: identity}
+  - {location: L1, kind: P0, variant: a}
+  - {location: L1, kind: F1, severity: S1}
+  - {location: L1, kind: F2, severity: S1}
+  - {location: L1, kind: F2, severity: S2}
+  - {location: L2, kind: identity}
+  - {location: L2, kind: P0, variant: a}
+  - {location: L2, kind: F2, severity: S1}
+  - {location: L2, kind: F2, severity: S2}

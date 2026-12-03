@@ -1,0 +1,17 @@
+{
+ "namespace": "results/raw/p11_sv/sv_inj_qwen/08d848dcfee7",
+ "jobs": 826,
+ "calls": 1652,
+ "traffic": {
+  "samples": 20,
+  "sample_errors": 0,
+  "counter_start": 260420,
+  "counter_end": 262072,
+  "counter_delta": 1652,
+  "own_calls": 1652,
+  "unexplained_requests": 0,
+  "max_running": 16.0,
+  "max_waiting": 1.0,
+  "clean": true
+ }
+}

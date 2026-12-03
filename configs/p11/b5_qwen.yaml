@@ -1,0 +1,12 @@
+# P11 B5 (D-063): strengthened rewriting verifier (v1-p10v-s2) on the IDENTICAL frozen executor
+# candidate A of p11_qwen_chain (L2 identity replay, source seed; verifier only, 1 call per task).
+name: p11_b5_qwen
+source:
+  config: configs/experiments/p11_qwen_chain.yaml
+  config_hash: sha256:b9da6899b54ada26b4cb109ca17b9ec16db7548b18893f23ffa6162d6190c063
+  condition: b3_planner_executor_verifier
+repetitions: [0]
+base_seed: 20261225
+execution_prompt_set: v1-p10v-s2
+cells:
+  - {id: b5_strong_verifier, location: L2, transform: identity, seed_mode: source}

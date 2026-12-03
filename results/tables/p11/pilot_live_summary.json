@@ -1,0 +1,12 @@
+{
+ "tasks": 40,
+ "live_AMTV_sep_accuracy": 0.75,
+ "A_only_accuracy": 0.7,
+ "mean_extra_calls": 1.625,
+ "mean_total_calls_incl_A": 3.625,
+ "escalation_rate": 0.275,
+ "changed_from_A": 7,
+ "changed_A_correct_to_wrong": 1,
+ "changed_A_wrong_to_correct": 3,
+ "note": "analysis-only labels; computed after the controller finished; pilot40 dev tasks; descriptive only"
+}

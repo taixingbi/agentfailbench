@@ -1,0 +1,20 @@
+{
+ "analysis_rerun_identical": true,
+ "paper_section_check": true,
+ "p9_paper_check": true,
+ "p6": "37/37",
+ "p7": "9/9",
+ "p8": "13/13",
+ "p10": "54/54",
+ "no_historical_diff": true,
+ "tags_intact": true,
+ "historical_ok": true,
+ "tests": "324 passed in 13.47s",
+ "tests_passed": true,
+ "lint": "clean",
+ "lint_ok": true,
+ "figures": 14,
+ "deliverables_missing": [],
+ "deliverables_present": "13/13 reports, 14 figures",
+ "deliverables_ok": true
+}

@@ -1,0 +1,20 @@
+{
+  "namespace": "results/raw/p11_inj_mistral_eval/79e207bc8825",
+  "planned_branches": 2682,
+  "executable": 2119,
+  "already_completed": 0,
+  "executed": 2119,
+  "remaining": 0,
+  "traffic": {
+    "samples": 99,
+    "sample_errors": 0,
+    "counter_start": 28882,
+    "counter_end": 32114,
+    "counter_delta": 3232,
+    "own_calls": 3232,
+    "unexplained_requests": 0,
+    "max_running": 8.0,
+    "max_waiting": 0.0,
+    "clean": true
+  }
+}

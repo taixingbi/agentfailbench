@@ -435,3 +435,76 @@ Status: **PROPOSED** means it awaits PI confirmation; **ACCEPTED** means it has 
 - **Window extension:** the remaining CPU work ran after the 8-hour window under the user's explicit extension. No model calls after 10:11 AM ET.
 - **P9 claim-check result:** accidentally overwritten by a re-run, then restored from `p9-g9-pass`. P10 checks write to `results/tables/p10/`.
 - **P11 (Adaptive Multi-Tier Verification):** design only (`docs/p11_design_adaptive_multitier_verification.md`); not implemented or executed.
+
+### D-062 · 2026-12-02 · P11 protocol frozen (`p11-protocol-v1`) — ACCEPTED (P11-B01)
+- **Scope:** a new, separate study. P0–P10 are unchanged.
+- **Split:** P11 split of 500 tasks (dev 200 / eval 300), disjoint from all prior task IDs.
+- **Primaries:**
+  - **H11-1:** AMTV-sep vs budget-matched adaptive self-consistency.
+  - **H11-2:** damage of B4 vs AMTV.
+  - **H11-3:** placebo-controlled F2 degradation, B4 vs AMTV.
+  - Holm over the three.
+- **Strong verifiers:** non-rewriting SV1 (discrete), SV2 (score-token expectation, LLM-as-a-Verifier style) and SV3 (multi-criteria), with order counterbalancing. The frozen strong verifier is chosen on dev.
+- **Controller:** deterministic; selects only existing candidates.
+- **Failure injection:** L1/L2 use the protocol-v2 operators. L3 mutates only the strong verifier's copy. L4 is an offline control-plane simulation (labelled). L5 is not applicable.
+- **Threshold rules** are frozen now; their values are fixed on dev in B06.
+- **Literature:** SELENE could not be found and is not cited.
+
+### D-063 · 2026-12-02 · AMTV reference architecture and branch prompt-set override — ACCEPTED (P11-B02)
+- **Package:** `amtv/` implements the ten interfaces.
+- **Invariants:** no rewriting, preserved immutable candidates, independent resamples, no oracle inputs, hard budgets, order counterbalancing.
+- **Branch-runner override:** `execution_prompt_set` lets B5 (strengthened verifier) run on the identical frozen candidate. It is hash-neutral when unset (P8/P10 hashes verified unchanged).
+
+### D-065 · 2026-12-02 · Traffic residual −1 in b5_qwen is a server-rejected request, not background traffic — ACCEPTED (P11-B05)
+- **Observation:** for `p11_b5_qwen/553e3733fe92` the monitor reported `counter_delta` 499 against 500 own agent calls (`clean: false`, residual −1).
+- **Cause:** run `p8b_52feef3491e2ba0e` sent a strengthened-verifier prompt that exceeded `max_model_len`. vLLM rejected it (`context_length`), so it never counted as a successful request. The runner still counts the attempt as one agent call. The sum of `server_reported_calls` is 499, which equals the counter delta.
+- **Rule:** a negative residual exactly matched by server-rejected requests is reconciled. A positive residual (foreign traffic) is still a stop condition. The run is kept as `model_failure` and scored as a B5 failure. Nothing is re-run.
+
+### D-066 · 2026-12-03 · Per-model, write-once threshold freeze — ACCEPTED (P11-B04)
+- `p11_analysis.py --stage freeze` now freezes each model separately. A model is frozen only once **all** of its dev strong-verifier jobs are logged. It is never rewritten afterwards, and the file hash is recomputed when a model is added.
+- **Why:** the Qwen dev logs finished about 30 min before the Mistral ones. Freezing per model lets node 1 start the Qwen-dependent jobs (heterogeneous SV, live pilot, injected SV) without waiting.
+- **Unchanged:** the selection rules (protocol §5 and §7), the use of dev data only, and the rule that each model's thresholds are fixed before any eval analysis of that model.
+- **Qwen frozen at 2026-12-03T00:22:02Z:**
+  - frozen SV variant: SV3 (dev one-correct accuracy SV1 .639, SV2 .639, SV3 .656; light rule .443);
+  - qualified over the light rule;
+  - τ not applicable;
+  - ASC k_max 5.
+
+### D-067 · 2026-12-03 · Mistral injection: structural applicability filter for sources that never reached an edge — ACCEPTED (P11-B07)
+- **Problem:** `experiment inject` for `inj_mistral_eval` stopped while planning (`run_092f74c496b1a03a: edge ('planner','executor') never reached`). The engine plans all 9 cells for each source run and raises an error if any edge is missing.
+- **Affected sources (2 of 300):**
+  - `gsm8k_test_000330`: the planner hit the length limit, so neither L1 nor L2 was reached.
+  - `hotpotqa_validation_5abbdd6955429931dba145b5`: the executor hit the length limit, so L2 was not reached.
+- **Fix:** a new subset manifest `data/manifests/p11_inj_mistral_eval.json` (`p11_eval_edge_reached`, 298 tasks) excludes these two. The exclusion uses trace structure only and never correctness. This is the same rule that `experiment replay` applies to sources that never reached the edge (D-0xx).
+- **Not chosen:** the engine was **not** changed. Adding a skipped-sources field would alter the serialized manifest of frozen P7/P10 injection namespaces.
+- **Effect:** the config hash of `configs/p11/inj_mistral_eval.yaml` changes. The failed attempt made no model calls and wrote no branch results.
+- **Context window:** Mistral's `max_model_len` is 4,096. The dry-run context check reports `feasible: false` (worst prompt about 3.4K tokens plus 768 output tokens). Any branch rejected for `context_length` is recorded as a model failure, and its traffic residual is reconciled as in D-065.
+
+### D-068 · 2026-12-03 · B06 live pilot: two aborted attempts before the clean run — ACCEPTED (P11-B06)
+- **Attempt 1** (00:25Z): a deadlock. The sync controllers ran on the default executor (`asyncio.to_thread`) and blocked waiting for model runs. Those runs then needed the same executor to score (`Scorer` → `asyncio.to_thread`), and all 14 workers were already waiting.
+  - 14 model calls completed and were counted by the server. No run was committed, because no trace reached `finish_run`.
+  - The process was stopped. Partial files and the stale lock are archived in `aborted_20261203T003108Z/`.
+- **Attempt 2** (00:32Z): failed instantly with 0 calls. The new executor variable shadowed the `pool` records dict. The files are archived in `aborted_20261203T003213Z/`.
+- **Fix:** the controllers now run on a dedicated `ThreadPoolExecutor` (`ctl_pool`).
+- **Attempt 3** (00:32:47–00:33:27Z) is the reported pilot:
+  - 40 tasks; 65 calls (43 generation + 22 strong verifier);
+  - counter delta 65 = own calls; controller extra calls = own calls;
+  - offline replay mismatches 0; budget respected (max 4 of 9); controller hash chain valid (131 events).
+- **Pilot calls in total:** 437 (injection pilot) + 14 (aborted) + 65 = **516**, under the 4,000 pilot limit.
+- The three attempts used the same planned runs and seeds. Attempt 3 is the first and only committed execution of those runs.
+
+### D-069 · 2026-12-03 · Eval-stage analysis additions after debug runs (primaries, thresholds and baselines unchanged) — ACCEPTED (P11-B08)
+- **Debug runs:** the eval stage was run twice on Qwen data and the Mistral non-injection data to debug the analysis and figure code, writing to scratch only. This happened after every threshold was frozen (D-066). The frozen file, the hypotheses, the policy definitions and the primary tests were **not** changed.
+- **Added descriptive or exploratory outputs, with no effect on any primary:**
+  1. **L3 clean comparator:** for the same escalating tasks, the clean strong-verifier decision and the paired faulted-minus-clean difference. Without it, L3 has no baseline (protocol §8 asks for the effect of the copy-only fault).
+  2. **Secondary paired comparisons:** 10 pre-listed contrasts per model, labelled exploratory, uncorrected, with 20,000 sign flips. The list covers every mandatory baseline contrast and the matched-call contrast, independent of the observed signs.
+- **Disclosure:** the observed secondary pattern (the SV tier adds about 0 over a third sample) was visible in the debug output before the list was written. The list is the complete set of baseline contrasts, not a selection, and is reported in full.
+
+### D-070 · 2026-12-03 · P11 derived record and job files are not committed — ACCEPTED (P11-B10)
+- **What is excluded:** `results/tables/p11/jobs_*.jsonl`, `*records*.json` and queue `*.out` logs, about 30 MB in total. These files contain task inputs and agent-visible candidate views.
+- **Why:** CLAUDE.md forbids committing large data and traces. The files can be regenerated deterministically from `results/raw`, which is git-ignored, using the P11 scripts.
+- **Integrity:** their SHA-256 hashes are recorded in `results/tables/p11/p11_checksums.sha256`.
+- **What is committed:** the analysis, report, audit and threshold JSON files, which hold no task text.
+- **Addendum (timing):**
+  - The B03 light-verification descriptives, including eval agreement and AUROC for the fixed key-match rule, were computed at about 2026-12-03T00:06Z, **before** the Qwen freeze at 00:22Z. The light rule has no tunable parameter, and the freeze rules (§5, §7) read only dev strong-verifier logs and dev pools. Those eval numbers therefore could not influence any frozen choice. The timing is disclosed for completeness.
+  - No eval policy accuracy was computed before the freezes.

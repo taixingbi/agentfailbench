@@ -625,3 +625,45 @@ All times are **New York (ET)**, 2026-12-02. Machine logs (`block_tracking.jsonl
 
 ### Next
 P11 (Adaptive Multi-Tier Verification) is designed but not authorized. It needs its own authorization.
+
+## P11: Adaptive Multi-Tier Verification and System-Level Failure Injection (complete; G11 PASS)
+
+**Authorization:** user P11 authorization on 2026-12-02.
+**Window:** 6:12 PM to 4:12 AM ET.
+**Limits:** 40,000 calls in total, 4,000 for the pilot, $0, no downloads, no infrastructure changes.
+**Protocol:** `docs/p11_protocol.md` (frozen; D-062).
+**State:** `results/tables/p11/state.json`. Times are ET; machine logs stay in UTC.
+
+| Block | ETA | Actual (ET) | Status | Calls |
+|---|---:|---|---|---:|
+| B01 protocol, split, literature | 10–20 min | 6:12–6:22 PM | PASS | 0 |
+| B02 reference architecture | 20–40 min | 6:22–6:25 PM | PASS | 0 |
+| Candidate pools (both nodes) | 40–60 min | 6:21–7:04 PM | done | 8,497 |
+| B5 strengthened verifier | 10 min | 6:56–7:10 PM | done | 998 |
+| B03 light verification | 20–40 min | 6:36–7:35 PM (waited on pools) | PASS | 0 |
+| B04 strong-verifier qualification and freeze | 30–60 min | 7:00–7:35 PM (Qwen frozen 7:22, Mistral 7:29) | PASS | 6,912 |
+| B05 controller (implemented in B02, frozen in B04) | — | — | PASS | 0 |
+| B06 pilot qualification | 30–60 min | 7:05–7:35 PM | PASS | 516 pilot |
+| Heterogeneous SV (Qwen judges Mistral) | 5 min | 7:22–7:25 PM | done | 714 |
+| B07 failure injection (with injected and L3 SV) | 60–90 min | 7:05–8:19 PM | PASS | 12,974 |
+| B08 matched-budget comparison | 30–60 min | 7:40–8:22 PM | PASS | 0 |
+| B09 budget analysis, controller feasibility | 20–40 min | 7:40–8:22 PM | PASS | 0 |
+| B10 figures, paper, audits, G11, final report | 60–120 min | 7:40–8:30 PM | PASS | 0 |
+
+**Total:** 30,174 of 40,000 calls; 516 of 4,000 pilot calls. Traffic is clean on both nodes; the one −1 residual is explained (D-065).
+
+**Results:**
+- **H11-1:** AMTV-sep minus ASC = −.017 [−.047, .010]. **Not supported**; ASC was also cheaper.
+- **H11-2:** damage under B4 minus damage under AMTV = +.114 [.062, .171]. **Supported.**
+- **H11-3:** placebo-controlled DID = +.080 [.031, .130]. **Supported**, with the same direction on Mistral.
+- **Exploratory:** the strong-verifier tier added no detectable accuracy over a third sample on either model.
+
+Reports: `docs/p11_g11_report.md` and `docs/p11_final_report.md`.
+
+**Completion:** P11 100%. Stopped after G11 and the final report. Not pushed.
+
+**Deviations so far:**
+- D-065: traffic residual −1, caused by a request the server rejected.
+- D-066: the freeze runs per model and is write-once.
+- D-067: Mistral injection uses a structural applicability subset.
+- D-068: the live pilot ran clean on its third attempt; 14 calls were wasted.

@@ -1,6 +1,6 @@
 # Placebo-Controlled Fault Injection in a Multi-Role LLM Workflow: Corrupted Handoffs, Harmful Verification, and the Limits of Selective Recovery
 
-*Working draft, 2026-12-02. The title is provisional; the working title "MultiAgent-Fail: Placebo-Controlled Reliability Evaluation and Selective Recovery in Multi-Agent LLM Workflows" was revised to match the findings.*
+*Working draft, 2026-12-03 (P11 added; Section 11c). The title is provisional; the working title "MultiAgent-Fail: Placebo-Controlled Reliability Evaluation and Selective Recovery in Multi-Agent LLM Workflows" was revised to match the findings.*
 
 ## Abstract
 
@@ -23,6 +23,10 @@ In exploratory follow-ups on a disjoint task split:
 - whether a recovery action would damage a correct answer was not predictable from runtime signals (AUROC ≈ 0.5).
 
 In a cross-model replication with Mistral-7B-Instruct-v0.3, run under the same frozen protocol, both primary effects replicate (executor→verifier .109 [.073, .147]; planner→executor .122 [.086, .158]), as does the context interaction (.125). Verifier harm turned out to be prompt-specific: a stricter verifier prompt made the verifier net-neutral (−.010 [−.060, .040]) but not beneficial. A selective-recovery pilot on new tasks beat removing the verifier by +.060 [.020, .100] at two extra calls, mostly by using an independent same-model resample. We release the protocol, frozen manifests and analysis code.
+
+<!-- P11-ABSTRACT-BEGIN -->
+In a separate, locally preregistered extension (P11; new disjoint split; thresholds frozen on 200 dev tasks before 300 eval tasks), we tested an adaptive multi-tier verification design (AMTV). An independent same-model resample triggers a non-rewriting, order-counterbalanced pairwise judge only on disagreement, and the controller only ever selects an existing candidate. AMTV did **not** outperform adaptive self-consistency (H11-1: −.017 [−.047, .010]; ASC was also cheaper). It reduced damage to correct executor answers relative to the rewriting verifier (H11-2: .114 [.062, .171]). It was more robust to injected handoff faults (placebo-controlled difference-in-differences .080 [.031, .130]). The judge tier itself added no detectable accuracy over a third sample for either model.
+<!-- P11-ABSTRACT-END -->
 
 ## 1. Introduction
 
@@ -65,6 +69,13 @@ We adopt this paired design and statistical machinery and do not claim it. We di
 - **Cost-aware routing and orchestration:** contextual bandits and RL (Router-R1, the Puppeteer orchestrator, CB-Orchestrator).
 
 We study a narrower question: single-step recovery decisions after a multi-role chain has produced a verified answer, with every action's outcome logged and damage to correct answers counted.
+
+**Weak-to-strong escalation and adaptive sampling (P11).** Several established methods route answers between verification tiers:
+- AutoMix: escalation after self-verification [ABS: arXiv:2310.12963].
+- Cheap-Check: weak vs strong verification with two-threshold accept/defer policies [ABS: arXiv:2602.17633].
+- Adaptive self-consistency with early stopping.
+
+P11's adaptive multi-tier design combines these established parts and claims no novelty for any of them. What P11 adds is narrow: a matched-budget comparison against adaptive self-consistency that counts damage to correct answers, evaluated under placebo-controlled system-level faults.
 
 ## 4. Problem Formulation
 
@@ -290,6 +301,48 @@ Candidate-conditioned acceptance was a weaker signal than independent solving, a
 
 We found no evidence of a sequential decision problem that would justify RL. The problem is single-step answer selection with a cost on gathering evidence (`docs/p10_rl_feasibility.md`).
 
+<!-- P11-SECTION-BEGIN -->
+## 11c. Adaptive Multi-Tier Verification under Matched Budgets and System-Level Faults (P11)
+
+**Design.** P11 is a new protocol (`docs/p11_protocol.md`) on a new split, disjoint from all earlier tasks: 200 dev and 300 eval tasks, half GSM8K and half HotpotQA. It is not part of the P7 confirmatory study. The reference architecture works as follows:
+1. Candidate A from the planner→executor chain.
+2. An independent same-model resample B, which never sees A.
+3. On answer-key disagreement, a **non-rewriting** pairwise strong verifier (SV), judged in both orders. Variants: discrete (SV1); score-token expectation in the style of LLM-as-a-Verifier (SV2); four-criterion (SV3).
+4. A third sample with majority vote if the SV is unresolved.
+5. A deterministic controller that can only select an existing candidate or abstain, under hard call budgets.
+
+Before any eval analysis, the SV variant, τ and the ASC k_max were frozen per model on dev: Qwen SV3, Mistral SV1, k_max 5. All policies are replayed through the same controller on identical logged candidate pools with exact costs. A live pilot on 40 dev tasks reproduced the replayed decisions exactly, and its calls reconciled with the server counters.
+
+**Light verification.** Disagreement with an independent resample detected a wrong executor answer with AUROC .791 on Qwen and .725 on Mistral. The chain's own verifier decision reached .607 and .574. Agreement is not correctness: 29 of 300 Qwen tasks agreed on a wrong answer.
+
+**Primary results** (Qwen, p11_eval, n = 300; Holm over three):
+
+| Hypothesis | Estimate [95% CI] | Holm p | Supported |
+|---|---|---:|---|
+| H11-1: AMTV-sep − ASC (accuracy) | −.017 [−.047, .010] | .361 | no |
+| H11-2: damage under B4 − damage under AMTV, given A correct | .114 [.062, .171] | <.001 | yes |
+| H11-3: placebo-controlled F2 effect, B4 − AMTV (DID) | .080 [.031, .130] | .004 | yes |
+
+- **Accuracy and cost.** AMTV-sep reached .743 [.693, .793] at 3.557 mean calls. ASC reached .760 [.713, .807] at 2.3 calls.
+- **Damage and robustness.** AMTV avoided most of the rewriting verifier's damage, and it degraded less under injected faults.
+- **Exploratory, uncorrected:**
+  - The SV tier added no detectable accuracy over a plain third sample: −.003 [−.033, .027] on Qwen, .000 [−.027, .027] on Mistral.
+  - AMTV beat the original chain by .130 [.083, .177] (Qwen) and .150 [.097, .203] (Mistral).
+  - AMTV beat the executor alone by .043 [.007, .080] (Qwen).
+  - For every AMTV configuration and both models, some self-consistency configuration (single, fixed or adaptive) reached at least the same accuracy at no more calls.
+
+**Fault injection.** The P7 operators were applied at L1 (plan) and L2 (candidate) of the P11 chains. AMTV consumes the delivered faulted candidate together with clean independent resamples. The placebo-controlled F2 success drop was .047 [−.009, .102] for the chain vs .013 [−.015, .040] for AMTV at L1, and .180 [.121, .236] vs .065 [.035, .096] at L2. Two further locations were tested:
+- **L3:** a mutated copy shown only to the SV, with the preserved original still selectable. Faulted − clean SV-decision success on the same tasks: L3/F2/S1: −.018 [−.105, .070]; L3/F2/S2: .000 [−.096, .096]; L3/P0/S0: .025 [.000, .062].
+- **L4:** a control-plane *simulation* that flips each resolved SV decision. It lowered SV-resolved success from .395 [.276, .500] to .197 [.105, .289]. This is an artificial channel fault, not a model failure.
+
+**Strong-verifier caveats.**
+- Every functional SV variant showed position preference in single orders (a first-position or score bias) and a non-zero dev rate of harmful selection.
+- Under the frozen single-token request, Mistral's first token is a bare space, so SV2 resolved 0 of 620 judgements. We report this rather than patch it after the fact.
+- **Live pilot** (40 dev tasks, descriptive): .750 vs .700 for the executor alone.
+
+**Reading.** In this setting, the useful part of multi-tier verification is the cheapest one: an independent resample plus a vote. A same-size pairwise judge added no detectable accuracy beyond it. The benefit of AMTV over the chain comes from **not rewriting**, not from better judging.
+<!-- P11-SECTION-END -->
+
 ## 12. Discussion
 
 **Placebo controls.**
@@ -305,6 +358,7 @@ We found no evidence of a sequential decision problem that would justify RL. The
 **Verification and recovery.**
 - For both 7B models with the v1 verifier prompt, verification was net harmful. A stricter verifier prompt removed most of the harm but added no net benefit. Verification helped only when a stronger model checked a weaker one.
 - Selective recovery mostly helps by doing less.
+- P11 points the same way. Selecting among independently generated candidates without rewriting removes most verifier damage, but a same-size pairwise judge adds nothing beyond a third sample. Adaptive self-consistency remains the bar to beat (Section 11c).
 - The binding problem for budgeted recovery is *predicting damage*, which our runtime signals could not do. This motivates the follow-up (`docs/rl_followup_design.md`): recovery decisions that include reverting the verifier, with explicit damage penalties and broader action coverage.
 
 ## 13. Limitations
@@ -317,6 +371,12 @@ We found no evidence of a sequential decision problem that would justify RL. The
 - **Preregistration:** local, git-committed and checksummed. **Not deposited** with an external registry.
 - **Exploratory results** (Sections 10–11) involve many comparisons on 100 evaluation tasks, with single logged draws per action. They are hypothesis-generating.
 - **Prompts:** the verifier prompt and the multi-role prompts were qualified for format rather than optimised. Verifier harm may be prompt-specific.
+- **P11 scope:**
+  - two 7B models on different vLLM versions;
+  - strong verifiers at the same model size as the candidates;
+  - a single score-token request design for SV2, which failed on Mistral's tokenizer;
+  - L4 is a simulation, and L5 was not applicable;
+  - AMTV is a research reference implementation, **not** production-ready.
 
 ## 14. Conclusion
 
@@ -325,6 +385,7 @@ In a controlled, preregistered study of one multi-role LLM workflow:
 - information loss was masked by context redundancy;
 - the verifier itself was a major failure channel;
 - selective recovery under small call budgets helped only modestly, and only by avoiding harm.
+- adaptive multi-tier verification (P11) beat the rewriting chain but not adaptive self-consistency (Section 11c).
 
 Measuring perturbation noise with placebos rather than identity replay, and counting recovery-induced damage alongside repairs, are the methodological points we recommend for future multi-agent reliability studies.
 

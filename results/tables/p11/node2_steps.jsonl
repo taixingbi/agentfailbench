@@ -1,0 +1,11 @@
+{"node":"node2","step":"p11_mistral_single","start":"2026-12-02T23:21:15Z","end":"2026-12-02T23:47:09Z","rc":0}
+{"node":"node2","step":"p11_mistral_chain","start":"2026-12-02T23:47:09Z","end":"2026-12-03T00:04:09Z","rc":0}
+{"node":"node2","queue":"done","end":"2026-12-03T00:04:09Z"}
+{"node":"node2","step":"b5_mistral","kind":"br","start":"2026-12-03T00:04:12Z","end":"2026-12-03T00:10:47Z","rc":0}
+{"node":"node2","step":"cmd_05b55279","kind":"cmd","start":"2026-12-03T00:10:47Z","end":"2026-12-03T00:29:29Z","rc":0}
+{"node":"node2","step":"cmd_b7efa8de","kind":"cmd","start":"2026-12-03T00:29:29Z","end":"2026-12-03T00:29:30Z","rc":1}
+{"node":"node2","step":"cmd_b7efa8de","kind":"cmd","start":"2026-12-03T00:30:36Z","end":"2026-12-03T00:54:59Z","rc":0}
+{"node":"node2","queue":"done","end":"2026-12-03T00:54:59Z"}
+{"node":"node2","step":"cmd_c9601499","kind":"cmd","start":"2026-12-03T00:58:37Z","end":"2026-12-03T01:13:52Z","rc":0}
+{"node":"node2","step":"cmd_d148f94f","kind":"cmd","start":"2026-12-03T01:13:52Z","end":"2026-12-03T01:19:11Z","rc":0}
+{"node":"node2","queue":"done","end":"2026-12-03T01:19:11Z"}

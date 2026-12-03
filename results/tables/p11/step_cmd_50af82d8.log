@@ -1,0 +1,20 @@
+{
+  "namespace": "results/raw/p11_inj_qwen_eval/9e2dc8dca801",
+  "planned_branches": 2700,
+  "executable": 2207,
+  "already_completed": 0,
+  "executed": 2207,
+  "remaining": 0,
+  "traffic": {
+    "samples": 59,
+    "sample_errors": 0,
+    "counter_start": 256238,
+    "counter_end": 259627,
+    "counter_delta": 3389,
+    "own_calls": 3389,
+    "unexplained_requests": 0,
+    "max_running": 8.0,
+    "max_waiting": 0.0,
+    "clean": true
+  }
+}

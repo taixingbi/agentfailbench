@@ -1,0 +1,17 @@
+{
+ "namespace": "results/raw/p11_sv/sv_l3_mistral/c81069dd8a49",
+ "jobs": 462,
+ "calls": 924,
+ "traffic": {
+  "samples": 23,
+  "sample_errors": 0,
+  "counter_start": 35074,
+  "counter_end": 35998,
+  "counter_delta": 924,
+  "own_calls": 924,
+  "unexplained_requests": 0,
+  "max_running": 10.0,
+  "max_waiting": 0.0,
+  "clean": true
+ }
+}

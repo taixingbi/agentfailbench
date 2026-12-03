@@ -1,0 +1,17 @@
+{
+ "namespace": "results/raw/p11_sv/sv_qwen_on_mistral/3f3039427114",
+ "jobs": 357,
+ "calls": 714,
+ "traffic": {
+  "samples": 12,
+  "sample_errors": 0,
+  "counter_start": 259627,
+  "counter_end": 260341,
+  "counter_delta": 714,
+  "own_calls": 714,
+  "unexplained_requests": 0,
+  "max_running": 16.0,
+  "max_waiting": 2.0,
+  "clean": true
+ }
+}

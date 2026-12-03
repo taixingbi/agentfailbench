@@ -1,0 +1,299 @@
+{
+ "phase": "P11",
+ "window": {
+  "start_utc": "2026-12-02T23:12:43Z",
+  "end_utc": "2026-12-03T09:12:43Z",
+  "start_et": "2026-12-02 18:12 ET",
+  "end_et": "2026-12-03 04:12 ET"
+ },
+ "limits": {
+  "calls_total": 40000,
+  "pilot_calls": 4000
+ },
+ "counters_at_start": {
+  "gpu-node-1": 248850,
+  "gpu-node-2": 19427
+ },
+ "blocks": {
+  "B01": {
+   "status": "done",
+   "depends": [],
+   "start_utc": "2026-12-02T23:12:43Z",
+   "end_utc": "2026-12-02T23:22:03Z"
+  },
+  "B02": {
+   "status": "done",
+   "depends": [],
+   "start_utc": "2026-12-02T23:22:03Z",
+   "end_utc": "2026-12-02T23:25:22Z"
+  },
+  "B03": {
+   "status": "done",
+   "depends": [
+    "B01",
+    "B02"
+   ],
+   "start_utc": "2026-12-02T23:36:00Z",
+   "note": "waits for pools + records; analysis code ready (p11_analysis light())",
+   "end_utc": "2026-12-03T00:35:00Z"
+  },
+  "B04": {
+   "status": "done",
+   "depends": [
+    "B03"
+   ],
+   "start_utc": "2026-12-03T00:22:02Z",
+   "qwen_frozen_utc": "2026-12-03T00:22:02Z",
+   "note": "freeze is per-model write-once (D-066); qwen SV3; mistral pending dev SV logs",
+   "mistral_frozen_utc": "2026-12-03T00:29:33Z",
+   "end_utc": "2026-12-03T00:35:00Z"
+  },
+  "B05": {
+   "status": "done (controller implemented in B02; frozen thresholds B04)",
+   "depends": [
+    "B04"
+   ]
+  },
+  "B06": {
+   "status": "done",
+   "depends": [
+    "B05"
+   ],
+   "prep": "scripts/p11_pilot_live.py + configs/experiments/p11_qwen_pilot_live.yaml (923e380642fe) written; needs frozen_thresholds.json + pool records; run on node1 when idle",
+   "end_utc": "2026-12-03T00:33:27Z",
+   "result": "results/raw/p11_qwen_pilot_live/923e380642fe/reconciliation.json + results/tables/p11/pilot_live_summary.json",
+   "pilot_calls_total": 516
+  },
+  "B07": {
+   "status": "done",
+   "depends": [
+    "B06"
+   ],
+   "start_utc": "2026-12-03T00:07:16Z",
+   "end_utc": "2026-12-03T01:19:11Z"
+  },
+  "B08": {
+   "status": "done",
+   "depends": [
+    "B06"
+   ],
+   "end_utc": "2026-12-03T01:22:00Z"
+  },
+  "B09": {
+   "status": "done",
+   "depends": [
+    "B07",
+    "B08"
+   ],
+   "end_utc": "2026-12-03T01:22:00Z"
+  },
+  "B10": {
+   "status": "done",
+   "depends": [
+    "B09"
+   ],
+   "end_utc": "2026-12-03T01:30:00Z"
+  }
+ },
+ "resume_instructions": "On restart: read this file; check pgrep for p11_ processes; check results/tables/p11/*_steps.jsonl and namespace run_status counts; never rely on background notifications. | After restart: if node1_steps shows rc!=0 for the pilot cmd, relaunch remaining sv_inj_qwen/sv_l3_qwen steps via p11_queue2.sh (sv_run is resumable). Mistral freeze: rerun --stage freeze when sv_mistral_on_mistral completes. | After node2_d: run p11_analysis --stage eval (final), p11_reports (all), p11_figures -> paper/figures/p11, p11_paper_section, p11_audit, checksums, G11 report, final report, commit+tag.",
+ "gpu_queues": {
+  "node1_pools": "p11_queue.sh: p11_qwen_single, p11_qwen_chain, p11_qwen_strong_single",
+  "node1_next": "p11_after2.sh -> b5_qwen, cmd(records+SV jobs+sv_qwen_on_qwen), cmd(inj_qwen_pilot), cmd(inj_qwen_eval)",
+  "node2_pools": "p11_queue.sh: p11_mistral_single, p11_mistral_chain",
+  "node2_next": "p11_after2.sh -> b5_mistral, cmd(records+SV jobs+sv_mistral_on_mistral), cmd(inj_mistral_eval)",
+  "cmd_step_names": "cmd_<sha1[:8] of command>; see *_steps.jsonl",
+  "node1_c": {
+   "launched_utc": "2026-12-03T00:25:00Z",
+   "items": [
+    "sv_qwen_on_mistral (357 SV3 eval jobs)",
+    "p11_pilot_live (B06)",
+    "sv_inj_qwen (826)",
+    "sv_l3_qwen (190)"
+   ],
+   "log": "results/tables/p11/queue_node1_c.out + node1_steps.jsonl"
+  },
+  "node2_d": {
+   "launched_utc": "2026-12-03T00:56:30Z",
+   "items": [
+    "sv_inj_mistral (1480 SV1 jobs)",
+    "sv_l3_mistral (462)"
+   ]
+  }
+ },
+ "deviations": [
+  "23:21Z: node1 and node2 single-pool sessions started in the same second and appended traffic samples to the same file traffic_sources_20261202T232115Z.jsonl (per-session clean verdicts are computed in memory per process and remain valid); later sessions use per-config filenames",
+  {
+   "utc": "2026-12-03T00:05:00Z",
+   "block": "B05/B5",
+   "what": "b5_qwen monitor clean=false: counter_delta 499 vs own agent_calls 500 (unexplained -1)",
+   "explanation": "run p8b_52feef3491e2ba0e verifier request rejected by server (context_length, HTTP 400): counted as an agent call, never a server success; server_reported_calls sum = 499 = counter delta. Negative residual = no foreign traffic. Not a stop condition; run kept as model_failure (counts as failure for B5).",
+   "decision": "D-065"
+  },
+  {
+   "utc": "2026-12-03T00:05:00Z",
+   "what": "p11_after2.sh prints harmless '[: integer expression expected' while steps file has no done line (grep -c prints 0 and exits 1, then '|| echo 0' adds a second 0); hand-off verified working at 2026-12-02T23:56:52Z"
+  }
+ ],
+ "completed_steps": [
+  {
+   "node": "node1",
+   "step": "p11_qwen_single",
+   "end_utc": "2026-12-02T23:41:11Z",
+   "runs": 2500,
+   "calls": 2500,
+   "traffic_clean": true
+  },
+  {
+   "node": "node2",
+   "step": "p11_mistral_single",
+   "end_utc": "2026-12-02T23:47:09Z",
+   "runs": 2500,
+   "calls": 2500,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "p11_qwen_chain",
+   "end_utc": "2026-12-02T23:52:39Z",
+   "runs": 500,
+   "calls": 1500,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "p11_qwen_strong_single",
+   "end_utc": "2026-12-02T23:56:43Z",
+   "runs": 500,
+   "calls": 500,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "b5_qwen",
+   "end_utc": "2026-12-03T00:00:42Z",
+   "runs": 500,
+   "agent_calls": 500,
+   "server_reported_calls": 499,
+   "counter_delta": 499,
+   "traffic_clean": "explained"
+  },
+  {
+   "node": "node2",
+   "step": "p11_mistral_chain",
+   "end_utc": "2026-12-03T00:04:09Z",
+   "runs": 500,
+   "calls": 1497,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "cmd_6bf989bf (records + sv_qwen_on_qwen)",
+   "end_utc": "2026-12-03T00:05:20Z",
+   "jobs": 732,
+   "calls": 1952,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "cmd_f71074cf (inject inj_qwen_pilot)",
+   "end_utc": "2026-12-03T00:07:16Z",
+   "branches": 283,
+   "not_applicable": 77,
+   "calls": 437,
+   "traffic_clean": true,
+   "pilot_calls": 437
+  },
+  {
+   "node": "node2",
+   "step": "b5_mistral",
+   "end_utc": "2026-12-03T00:10:47Z",
+   "runs": 498,
+   "calls": 498,
+   "traffic_clean": true,
+   "note": "2 of 500 L2 identity branches not executable (source chain without executor message)"
+  },
+  {
+   "node": "node1",
+   "step": "cmd_50af82d8 (inject inj_qwen_eval)",
+   "end_utc": "2026-12-03T00:21:40Z",
+   "branches": 2207,
+   "not_applicable": 493,
+   "calls": 3389,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "sv_qwen_on_mistral",
+   "end_utc": "2026-12-03T00:25:24Z",
+   "jobs": 357,
+   "calls": 714,
+   "traffic_clean": true
+  },
+  {
+   "node": "node2",
+   "step": "sv_mistral_on_mistral",
+   "end_utc": "2026-12-03T00:29:29Z",
+   "jobs": 1860,
+   "calls": 4960,
+   "traffic_clean": true
+  },
+  {
+   "node": "node2",
+   "step": "cmd_b7efa8de inj_mistral_eval",
+   "rc": 1,
+   "calls": 0,
+   "note": "planning error edge never reached -> D-067; relaunched 00:35Z with structural subset"
+  },
+  {
+   "node": "node1",
+   "step": "p11_pilot_live",
+   "end_utc": "2026-12-03T00:33:27Z",
+   "calls": 65,
+   "aborted_calls": 14,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "sv_inj_qwen",
+   "end_utc": "2026-12-03T00:38:09Z",
+   "jobs": 826,
+   "calls": 1652,
+   "traffic_clean": true
+  },
+  {
+   "node": "node1",
+   "step": "sv_l3_qwen",
+   "end_utc": "2026-12-03T00:39:24Z",
+   "jobs": 190,
+   "calls": 380,
+   "traffic_clean": true
+  },
+  {
+   "node": "node2",
+   "step": "inj_mistral_eval",
+   "end_utc": "2026-12-03T00:54:59Z",
+   "branches": 2119,
+   "not_applicable": 563,
+   "calls": 3232,
+   "traffic_clean": true
+  },
+  {
+   "node": "node2",
+   "step": "sv_inj_mistral",
+   "end_utc": "2026-12-03T01:13:52Z",
+   "jobs": 1480,
+   "calls": 2960,
+   "traffic_clean": true
+  },
+  {
+   "node": "node2",
+   "step": "sv_l3_mistral",
+   "end_utc": "2026-12-03T01:19:11Z",
+   "jobs": 462,
+   "calls": 924,
+   "traffic_clean": true
+  }
+ ],
+ "gpu_work": "complete 2026-12-03T01:19:11Z; no further model calls",
+ "phase_status": "P11 complete; G11 PASS; commit + tag p11-g11-pass; STOP (no further phase authorized)"
+}

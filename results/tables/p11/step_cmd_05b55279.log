@@ -1,0 +1,19 @@
+Counter({('qwen', 'eval', True, True): 300, ('mistral', 'eval', True, True): 298, ('qwen', 'dev', True, True): 200, ('mistral', 'dev', True, True): 200, ('mistral', 'eval', True, False): 2})
+1860 jobs -> results/tables/p11/jobs_sv_mistral_mistral.jsonl
+{
+ "namespace": "results/raw/p11_sv/sv_mistral_on_mistral/e437aaae5dea",
+ "jobs": 1860,
+ "calls": 4960,
+ "traffic": {
+  "samples": 76,
+  "sample_errors": 0,
+  "counter_start": 23922,
+  "counter_end": 28882,
+  "counter_delta": 4960,
+  "own_calls": 4960,
+  "unexplained_requests": 0,
+  "max_running": 10.0,
+  "max_waiting": 1.0,
+  "clean": true
+ }
+}

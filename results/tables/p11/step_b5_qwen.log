@@ -1,0 +1,17 @@
+{"namespace": "results/raw/p11_b5_qwen/553e3733fe92", "model": "Qwen/Qwen2.5-7B-Instruct"}
+{
+ "executed": 500,
+ "calls": 500,
+ "traffic": {
+  "samples": 17,
+  "sample_errors": 0,
+  "counter_start": 253350,
+  "counter_end": 253849,
+  "counter_delta": 499,
+  "own_calls": 500,
+  "unexplained_requests": -1,
+  "max_running": 8.0,
+  "max_waiting": 0.0,
+  "clean": false
+ }
+}

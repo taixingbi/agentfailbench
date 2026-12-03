@@ -59,12 +59,12 @@ def main() -> None:
     if a.preflight_only:
         return
     prefix = exp.config.name.split("_")[0]
-    out = Path(f"results/tables/{prefix}" if prefix in ("p8", "p10") else "results/tables/p7")
+    out = Path(f"results/tables/{prefix}" if prefix in ("p8", "p10", "p11") else "results/tables/p7")
     ns = exp.namespace_dir
     before = {r.run_id for r in load_status(ns)} if (ns / "run_status.jsonl").exists() else set()
     session = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out.mkdir(parents=True, exist_ok=True)
-    mon = TrafficMonitor(vllm_fetch(url), out / f"traffic_sources_{session}.jsonl", 15.0)
+    mon = TrafficMonitor(vllm_fetch(url), out / f"traffic_sources_{exp.config.name}_{session}.jsonl", 15.0)
     mon.start()  # raises unless readable and idle
     err = None
     try:

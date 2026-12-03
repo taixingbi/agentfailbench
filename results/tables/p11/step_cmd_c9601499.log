@@ -1,0 +1,17 @@
+{
+ "namespace": "results/raw/p11_sv/sv_inj_mistral/8660509ac179",
+ "jobs": 1480,
+ "calls": 2960,
+ "traffic": {
+  "samples": 62,
+  "sample_errors": 0,
+  "counter_start": 32114,
+  "counter_end": 35074,
+  "counter_delta": 2960,
+  "own_calls": 2960,
+  "unexplained_requests": 0,
+  "max_running": 10.0,
+  "max_waiting": 0.0,
+  "clean": true
+ }
+}

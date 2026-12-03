@@ -81,6 +81,9 @@ class P8BranchConfig(FrozenModel):
     # P10 (D-058): run the downstream agents on a different model (e.g. a cross-model verifier on
     # frozen upstream messages). Dropped from the hashed view when unset (P8 hashes unchanged).
     execution_model: Path | None = None
+    # P11 (D-063): downstream agents use this prompt set (e.g. a strengthened verifier on the
+    # identical frozen candidate). Dropped from the hashed view when unset (P8/P10 unchanged).
+    execution_prompt_set: str | None = None
 
 
 def linebreak_placebo(c: PlanContent | CandidateContent, task) -> PlanContent | CandidateContent:
@@ -128,8 +131,15 @@ def load_p8_branches(path: Path, backend_override: Literal["mock"] | None = None
     else:
         model = src.model
     dumped = cfg.model_dump(mode="json")
-    if dumped.get("execution_model") is None:
-        dumped.pop("execution_model", None)
+    for k in ("execution_model", "execution_prompt_set"):
+        if dumped.get(k) is None:
+            dumped.pop(k, None)
+    if cfg.execution_prompt_set is not None:
+        from multiagentfailbench.agents.base import PROMPT_SETS
+
+        dumped["execution_prompt_hashes"] = {
+            r: a.prompt_hash for r, a in PROMPT_SETS[cfg.execution_prompt_set].specs.items()
+        }
     resolved = {
         "p8_branches": dumped,
         "source_resolved": src.resolved,
@@ -231,6 +241,12 @@ async def run_p8_branches(
         if limit is not None:
             pending = pending[:limit]
         wf = src.workflows[p8.config.source.condition]
+        if p8.config.execution_prompt_set is not None:
+            from multiagentfailbench.agents.base import default_agents
+            from multiagentfailbench.config import build_workflow
+
+            cond = next(c for c in src.config.conditions if c.id == p8.config.source.condition)
+            wf = build_workflow(cond, default_agents(p8.config.execution_prompt_set))
         assert isinstance(wf, ChainWorkflow)
         store = ReferenceStore.load(src.config.tasks.references_path)
         scorer = Scorer(store, asyncio.Semaphore(src.config.sandbox_concurrency))

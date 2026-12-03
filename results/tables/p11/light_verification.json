@@ -1,0 +1,618 @@
+{
+ "mistral": {
+  "dev": {
+   "cross_model_resample(A vs other S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.6429,
+      0.8429
+     ],
+     "est": 0.7429,
+     "n": 70,
+     "tasks": 70
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.0077,
+      0.0615
+     ],
+     "est": 0.0308,
+     "n": 130,
+     "tasks": 130
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.28,
+      0.415
+     ],
+     "est": 0.35,
+     "n": 200,
+     "tasks": 200
+    },
+    "auprc_disagree_detects_x_wrong": 0.9254,
+    "auroc_disagree_detects_x_wrong": 0.9018,
+    "classes": {
+     "agree:both_ok": 52,
+     "agree:both_wrong": 18,
+     "disagree:both_wrong": 37,
+     "disagree:x_ok_only": 4,
+     "disagree:y_ok_only": 89
+    },
+    "n": 200,
+    "qa_possible_paraphrase_disagreements": 6
+   },
+   "direct_verifier_flag(B4 decision)": {
+    "P_A_correct_given_accept": {
+     "ci95": [
+      0.2586,
+      0.5
+     ],
+     "est": 0.3793,
+     "n": 58,
+     "tasks": 58
+    },
+    "P_A_correct_given_flag": {
+     "ci95": [
+      0.169,
+      0.3099
+     ],
+     "est": 0.2394,
+     "n": 142,
+     "tasks": 142
+    },
+    "auroc_flag_detects_A_wrong": 0.5714,
+    "flag_rate": {
+     "ci95": [
+      0.645,
+      0.77
+     ],
+     "est": 0.71,
+     "n": 200,
+     "tasks": 200
+    },
+    "n": 200
+   },
+   "same_model_resample_comb(S1 vs S2)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.4375,
+      0.6625
+     ],
+     "est": 0.55,
+     "n": 80,
+     "tasks": 80
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.1333,
+      0.2833
+     ],
+     "est": 0.2083,
+     "n": 120,
+     "tasks": 120
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.33,
+      0.47
+     ],
+     "est": 0.4,
+     "n": 200,
+     "tasks": 200
+    },
+    "auprc_disagree_detects_x_wrong": 0.7551,
+    "auroc_disagree_detects_x_wrong": 0.6814,
+    "classes": {
+     "agree:both_ok": 44,
+     "agree:both_wrong": 36,
+     "disagree:both_wrong": 69,
+     "disagree:x_ok_only": 25,
+     "disagree:y_ok_only": 26
+    },
+    "n": 200,
+    "qa_possible_paraphrase_disagreements": 4
+   },
+   "same_model_resample_sep(A vs S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.4211,
+      0.6842
+     ],
+     "est": 0.5614,
+     "n": 57,
+     "tasks": 57
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.1049,
+      0.2308
+     ],
+     "est": 0.1678,
+     "n": 143,
+     "tasks": 143
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.225,
+      0.35
+     ],
+     "est": 0.285,
+     "n": 200,
+     "tasks": 200
+    },
+    "auprc_disagree_detects_x_wrong": 0.7926,
+    "auroc_disagree_detects_x_wrong": 0.6989,
+    "classes": {
+     "agree:both_ok": 32,
+     "agree:both_wrong": 25,
+     "disagree:both_wrong": 82,
+     "disagree:x_ok_only": 24,
+     "disagree:y_ok_only": 37
+    },
+    "n": 200,
+    "qa_possible_paraphrase_disagreements": 4
+   }
+  },
+  "eval": {
+   "cross_model_resample(A vs other S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.7769,
+      0.9008
+     ],
+     "est": 0.843,
+     "n": 121,
+     "tasks": 121
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.0223,
+      0.0838
+     ],
+     "est": 0.0503,
+     "n": 179,
+     "tasks": 179
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.35,
+      0.46
+     ],
+     "est": 0.4033,
+     "n": 300,
+     "tasks": 300
+    },
+    "auprc_disagree_detects_x_wrong": 0.93,
+    "auroc_disagree_detects_x_wrong": 0.9092,
+    "classes": {
+     "agree:both_ok": 102,
+     "agree:both_wrong": 19,
+     "disagree:both_wrong": 54,
+     "disagree:x_ok_only": 9,
+     "disagree:y_ok_only": 116
+    },
+    "n": 300,
+    "qa_possible_paraphrase_disagreements": 11
+   },
+   "direct_verifier_flag(B4 decision)": {
+    "P_A_correct_given_accept": {
+     "ci95": [
+      0.3738,
+      0.5607
+     ],
+     "est": 0.4673,
+     "n": 107,
+     "tasks": 107
+    },
+    "P_A_correct_given_flag": {
+     "ci95": [
+      0.2487,
+      0.3834
+     ],
+     "est": 0.3161,
+     "n": 193,
+     "tasks": 193
+    },
+    "auroc_flag_detects_A_wrong": 0.5744,
+    "flag_rate": {
+     "ci95": [
+      0.5867,
+      0.6933
+     ],
+     "est": 0.6433,
+     "n": 300,
+     "tasks": 300
+    },
+    "n": 300
+   },
+   "same_model_resample_comb(S1 vs S2)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.5448,
+      0.709
+     ],
+     "est": 0.6269,
+     "n": 134,
+     "tasks": 134
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.1386,
+      0.253
+     ],
+     "est": 0.1928,
+     "n": 166,
+     "tasks": 166
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.39,
+      0.5033
+     ],
+     "est": 0.4467,
+     "n": 300,
+     "tasks": 300
+    },
+    "auprc_disagree_detects_x_wrong": 0.787,
+    "auroc_disagree_detects_x_wrong": 0.7262,
+    "classes": {
+     "agree:both_ok": 84,
+     "agree:both_wrong": 50,
+     "disagree:both_wrong": 102,
+     "disagree:x_ok_only": 32,
+     "disagree:y_ok_only": 32
+    },
+    "n": 300,
+    "qa_possible_paraphrase_disagreements": 7
+   },
+   "same_model_resample_sep(A vs S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.5701,
+      0.7477
+     ],
+     "est": 0.6636,
+     "n": 107,
+     "tasks": 107
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.1503,
+      0.2642
+     ],
+     "est": 0.2073,
+     "n": 193,
+     "tasks": 193
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.3033,
+      0.41
+     ],
+     "est": 0.3567,
+     "n": 300,
+     "tasks": 300
+    },
+    "auprc_disagree_detects_x_wrong": 0.7616,
+    "auroc_disagree_detects_x_wrong": 0.7246,
+    "classes": {
+     "agree:both_ok": 71,
+     "agree:both_wrong": 36,
+     "disagree:both_wrong": 108,
+     "disagree:x_ok_only": 40,
+     "disagree:y_ok_only": 45
+    },
+    "n": 300,
+    "qa_possible_paraphrase_disagreements": 8
+   }
+  }
+ },
+ "qwen": {
+  "dev": {
+   "cross_model_resample(A vs other S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.7606,
+      0.9296
+     ],
+     "est": 0.8451,
+     "n": 71,
+     "tasks": 71
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.4729,
+      0.6434
+     ],
+     "est": 0.5581,
+     "n": 129,
+     "tasks": 129
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.29,
+      0.42
+     ],
+     "est": 0.355,
+     "n": 200,
+     "tasks": 200
+    },
+    "auprc_disagree_detects_x_wrong": 0.3335,
+    "auroc_disagree_detects_x_wrong": 0.6464,
+    "classes": {
+     "agree:both_ok": 60,
+     "agree:both_wrong": 11,
+     "disagree:both_wrong": 48,
+     "disagree:x_ok_only": 72,
+     "disagree:y_ok_only": 9
+    },
+    "n": 200,
+    "qa_possible_paraphrase_disagreements": 11
+   },
+   "direct_verifier_flag(B4 decision)": {
+    "P_A_correct_given_accept": {
+     "ci95": [
+      0.6804,
+      0.8557
+     ],
+     "est": 0.7732,
+     "n": 97,
+     "tasks": 97
+    },
+    "P_A_correct_given_flag": {
+     "ci95": [
+      0.4563,
+      0.6505
+     ],
+     "est": 0.5534,
+     "n": 103,
+     "tasks": 103
+    },
+    "auroc_flag_detects_A_wrong": 0.6223,
+    "flag_rate": {
+     "ci95": [
+      0.445,
+      0.585
+     ],
+     "est": 0.515,
+     "n": 200,
+     "tasks": 200
+    },
+    "n": 200
+   },
+   "same_model_resample_comb(S1 vs S2)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.7342,
+      0.8608
+     ],
+     "est": 0.8038,
+     "n": 158,
+     "tasks": 158
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.1905,
+      0.4762
+     ],
+     "est": 0.3333,
+     "n": 42,
+     "tasks": 42
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.73,
+      0.85
+     ],
+     "est": 0.79,
+     "n": 200,
+     "tasks": 200
+    },
+    "auprc_disagree_detects_x_wrong": 0.4418,
+    "auroc_disagree_detects_x_wrong": 0.6876,
+    "classes": {
+     "agree:both_ok": 127,
+     "agree:both_wrong": 31,
+     "disagree:both_wrong": 16,
+     "disagree:x_ok_only": 14,
+     "disagree:y_ok_only": 12
+    },
+    "n": 200,
+    "qa_possible_paraphrase_disagreements": 6
+   },
+   "same_model_resample_sep(A vs S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.8029,
+      0.9197
+     ],
+     "est": 0.8613,
+     "n": 137,
+     "tasks": 137
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.127,
+      0.3175
+     ],
+     "est": 0.2222,
+     "n": 63,
+     "tasks": 63
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.62,
+      0.745
+     ],
+     "est": 0.685,
+     "n": 200,
+     "tasks": 200
+    },
+    "auprc_disagree_detects_x_wrong": 0.6034,
+    "auroc_disagree_detects_x_wrong": 0.8073,
+    "classes": {
+     "agree:both_ok": 118,
+     "agree:both_wrong": 19,
+     "disagree:both_wrong": 26,
+     "disagree:x_ok_only": 14,
+     "disagree:y_ok_only": 23
+    },
+    "n": 200,
+    "qa_possible_paraphrase_disagreements": 4
+   }
+  },
+  "eval": {
+   "cross_model_resample(A vs other S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.7937,
+      0.9127
+     ],
+     "est": 0.8571,
+     "n": 126,
+     "tasks": 126
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.5172,
+      0.6552
+     ],
+     "est": 0.5862,
+     "n": 174,
+     "tasks": 174
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.3633,
+      0.4767
+     ],
+     "est": 0.42,
+     "n": 300,
+     "tasks": 300
+    },
+    "auprc_disagree_detects_x_wrong": 0.3746,
+    "auroc_disagree_detects_x_wrong": 0.6571,
+    "classes": {
+     "agree:both_ok": 108,
+     "agree:both_wrong": 18,
+     "disagree:both_wrong": 64,
+     "disagree:x_ok_only": 102,
+     "disagree:y_ok_only": 8
+    },
+    "n": 300,
+    "qa_possible_paraphrase_disagreements": 16
+   },
+   "direct_verifier_flag(B4 decision)": {
+    "P_A_correct_given_accept": {
+     "ci95": [
+      0.7152,
+      0.8424
+     ],
+     "est": 0.7818,
+     "n": 165,
+     "tasks": 165
+    },
+    "P_A_correct_given_flag": {
+     "ci95": [
+      0.5185,
+      0.6889
+     ],
+     "est": 0.6,
+     "n": 135,
+     "tasks": 135
+    },
+    "auroc_flag_detects_A_wrong": 0.6071,
+    "flag_rate": {
+     "ci95": [
+      0.39,
+      0.5067
+     ],
+     "est": 0.45,
+     "n": 300,
+     "tasks": 300
+    },
+    "n": 300
+   },
+   "same_model_resample_comb(S1 vs S2)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.775,
+      0.8708
+     ],
+     "est": 0.825,
+     "n": 240,
+     "tasks": 240
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.2333,
+      0.45
+     ],
+     "est": 0.3333,
+     "n": 60,
+     "tasks": 60
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.7567,
+      0.8433
+     ],
+     "est": 0.8,
+     "n": 300,
+     "tasks": 300
+    },
+    "auprc_disagree_detects_x_wrong": 0.4212,
+    "auroc_disagree_detects_x_wrong": 0.698,
+    "classes": {
+     "agree:both_ok": 198,
+     "agree:both_wrong": 42,
+     "disagree:both_wrong": 24,
+     "disagree:x_ok_only": 20,
+     "disagree:y_ok_only": 16
+    },
+    "n": 300,
+    "qa_possible_paraphrase_disagreements": 4
+   },
+   "same_model_resample_sep(A vs S1)": {
+    "P_x_correct_given_agree": {
+     "ci95": [
+      0.8219,
+      0.9087
+     ],
+     "est": 0.8676,
+     "n": 219,
+     "tasks": 219
+    },
+    "P_x_correct_given_disagree": {
+     "ci95": [
+      0.1605,
+      0.3457
+     ],
+     "est": 0.2469,
+     "n": 81,
+     "tasks": 81
+    },
+    "agreement_rate": {
+     "ci95": [
+      0.68,
+      0.78
+     ],
+     "est": 0.73,
+     "n": 300,
+     "tasks": 300
+    },
+    "auprc_disagree_detects_x_wrong": 0.662,
+    "auroc_disagree_detects_x_wrong": 0.7913,
+    "classes": {
+     "agree:both_ok": 190,
+     "agree:both_wrong": 29,
+     "disagree:both_wrong": 33,
+     "disagree:x_ok_only": 20,
+     "disagree:y_ok_only": 28
+    },
+    "n": 300,
+    "qa_possible_paraphrase_disagreements": 11
+   }
+  }
+ }
+}
